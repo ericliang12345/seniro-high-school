@@ -15,7 +15,7 @@
 | 四   | [圓方程式與圓直線](https://ericliang12345.github.io/seniro-high-school/Math/G1-1/圓方程式與圓直線_20261111.html) <br> | 11/9 - 11/13 |
 | 五   | [圓的切線｜段考互動筆記](https://ericliang12345.github.io/seniro-high-school/Math/G1-1/高一數學_圓的切線_段考互動筆記.html)（觀念速記、例題 7～10、互動測驗） | 11/16 - 11/20 |
 | 六   | [ ] | 11/23 - 11/27 |
-| 二段 | [ ] | 12/1 - 12/2  |
+| 二段 | [高一數學｜逐題教學與驗收](https://ericliang12345.github.io/seniro-high-school/Math/G1-1/高一數學逐題教學與驗收.html)（直線、圓方程式、圓與直線；觀念、分步計算、原題與類題驗收） | 12/1 - 12/2  |
 
 
 ## 課程規劃與考試規定
