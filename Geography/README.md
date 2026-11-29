@@ -19,7 +19,7 @@
 | 三   | [地形系統-2](https://ericliang12345.github.io/seniro-high-school/Geography/G1-1/geography_ch4_20261106.html)| 11/2 - 11/6 |
 | 四   | [地形作用：崩壞、喀斯特與冰河地形](https://ericliang12345.github.io/seniro-high-school/Geography/G1-1/geography_ch4_20261113.html) | 11/9 - 11/13 |
 | 五   | [第四章：冰河、風成與海岸地形互動複習](https://ericliang12345.github.io/seniro-high-school/Geography/G1-1/geography_ch4_20261120.html) | 11/16 - 11/20 |
-| 六   | [ ] | 11/23 - 11/27 |
+| 六   | [地理搶救計畫：二段總複習與錯題練習](https://ericliang12345.github.io/seniro-high-school/Geography/G1-1/geography_review_20261127.html) | 11/23 - 11/27 |
 | 二段 | [ ] | 12/1 - 12/2  |
 
 
