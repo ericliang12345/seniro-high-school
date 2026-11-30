@@ -24,7 +24,7 @@
 | 四   | [社會安全、文化平等與政府體制（互動複習）](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/高一公民_第三四課_一頁式複習.html) | 11/9 - 11/13 |
 | 五   | [政府體制：內閣制、總統制、混合制（互動段考複習）](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/高一公民_政府體制_2026-11-16_11-20.html) | 11/16 - 11/20 |
 | 六   | [公平正義與社會安全：小考錯題詳解 - by ChatGPT](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/高一公民_錯題複習_題目詳解_2026-11-23_11-27.html) <br> [公平正義與社會安全：小考錯題詳解 - by Gemini](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/Civics-2nd-review.html) | 11/23 - 11/27 |
-| 二段 | [ ] | 12/1 - 12/2  |
+| 二段 | [高一公民第二次段考訂正：政府體制比較、錯題詳解與互動測驗](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/高一公民_段考訂正_2026-12-01_12-02.html) | 12/1 - 12/2 |
 
 # 總整理
 | 單元 | 複習網站 |
