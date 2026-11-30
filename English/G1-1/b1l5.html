@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高一英文 B1L5 The Life of a Plastic Bag — 小考錯題訂正與快速複習筆記</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F172A',
+            cardbg: '#F8FAFC',
+            line: '#E2E8F0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    /* 發音按鈕播放中動畫效果 */
+    .speaking-active {
+      background-color: #2563EB !important;
+      color: #FFFFFF !important;
+      border-color: #1D4ED8 !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+    /* 自訂捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- 非阻塞式系統提示橫幅 (取代 alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-slate-200 bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all duration-300">
+    <div class="flex items-center gap-2.5">
+      <span id="toast-icon">✅</span>
+      <span id="toast-text">操作完成</span>
+    </div>
+  </div>
+
+  <!-- 置頂語速控制列與快速導覽 (Sticky Top Bar) -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 左側：語速切換器 (預設 0.7x) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 border border-blue-200">
+            🎧 英文朗讀語速
+          </span>
+          <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1" role="group" aria-label="語速切換">
+            <button
+              type="button"
+              id="btn-rate-07"
+              onclick="setSpeechRate(0.7)"
+              class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition cursor-pointer"
+            >
+              0.7x 慢速清晰 (預設)
+            </button>
+            <button
+              type="button"
+              id="btn-rate-10"
+              onclick="setSpeechRate(1.0)"
+              class="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+            >
+              1.0x 正常語速
+            </button>
+          </div>
+          <button
+            type="button"
+            onclick="stopSpeech()"
+            class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition cursor-pointer"
+            title="停止目前朗讀"
+          >
+            ⏹ 停止播放
+          </button>
+        </div>
+
+        <!-- 右側：下載 HTML 與 GitHub README 工具 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="toggleGithubModal()"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100 transition cursor-pointer"
+          >
+            📋 GitHub README 範本
+          </button>
+          <button
+            type="button"
+            onclick="downloadStandaloneHTML()"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-700 active:scale-[0.99] transition cursor-pointer"
+          >
+            📥 下載獨立 HTML 網頁 (上傳 GitHub 用)
+          </button>
+        </div>
+      </div>
+
+      <!-- 導覽分頁錨點列 -->
+      <nav class="mt-3 flex items-center gap-2 overflow-x-auto pb-1 text-xs sm:text-sm" aria-label="章節快速跳轉">
+        <a href="#sec-mistakes" class="shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-bold text-slate-800 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition">
+          ① 錯題診斷總覽 (9大失分點)
+        </a>
+        <a href="#sec-vocab" class="shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-bold text-slate-800 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition">
+          ② 單字與拼寫精講 (含易混字)
+        </a>
+        <a href="#sec-grammar" class="shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-bold text-slate-800 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition">
+          ③ 文法與句型筆記 (使役 / because)
+        </a>
+        <a href="#sec-idioms" class="shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-bold text-slate-800 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition">
+          ④ 必考片語與介系詞陷阱
+        </a>
+        <a href="#sec-quiz" class="shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 font-bold text-blue-700 hover:bg-blue-100 transition">
+          ⑤ 錯題重練小測驗 (即時批改)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- GitHub 上傳與 README.md 輔助面板 (預設隱藏，點擊按鈕展開) -->
+  <div id="github-helper-panel" class="hidden border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">🚀 GitHub 倉庫上傳與 README.md (11/23–11/27) 更新指南</h3>
+            <p class="mt-1 text-xs text-slate-600">
+              目標路徑：<code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-800">https://github.com/ericliang12345/seniro-high-school/tree/main/English/G1-1</code>
+            </p>
+          </div>
+          <button type="button" onclick="toggleGithubModal()" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 cursor-pointer">✕ 關閉</button>
+        </div>
+
+        <div class="mt-4 grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700">
+            <p class="font-bold text-slate-900 mb-1.5">步驟一：上傳 HTML 檔案至 English/G1-1</p>
+            <ol class="list-decimal pl-4 space-y-1">
+              <li>點擊右上角藍色按鈕下載 <code class="font-mono font-semibold text-blue-700">B1L5_Plastic_Bag_Quiz_Review.html</code>。</li>
+              <li>前往你的 GitHub <code class="font-mono">English/G1-1</code> 資料夾，點選 <strong>Add file → Upload files</strong> 並 Commit。</li>
+              <li>在倉庫首頁或該資料夾的 <code class="font-mono">README.md</code> 貼上右側更新紀錄。</li>
+            </ol>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-900">步驟二：複製 README.md 更新內容 (11/23–11/27)</span>
+              <button type="button" onclick="copyReadmeSnippet()" class="rounded-lg bg-slate-900 px-3 py-1 text-xs font-bold text-white hover:bg-slate-700 transition cursor-pointer">
+                📋 一鍵複製 Markdown
+              </button>
+            </div>
+            <pre id="readme-snippet" class="overflow-x-auto rounded-lg border border-slate-200 bg-white p-3 font-mono text-xs text-slate-800 leading-relaxed">### 📅 11/23 - 11/27 學習與錯題訂正紀錄
+- **科目單元**：高一英文 B1L5 *The Life of a Plastic Bag*
+- **複習筆記網頁**：[B1L5_Plastic_Bag_Quiz_Review.html](./English/G1-1/B1L5_Plastic_Bag_Quiz_Review.html)
+- **重點訂正項目**：
+  - 單字拼寫與詞意：`recycled` vs. `products`、`envies` (三單去 y 加 ies)、`properly` (雙 r 拼法)
+  - 文法時態：使役動詞 `have/let + O. + 原V`、`because` 合併句子保留現在完成式 `has invented`
+  - 核心片語：`for a while`、`ended up`、`pack up`、`on my own` (破除 `by my own` 誤用)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主頁面標題區 (Hero Header) -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+            <span>📘 高一英文專屬複習講義</span>
+            <span>•</span>
+            <span>支援 0.7x 慢速清晰跟讀</span>
+          </div>
+          <h1 class="mt-3 text-2xl font-black tracking-tight text-slate-900 sm:text-4xl">
+            高一英文 B1L5 The Life of a Plastic Bag
+          </h1>
+          <p class="mt-1.5 text-base font-bold text-blue-700 sm:text-xl">
+            小考錯題訂正與快速複習筆記
+          </p>
+
+          <!-- 學生與考卷基本資訊徽章 -->
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700">
+              🏫 課程：高一英文 B1L5 The Life of a Plastic Bag
+            </span>
+            <span class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700">
+              🎓 班級座號：104 班 16 號 梁劭誠
+            </span>
+            <span class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700">
+              🗓️ 複習週次：11/23–11/27
+            </span>
+          </div>
+        </div>
+
+        <!-- 成績診斷摘要卡 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 lg:min-w-[290px]">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">考卷診斷摘要</span>
+            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-800">原卷 60 分 → 訂正滿分</span>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl border border-slate-200 bg-white p-2.5">
+              <div class="text-lg font-black text-rose-600">2 題</div>
+              <div class="text-[11px] font-semibold text-slate-600">字彙配對 (-8)</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-2.5">
+              <div class="text-lg font-black text-rose-600">2 題</div>
+              <div class="text-[11px] font-semibold text-slate-600">單字拼寫 (-8)</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-2.5">
+              <div class="text-lg font-black text-rose-600">4 題</div>
+              <div class="text-[11px] font-semibold text-slate-600">片語填空 (-28)</div>
+            </div>
+          </div>
+          <p class="mt-3 text-xs font-medium text-slate-600">
+            💡 另含 <span class="font-bold text-slate-900">III. Patterns #1</span> 老師紅筆提醒時態助動詞 <code class="rounded bg-emerald-100 px-1 font-bold text-emerald-800">has</code>，已完整列入以下 9 大訂正項目！
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主要內容容器 -->
+  <main class="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6">
+
+    <!-- ========================================================= -->
+    <!-- ① 錯題診斷總覽 (9大失分點對照)                             -->
+    <!-- ========================================================= -->
+    <section id="sec-mistakes" class="scroll-mt-32">
+      <div class="mb-6 flex flex-col justify-between gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Section 01 • Error Diagnosis</span>
+          <h2 class="mt-1 text-2xl font-black text-slate-900">① 錯題診斷與訂正總覽（全部 9 大失分點對照）</h2>
+        </div>
+        <p class="text-xs font-semibold text-slate-500">點擊右側 <span class="font-bold text-blue-600">🔊 0.7x</span> 聆聽完整訂正後的正確英文句子</p>
+      </div>
+
+      <div id="mistakes-grid" class="grid gap-4 md:grid-cols-2">
+        <!-- 由 JavaScript 動態渲染 9 張高對比錯題診斷卡 -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ② 單字與拼寫精講 (含易混字)                                 -->
+    <!-- ========================================================= -->
+    <section id="sec-vocab" class="scroll-mt-32">
+      <div class="mb-6 flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Section 02 • Vocabulary & Spelling</span>
+          <h2 class="mt-1 text-2xl font-black text-slate-900">② 單字與拼寫精講（錯題必背字 + 本卷核心字）</h2>
+        </div>
+
+        <!-- 單字篩選切換 -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterVocab('all')" id="vfilter-all" class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer">
+            全部單字 (14)
+          </button>
+          <button type="button" onclick="filterVocab('mistake')" id="vfilter-mistake" class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+            🚨 本次錯題單字 (4)
+          </button>
+          <button type="button" onclick="filterVocab('core')" id="vfilter-core" class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            📖 大題核心單字 (10)
+          </button>
+        </div>
+      </div>
+
+      <div id="vocab-grid" class="grid gap-5 md:grid-cols-2">
+        <!-- 由 JavaScript 動態渲染 14 張單字精講卡 -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ③ 文法與句型筆記 (使役動詞 / because vs. because of)        -->
+    <!-- ========================================================= -->
+    <section id="sec-grammar" class="scroll-mt-32">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Section 03 • Grammar & Sentence Patterns</span>
+        <h2 class="mt-1 text-2xl font-black text-slate-900">③ 文法與句型重點筆記（使役動詞 / because vs. because of）</h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- 重點 1：使役動詞 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-extrabold text-indigo-800">文法重點 01</span>
+            <span class="text-xs font-bold text-emerald-700">✅ 考卷此大題全對，繼續保持！</span>
+          </div>
+          <h3 class="mt-3 text-xl font-black text-slate-900">使役動詞：have / let / make + O. + 原形 V.</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">
+            表示「叫、讓、使某人做某事（主動）」，受詞後面<strong>直接接原形動詞</strong>，<strong>不可以加 <code class="rounded bg-rose-100 px-1 text-rose-700">to</code></strong>！
+          </p>
+
+          <!-- 公式對比盒 -->
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <div class="text-xs font-bold text-slate-500">一般動詞（要加 to）</div>
+              <div class="mt-1 font-mono text-sm font-bold text-slate-800">ask / allow / tell + O. + <span class="text-blue-600 underline">to V.</span></div>
+            </div>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5">
+              <div class="text-xs font-bold text-emerald-700">使役動詞（省略 to，用原V）</div>
+              <div class="mt-1 font-mono text-sm font-bold text-slate-900">have / let / make + O. + <span class="text-emerald-700 underline">原形 V.</span></div>
+            </div>
+          </div>
+
+          <!-- 考卷兩題原句實戰 -->
+          <div class="mt-5 space-y-3">
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-slate-400">Patterns #1 (ask → have)</span>
+                  <p class="mt-1 text-sm font-bold text-slate-900">
+                    My mother <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">has</span> me <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">practice</span> ballet after school every day.
+                  </p>
+                  <p class="mt-1 text-xs text-slate-600">我媽媽每天放學後都要我練習芭蕾舞。（三單主詞 My mother → 動詞用 has，受詞 me 後接原形 practice）</p>
+                </div>
+                <button type="button" onclick="speakText('My mother has me practice ballet after school every day.', this)" class="speech-btn shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 transition cursor-pointer">
+                  🔊 0.7x
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-slate-400">Patterns #2 (allow → let)</span>
+                  <p class="mt-1 text-sm font-bold text-slate-900">
+                    Susan's parents <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">don't let</span> her <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">stay</span> out too late at night.
+                  </p>
+                  <p class="mt-1 text-xs text-slate-600">Susan 的父母不讓她晚上在外面待太晚。（受詞 her 後直接接原形 stay，不可寫 to stay）</p>
+                </div>
+                <button type="button" onclick="speakText('Susan\'s parents don\'t let her stay out too late at night.', this)" class="speech-btn shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 transition cursor-pointer">
+                  🔊 0.7x
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 重點 2：because vs. because of 與時態一致性 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-rose-100 px-3 py-1 text-xs font-extrabold text-rose-800">文法重點 02 • 老師紅筆圈選提醒</span>
+            <span class="text-xs font-bold text-rose-600">⚠️ 合併句子務必保留原句時態！</span>
+          </div>
+          <h3 class="mt-3 text-xl font-black text-slate-900">because vs. because of 表原因與時態一致性</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">
+            兩者皆表示「因為」，但詞性完全不同；且改寫合併句子時，<strong>不可隨意刪除原句的助動詞或更改時態</strong>。
+          </p>
+
+          <!-- 公式對比盒 -->
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <div class="text-xs font-bold text-blue-700">because（連接詞）</div>
+              <div class="mt-1 font-mono text-sm font-bold text-slate-900">because + <span class="text-blue-600">完整子句 (S + V)</span></div>
+              <div class="mt-1 text-[11px] text-slate-500">放句中時，前面通常不加逗號。</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <div class="text-xs font-bold text-purple-700">because of（介系詞片語）</div>
+              <div class="mt-1 font-mono text-sm font-bold text-slate-900">because of + <span class="text-purple-600">N. / N.P. / V-ing</span></div>
+              <div class="mt-1 text-[11px] text-slate-500">放句首時，記得加<strong>逗號 ( , )</strong> 隔開主句！</div>
+            </div>
+          </div>
+
+          <!-- 考卷兩題原句實戰 -->
+          <div class="mt-5 space-y-3">
+            <div class="rounded-xl border border-rose-200 bg-white p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-rose-600">Patterns #1 (漏掉助動詞 has 修正)</span>
+                  <div class="mt-1 text-xs font-semibold text-rose-600 line-through">
+                    ❌ ...because he invented so many new things.
+                  </div>
+                  <p class="mt-1 text-sm font-bold text-slate-900">
+                    ✅ The scientist has won many people's respect because he <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">has invented</span> so many new things.
+                  </p>
+                  <p class="mt-1 text-xs text-slate-600">這位科學家贏得許多人的尊敬，因為他發明了這麼多新事物。（原句為現在完成式 <code class="font-bold">has invented</code>，合併時必須完整保留！）</p>
+                </div>
+                <button type="button" onclick="speakText('The scientist has won many people\'s respect because he has invented so many new things.', this)" class="speech-btn shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 transition cursor-pointer">
+                  🔊 0.7x
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-slate-400">Patterns #2 (Because of + 名詞片語)</span>
+                  <p class="mt-1 text-sm font-bold text-slate-900">
+                    <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">Because of</span> poor weather conditions<span class="rounded bg-amber-100 px-1 font-bold text-amber-800">,</span> the flight was delayed.
+                  </p>
+                  <p class="mt-1 text-xs text-slate-600">因為惡劣的天氣狀況，班機延誤了。（poor weather conditions 為名詞片語，故用 Because of，句首片語後加逗號）</p>
+                </div>
+                <button type="button" onclick="speakText('Because of poor weather conditions, the flight was delayed.', this)" class="speech-btn shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 transition cursor-pointer">
+                  🔊 0.7x
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ④ 必考片語與介系詞陷阱                                     -->
+    <!-- ========================================================= -->
+    <section id="sec-idioms" class="scroll-mt-32">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Section 04 • Idioms & Preposition Traps</span>
+        <h2 class="mt-1 text-2xl font-black text-slate-900">④ 必考片語與易混結構對照（本卷扣 28 分重災區徹底攻克）</h2>
+      </div>
+
+      <!-- 特別視覺化破除卡片：on one's own vs. by oneself -->
+      <div class="mb-6 rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-5 sm:p-6">
+        <div class="flex items-center gap-2">
+          <span class="rounded-full bg-rose-600 px-3 py-0.5 text-xs font-extrabold text-white">超重要紅綠燈對照</span>
+          <h3 class="text-lg font-black text-slate-900">「靠自己、獨自地」兩種正確寫法 — 徹底破除 <code class="text-rose-600">by my own</code> 錯誤！</h3>
+        </div>
+        <div class="mt-4 grid gap-4 md:grid-cols-3">
+          <div class="rounded-xl border-2 border-emerald-300 bg-white p-4">
+            <div class="flex items-center justify-between">
+              <span class="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800">✅ 正確寫法 A</span>
+              <button type="button" onclick="speakText('on my own', this)" class="speech-btn rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 cursor-pointer">🔊 0.7x</button>
+            </div>
+            <div class="mt-2 font-mono text-lg font-black text-emerald-700">on + 所有格 + own</div>
+            <p class="mt-1 text-xs text-slate-600">例：<strong>on my own</strong> / on her own / on their own</p>
+          </div>
+
+          <div class="rounded-xl border-2 border-emerald-300 bg-white p-4">
+            <div class="flex items-center justify-between">
+              <span class="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800">✅ 正確寫法 B</span>
+              <button type="button" onclick="speakText('by myself', this)" class="speech-btn rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 cursor-pointer">🔊 0.7x</button>
+            </div>
+            <div class="mt-2 font-mono text-lg font-black text-emerald-700">by + 反身代名詞</div>
+            <p class="mt-1 text-xs text-slate-600">例：<strong>by myself</strong> / by herself / by yourself（同第 4 題句尾！）</p>
+          </div>
+
+          <div class="rounded-xl border-2 border-rose-300 bg-rose-50 p-4">
+            <div class="flex items-center justify-between">
+              <span class="rounded-md bg-rose-600 px-2 py-0.5 text-xs font-extrabold text-white">❌ 絕對錯誤</span>
+              <span class="text-xs font-bold text-rose-700">考卷第 5 題誤寫</span>
+            </div>
+            <div class="mt-2 font-mono text-lg font-black text-rose-600 line-through">by my own</div>
+            <p class="mt-1 text-xs font-semibold text-rose-800">誤把兩種片語混在一起！口訣：<strong>on</strong> 配所有格，<strong>by</strong> 配反身代名詞。</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="idioms-grid" class="grid gap-5 md:grid-cols-2">
+        <!-- 由 JavaScript 動態渲染 6 個核心片語卡 -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ⑤ 互動式錯題重練小測驗 (Interactive Self-Check Quiz)       -->
+    <!-- ========================================================= -->
+    <section id="sec-quiz" class="scroll-mt-32">
+      <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Section 05 • Interactive Practice</span>
+            <h2 class="mt-1 text-2xl font-black text-slate-900">⑤ 錯題重練小測驗（10 題互動即時批改）</h2>
+            <p class="mt-1 text-xs text-slate-600">針對本次考卷所有失分點設計（含拼字填空與觀念選擇），完成後點擊「批改對答案」立即驗收！</p>
+          </div>
+          <div id="quiz-score-box" class="hidden rounded-2xl border border-emerald-200 bg-white px-5 py-3 text-center shadow-sm">
+            <div class="text-xs font-bold text-slate-500">本次重練得分</div>
+            <div id="quiz-score-value" class="text-2xl font-black text-emerald-600">100 分</div>
+          </div>
+        </div>
+
+        <form id="quiz-form" class="mt-6 space-y-5" onsubmit="gradeQuiz(event)">
+          <div id="quiz-questions-container" class="space-y-4">
+            <!-- 由 JavaScript 動態渲染 10 題互動題目 -->
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+            <button
+              type="submit"
+              class="rounded-2xl bg-blue-600 px-8 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-blue-700 active:scale-[0.99] transition cursor-pointer"
+            >
+              ✅ 批改對答案 (Grade Quiz)
+            </button>
+            <button
+              type="button"
+              onclick="resetQuiz()"
+              class="rounded-2xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+            >
+              🔄 重新測驗 (Reset)
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50 py-8 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-6xl px-4">
+      <p class="font-bold text-slate-700">高一英文 B1L5 The Life of a Plastic Bag — 小考錯題訂正與快速複習筆記</p>
+      <p class="mt-1">班級座號：104 班 16 號 梁劭誠 ｜ 複習週次：11/23–11/27 ｜ 內建 Web Speech API 0.7x 慢速清晰發音</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JavaScript 資料與互動邏輯                                 -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. 語音朗讀引擎 (預設 0.7x 慢速清晰)
+    // ---------------------------------------------------------
+    let currentSpeechRate = 0.7;
+    let activeButtonEl = null;
+
+    function setSpeechRate(rate) {
+      currentSpeechRate = rate;
+      const btn07 = document.getElementById('btn-rate-07');
+      const btn10 = document.getElementById('btn-rate-10');
+
+      if (rate === 0.7) {
+        btn07.className = 'rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition cursor-pointer';
+        btn10.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      } else {
+        btn10.className = 'rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition cursor-pointer';
+        btn07.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      }
+
+      // 更新頁面上所有發音按鈕的文字標籤
+      document.querySelectorAll('.speech-btn').forEach(btn => {
+        btn.textContent = `🔊 ${rate}x`;
+      });
+
+      showToast(`已切換朗讀語速為 ${rate}x ${rate === 0.7 ? '(慢速清晰)' : '(正常語速)'}`);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (activeButtonEl) {
+        activeButtonEl.classList.remove('speaking-active');
+        activeButtonEl = null;
+      }
+    }
+
+    function speakText(text, btnEl) {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器不支援語音朗讀功能', '⚠️');
+        return;
+      }
+
+      // 先停止上一段播放
+      stopSpeech();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = currentSpeechRate; // 預設 0.7
+      utterance.pitch = 1.0;
+
+      // 嘗試選取較自然的 en-US 語音
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural')))
+                          || voices.find(v => v.lang.startsWith('en'));
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      if (btnEl) {
+        activeButtonEl = btnEl;
+        btnEl.classList.add('speaking-active');
+      }
+
+      utterance.onend = () => {
+        if (activeButtonEl) {
+          activeButtonEl.classList.remove('speaking-active');
+          activeButtonEl = null;
+        }
+      };
+
+      utterance.onerror = () => {
+        if (activeButtonEl) {
+          activeButtonEl.classList.remove('speaking-active');
+          activeButtonEl = null;
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 預載語音清單
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 2. 輔助提示與 GitHub 工具函式
+    // ---------------------------------------------------------
+    let toastTimer = null;
+    function showToast(message, icon = '✅') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function toggleGithubModal() {
+      const panel = document.getElementById('github-helper-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    function copyReadmeSnippet() {
+      const text = document.getElementById('readme-snippet').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製 README.md (11/23–11/27) 更新內容！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取複製', '⚠️');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function downloadStandaloneHTML() {
+      // 複製目前整份 HTML 原始碼並觸發下載
+      const docHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([docHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'B1L5_Plastic_Bag_Quiz_Review.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載 B1L5_Plastic_Bag_Quiz_Review.html，可直接上傳 GitHub！', '📥');
+    }
+
+    // ---------------------------------------------------------
+    // 3. Section 1 資料：9 大失分點對照
+    // ---------------------------------------------------------
+    const mistakesData = [
+      {
+        id: 1,
+        section: 'I. Matching #7',
+        deduction: '-4 分',
+        wrong: '(D) products',
+        correct: '(B) recycled',
+        sentence: "Many people don't realize that about 75% of the waste they produce can be recycled.",
+        meaning: '許多人沒有意識到他們製造的廢棄物中約有 75% 可以被「回收」。',
+        blindSpot: '與第 8 題「農產品」詞意對調！前面主詞是 waste（廢棄物），搭配被動語態 can be recycled（可以被回收）。'
+      },
+      {
+        id: 2,
+        section: 'I. Matching #8',
+        deduction: '-4 分',
+        wrong: '(B) recycled',
+        correct: '(D) products',
+        sentence: 'Australia and New Zealand are famous for their quality farm products.',
+        meaning: '紐西蘭與澳洲以優質的農「產品」聞名。',
+        blindSpot: 'farm products（農產品）為高頻名詞搭配，指生產出來的商品。'
+      },
+      {
+        id: 3,
+        section: 'II. Vocabulary #4',
+        deduction: '-4 分',
+        wrong: 'eneies',
+        correct: 'envies',
+        sentence: "Louis envies his sister's great voice. How he wishes he could sing like her!",
+        meaning: 'Louis 嫉妒姊姊的好歌喉。他多希望自己也能像她一樣唱歌！',
+        blindSpot: '原形 envy 為「子音 v + y」結尾，主詞 Louis 為第三人稱單數，須去 y 加 ies → envies（拼寫漏掉了字母 v）。'
+      },
+      {
+        id: 4,
+        section: 'II. Vocabulary #6',
+        deduction: '-4 分',
+        wrong: 'propely',
+        correct: 'properly',
+        sentence: 'Nathan has no idea how to behave properly in front of girls.',
+        meaning: 'Nathan 不知道如何在女生面前舉止得體。',
+        blindSpot: '形容詞 proper 字尾本身就有 r，直接加上副詞字尾 ly 變成 properly，拼寫時漏掉了第二個 r。'
+      },
+      {
+        id: 5,
+        section: 'III. Patterns #1',
+        deduction: '老師紅筆訂正',
+        wrong: '...because he invented...',
+        correct: '...because he has invented...',
+        sentence: "The scientist has won many people's respect because he has invented so many new things.",
+        meaning: '這位科學家贏得許多人的尊敬，因為他發明了這麼多新事物。',
+        blindSpot: '合併句子時不可隨意省略原句的助動詞！原句是現在完成式 has invented，合併後必須保留 has。'
+      },
+      {
+        id: 6,
+        section: 'IV. Idioms #2',
+        deduction: '-7 分',
+        wrong: 'let me down',
+        correct: 'for a while',
+        sentence: 'Hiking always makes me feel out of breath, so I have to pause for a while before I continue.',
+        meaning: '健行總是讓我上氣不接下氣，所以我得停下來「一會兒」才能繼續。',
+        blindSpot: 'let sb. down 意思是「讓某人失望」，與中文提示「一會兒」完全不符；「暫停一會兒」是 pause for a while。'
+      },
+      {
+        id: 7,
+        section: 'IV. Idioms #3',
+        deduction: '-7 分',
+        wrong: 'because of',
+        correct: 'ended up',
+        sentence: 'The mayor ended up in jail for taking bribes.',
+        meaning: '這位市長最後因為收賄而「落得坐牢下場」。',
+        blindSpot: '句尾已有 for taking bribes 表「因為收賄」，句子主詞 The mayor 後面缺少主要動詞片語 end up（過去式 ended up）。'
+      },
+      {
+        id: 8,
+        section: 'IV. Idioms #4',
+        deduction: '-7 分',
+        wrong: 'pack out',
+        correct: 'pack up',
+        sentence: 'It will be difficult for you to pack up everything by yourself.',
+        meaning: '你自己要「打包」所有東西很難。',
+        blindSpot: '介系詞誤用！「收拾、打包行李」固定使用 pack up（up 有完全收攏整理好之意），沒有 pack out 這個說法。'
+      },
+      {
+        id: 9,
+        section: 'IV. Idioms #5',
+        deduction: '-7 分',
+        wrong: 'by my own',
+        correct: 'on my own',
+        sentence: "I can't carry these heavy boxes on my own.",
+        meaning: '我沒辦法「靠自己」搬這些重的盒子。',
+        blindSpot: '混用了 on one\'s own 與 by oneself！「靠自己」只能寫 on my own 或 by myself，英文中絕無 by my own！'
+      }
+    ];
+
+    function renderMistakes() {
+      const container = document.getElementById('mistakes-grid');
+      container.innerHTML = mistakesData.map(item => `
+        <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm hover:border-slate-300 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-xs font-extrabold text-white">${item.id}</span>
+              <span class="font-mono text-xs font-extrabold text-slate-700">${item.section}</span>
+            </div>
+            <span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700">${item.deduction}</span>
+          </div>
+
+          <!-- 紅綠錯誤對照 -->
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-bold text-rose-700 line-through">
+              原答：${item.wrong} ❌
+            </span>
+            <span class="font-bold text-slate-400">→</span>
+            <span class="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-extrabold text-emerald-800">
+              正解：${item.correct} ✅
+            </span>
+          </div>
+
+          <!-- 正確英文例句 + 發音 -->
+          <div class="mt-3 rounded-xl border border-slate-200 bg-white p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm font-bold leading-snug text-slate-900">${item.sentence}</p>
+              <button
+                type="button"
+                onclick="speakText(${JSON.stringify(item.sentence)}, this)"
+                class="speech-btn shrink-0 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100 transition cursor-pointer"
+              >
+                🔊 ${currentSpeechRate}x
+              </button>
+            </div>
+            <p class="mt-1 text-xs text-slate-600">${item.meaning}</p>
+          </div>
+
+          <!-- 盲點解析 -->
+          <div class="mt-3 rounded-xl bg-amber-50/80 border border-amber-200/80 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950">
+            <strong class="font-extrabold text-amber-900">🎯 盲點解析：</strong>${item.blindSpot}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 4. Section 2 資料：14 個核心單字與拼寫精講
+    // ---------------------------------------------------------
+    const vocabData = [
+      {
+        word: 'recycle / recycled',
+        speakWord: 'recycle, recycled',
+        phonetic: '/ˌriːˈsaɪkəl/ • /ˌriːˈsaɪkəld/',
+        pos: 'v. / adj.',
+        meaning: '回收再利用；回收的',
+        category: 'mistake',
+        badge: '🚨 錯題字 (Matching #7)',
+        tip: '字首 re- 表「再一次」，cycle 表「循環」→ 再次循環即「回收」。考卷中 can be recycled 為被動式「可以被回收」。',
+        example: "About 75% of the waste people produce can be recycled.",
+        exampleZh: '人們製造的廢棄物中約有 75% 可以被回收再利用。'
+      },
+      {
+        word: 'product / products',
+        speakWord: 'product, products',
+        phonetic: '/ˈprɑːdʌkt/ • /ˈprɑːdʌkts/',
+        pos: 'n. [C]',
+        meaning: '產品、製品',
+        category: 'mistake',
+        badge: '🚨 錯題字 (Matching #8)',
+        tip: '動詞 produce（生產）→ 名詞 product（產品）。常考搭配：farm products（農產品）、dairy products（乳製品）。',
+        example: 'Australia and New Zealand are famous for their quality farm products.',
+        exampleZh: '澳洲和紐西蘭以優質的農產品而聞名。'
+      },
+      {
+        word: 'envy → envies',
+        speakWord: 'envy, envies',
+        phonetic: '/ˈenvi/ • /ˈenviz/',
+        pos: 'v. / n.',
+        meaning: '羨慕、嫉妒',
+        category: 'mistake',
+        badge: '🚨 拼寫錯題 (Vocab #4)',
+        tip: '拼寫記憶：e-n-v-y（千萬別漏掉 v！）。因為 y 前面是子音 v，第三人稱單數現在式須「去 y 加 ies」→ envies。',
+        example: "Louis envies his sister's great voice and wishes he could sing like her.",
+        exampleZh: 'Louis 嫉妒姊姊的好歌喉，希望自己也能像她一樣唱歌。'
+      },
+      {
+        word: 'properly',
+        speakWord: 'properly',
+        phonetic: '/ˈprɑːpərli/',
+        pos: 'adv.',
+        meaning: '適當地、得體地、正確地',
+        category: 'mistake',
+        badge: '🚨 拼寫錯題 (Vocab #6)',
+        tip: '拼寫拆解：形容詞 proper（適當的，字尾有 r）+ 副詞字尾 ly = properly（共有兩個 r，不可寫成 propely）。',
+        example: 'Nathan has no idea how to behave properly in front of girls.',
+        exampleZh: 'Nathan 不知道如何在女生面前舉止得體。'
+      },
+      {
+        word: 'obviously',
+        speakWord: 'obviously',
+        phonetic: '/ˈɑːbviəsli/',
+        pos: 'adv.',
+        meaning: '明顯地、顯然地',
+        category: 'core',
+        badge: '📖 Vocab #1 核心字',
+        tip: '形容詞 obvious（明顯的）+ ly。常放句首修飾整句，後面加逗號：Obviously, ...',
+        example: 'Obviously, the little girl likes yellow because everything she wears is yellow.',
+        exampleZh: '很明顯地，這個小女孩喜歡黃色，因為她身上穿的一切都是黃色的。'
+      },
+      {
+        word: 'surround / surrounded',
+        speakWord: 'surround, surrounded',
+        phonetic: '/səˈraʊnd/ • /səˈraʊndɪd/',
+        pos: 'v.',
+        meaning: '包圍、圍繞',
+        category: 'core',
+        badge: '📖 Vocab #2 核心字',
+        tip: '注意中間有雙寫 rr（s-u-r-r-o-u-n-d）。常用片語：be surrounded by...（被……包圍）。',
+        example: 'Josh and Marine surrounded their grandmother the moment she arrived.',
+        exampleZh: 'Josh 和 Marine 在奶奶一抵達的那一刻就圍繞在她身旁。'
+      },
+      {
+        word: 'consume',
+        speakWord: 'consume',
+        phonetic: '/kənˈsuːm/',
+        pos: 'v.',
+        meaning: '消耗、吃喝、消費',
+        category: 'core',
+        badge: '📖 Vocab #3 核心字',
+        tip: '名詞 consumer（消費者）、consumption（消耗量）。在餐廳語境中代表「吃下、喝下」。',
+        example: 'At all-you-can-eat restaurants, people sometimes consume too much food.',
+        exampleZh: '在吃到飽餐廳，人們有時候會吃下過多的食物。'
+      },
+      {
+        word: 'convenience',
+        speakWord: 'convenience',
+        phonetic: '/kənˈviːniəns/',
+        pos: 'n. [U/C]',
+        meaning: '便利、方便',
+        category: 'core',
+        badge: '📖 Vocab #5 核心字',
+        tip: '形容詞 convenient（方便的，注意主詞通常是「事物」而非「人」）。convenience store = 便利商店。',
+        example: 'People who live in cities enjoy the convenience of subways or buses.',
+        exampleZh: '住在城市裡的人享受地鐵或公車帶來的便利。'
+      },
+      {
+        word: 'eagerly',
+        speakWord: 'eagerly',
+        phonetic: '/ˈiːɡərli/',
+        pos: 'adv.',
+        meaning: '熱切地、渴望地',
+        category: 'core',
+        badge: '📖 Matching #4 核心字',
+        tip: '形容詞 eager（渴望的），常用片語：be eager to V.（渴望做……）。',
+        example: 'Rick is eagerly waiting for his boss to post the summer work schedule.',
+        exampleZh: 'Rick 正熱切地等待老闆公布暑期班表。'
+      },
+      {
+        word: 'drift / drifted',
+        speakWord: 'drift, drifted',
+        phonetic: '/drɪft/ • /ˈdrɪftɪd/',
+        pos: 'v.',
+        meaning: '漂流、飄動',
+        category: 'core',
+        badge: '📖 Matching #5 核心字',
+        tip: '本課《塑膠袋的一生》關鍵動詞，指塑膠袋或船隻隨水流、風力「漂流」。',
+        example: 'After the captain fell asleep, the ship drifted toward the middle of the sea.',
+        exampleZh: '船長睡著後，船隻便朝向大海中央漂流過去。'
+      },
+      {
+        word: 'harm',
+        speakWord: 'harm',
+        phonetic: '/hɑːrm/',
+        pos: 'v. / n. [U]',
+        meaning: '傷害、損害',
+        category: 'core',
+        badge: '📖 Matching #2 核心字',
+        tip: '片語：do harm to...（對……造成傷害）；形容詞 harmful（有害的）、harmless（無害的）。',
+        example: 'Smoking can really harm your health and cause cancer.',
+        exampleZh: '抽菸真的會損害你的健康並引發癌症。'
+      },
+      {
+        word: 'poison',
+        speakWord: 'poison',
+        phonetic: '/ˈpɔɪzən/',
+        pos: 'v. / n.',
+        meaning: '毒害、下毒；毒藥',
+        category: 'core',
+        badge: '📖 Matching #6 核心字',
+        tip: '形容詞 poisonous（有毒的），如 poisonous snakes（毒蛇）、poisonous chemicals（有毒化學物質）。',
+        example: 'Andy tried to poison the cockroaches in his apartment with a chemical.',
+        exampleZh: 'Andy 試圖用化學藥劑毒死公寓裡的蟑螂。'
+      },
+      {
+        word: 'environment',
+        speakWord: 'environment',
+        phonetic: '/ɪnˈvaɪrənmənt/',
+        pos: 'n. [C/U]',
+        meaning: '環境',
+        category: 'core',
+        badge: '📖 Matching #1 核心字',
+        tip: '拼寫注意中間有 n-m：en-vi-ron-ment（不要漏掉 r 後面的 on）。形容詞 environmental（環境的）。',
+        example: 'Each of us can help save our natural environment by using less paper.',
+        exampleZh: '我們每個人都可以透過少用紙張來幫助拯救自然環境。'
+      },
+      {
+        word: 'plastic',
+        speakWord: 'plastic',
+        phonetic: '/ˈplæstɪk/',
+        pos: 'adj. / n.',
+        meaning: '塑膠的；塑膠',
+        category: 'core',
+        badge: '📖 Matching #3 核心字',
+        tip: '本課標題核心字：a plastic bag（塑膠袋）、plastic bottles（塑膠瓶）。',
+        example: 'You should never put hot drinking water into plastic bottles or cups.',
+        exampleZh: '你絕對不應該把熱飲用水裝進塑膠瓶或塑膠杯裡。'
+      }
+    ];
+
+    let currentVocabFilter = 'all';
+
+    function filterVocab(type) {
+      currentVocabFilter = type;
+      const btnAll = document.getElementById('vfilter-all');
+      const btnMistake = document.getElementById('vfilter-mistake');
+      const btnCore = document.getElementById('vfilter-core');
+
+      btnAll.className = type === 'all'
+        ? 'rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer'
+        : 'rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer';
+
+      btnMistake.className = type === 'mistake'
+        ? 'rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer'
+        : 'rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition cursor-pointer';
+
+      btnCore.className = type === 'core'
+        ? 'rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer'
+        : 'rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer';
+
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const container = document.getElementById('vocab-grid');
+      const list = currentVocabFilter === 'all'
+        ? vocabData
+        : vocabData.filter(v => v.category === currentVocabFilter);
+
+      container.innerHTML = list.map(v => {
+        const isMistake = v.category === 'mistake';
+        return `
+          <article class="rounded-2xl border ${isMistake ? 'border-rose-200 bg-rose-50/30' : 'border-slate-200 bg-slate-50'} p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block rounded-full ${isMistake ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'} px-2.5 py-0.5 text-[11px] font-extrabold">
+                  ${v.badge}
+                </span>
+                <div class="mt-2 flex flex-wrap items-baseline gap-2">
+                  <h3 class="text-xl font-black text-slate-900">${v.word}</h3>
+                  <span class="font-mono text-xs text-slate-500">${v.phonetic}</span>
+                </div>
+                <p class="mt-1 text-sm font-bold text-slate-800">
+                  <span class="rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-xs text-slate-700">${v.pos}</span>
+                  <span class="ml-1">${v.meaning}</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="speakText(${JSON.stringify(v.speakWord)}, this)"
+                class="speech-btn shrink-0 rounded-xl border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-blue-700 shadow-xs hover:bg-blue-50 transition cursor-pointer"
+                title="朗讀單字"
+              >
+                🔊 ${currentSpeechRate}x
+              </button>
+            </div>
+
+            <!-- 記憶與拼寫提示 -->
+            <div class="mt-3 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-slate-700">
+              <strong class="font-extrabold text-slate-900">💡 重點提示：</strong>${v.tip}
+            </div>
+
+            <!-- 例句與朗讀 -->
+            <div class="mt-3 rounded-xl border border-slate-200 bg-white p-3.5">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">${v.example}</p>
+                <button
+                  type="button"
+                  onclick="speakText(${JSON.stringify(v.example)}, this)"
+                  class="speech-btn shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition cursor-pointer"
+                  title="朗讀例句"
+                >
+                  🔊 ${currentSpeechRate}x
+                </button>
+              </div>
+              <p class="mt-1 text-xs text-slate-600">${v.exampleZh}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. Section 4 資料：6 大必考片語
+    // ---------------------------------------------------------
+    const idiomsData = [
+      {
+        phrase: 'for a while',
+        meaning: '一會兒、一陣子',
+        tag: '🚨 Idioms #2 錯題 (-7 分)',
+        trap: '你原本寫成 let me down（讓某人失望），語意不合。pause for a while = 暫停一會兒。',
+        example: 'Hiking always makes me feel out of breath, so I have to pause for a while before I continue.',
+        exampleZh: '健行總是讓我上氣不接下氣，所以我得停下來一會兒才能繼續。'
+      },
+      {
+        phrase: 'end up (+ 地方 / 狀態 / V-ing)',
+        speakPhrase: 'end up, ended up',
+        meaning: '最後落得……下場、結果成為……',
+        tag: '🚨 Idioms #3 錯題 (-7 分)',
+        trap: '你原本寫成 because of，但句尾已有 for taking bribes 表原因，前面缺的是過去式動詞 ended up。',
+        example: 'The mayor ended up in jail for taking bribes.',
+        exampleZh: '這位市長最後因為收賄而坐牢。'
+      },
+      {
+        phrase: 'pack up',
+        meaning: '打包、收拾（行李或物品）',
+        tag: '🚨 Idioms #4 錯題 (-7 分)',
+        trap: '介系詞固定配 up（表完全整理收攏好），不可寫成 pack out。',
+        example: 'It will be difficult for you to pack up everything by yourself.',
+        exampleZh: '你自己要打包所有東西很難。'
+      },
+      {
+        phrase: "on one's own (= by oneself)",
+        speakPhrase: 'on my own, by myself',
+        meaning: '獨自地、靠自己',
+        tag: '🚨 Idioms #5 錯題 (-7 分)',
+        trap: 'on 配所有格 (on my own)；by 配反身代名詞 (by myself)，絕無 by my own！',
+        example: "I can't carry these heavy boxes on my own. Would you please help me?",
+        exampleZh: '我沒辦法自己拿這些重的盒子。你能幫我嗎？'
+      },
+      {
+        phrase: 'come along',
+        meaning: '到達、出現、一起來',
+        tag: '✅ Idioms #1 核心片語',
+        trap: '本題你答對了！記住 come along 表「隨後趕到、一起前往」。',
+        example: "Jane said she's not ready to join us yet, but she will come along later.",
+        exampleZh: 'Jane 說她還沒準備好要加入我們，但她待會就會到。'
+      },
+      {
+        phrase: 'out of breath',
+        meaning: '上氣不接下氣、喘不過氣',
+        tag: '📖 Idioms #2 題幹高頻補充',
+        trap: '名詞 breath /breθ/（呼吸）；動詞則是 breathe /briːð/（字尾多一個 e）。',
+        example: 'After running up the stairs, he felt completely out of breath.',
+        exampleZh: '跑上樓梯後，他覺得完全上氣不接下氣。'
+      }
+    ];
+
+    function renderIdioms() {
+      const container = document.getElementById('idioms-grid');
+      container.innerHTML = idiomsData.map(item => `
+        <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-800">${item.tag}</span>
+              <h3 class="mt-2 text-xl font-black text-slate-900">${item.phrase}</h3>
+              <p class="mt-0.5 text-sm font-bold text-blue-700">${item.meaning}</p>
+            </div>
+            <button
+              type="button"
+              onclick="speakText(${JSON.stringify(item.speakPhrase || item.phrase)}, this)"
+              class="speech-btn shrink-0 rounded-xl border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50 transition cursor-pointer"
+            >
+              🔊 ${currentSpeechRate}x
+            </button>
+          </div>
+
+          <div class="mt-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-700">
+            <strong class="font-extrabold text-slate-900">⚠️ 考點提醒：</strong>${item.trap}
+          </div>
+
+          <div class="mt-3 rounded-xl border border-slate-200 bg-white p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm font-semibold text-slate-900">${item.example}</p>
+              <button
+                type="button"
+                onclick="speakText(${JSON.stringify(item.example)}, this)"
+                class="speech-btn shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition cursor-pointer"
+              >
+                🔊 ${currentSpeechRate}x
+              </button>
+            </div>
+            <p class="mt-1 text-xs text-slate-600">${item.exampleZh}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 6. Section 5 資料：10 題互動式錯題重練小測驗
+    // ---------------------------------------------------------
+    const quizQuestions = [
+      {
+        id: 1,
+        type: 'text',
+        tag: '拼寫填空 (原 Vocab #4)',
+        prompt: "Louis e_______ies his sister's great voice. How he wishes he could sing like her!（請輸入完整單字）",
+        placeholder: '輸入完整單字（注意 v 與去 y 加 ies）',
+        answer: 'envies',
+        fullSentence: "Louis envies his sister's great voice.",
+        explanation: '原形 envy（嫉妒）為「子音 v + y」結尾，第三人稱單數須去 y 加 ies → envies。'
+      },
+      {
+        id: 2,
+        type: 'text',
+        tag: '拼寫填空 (原 Vocab #6)',
+        prompt: 'Nathan has no idea how to behave p_______y in front of girls.（請輸入完整單字）',
+        placeholder: '輸入完整單字（注意雙 r）',
+        answer: 'properly',
+        fullSentence: 'Nathan has no idea how to behave properly in front of girls.',
+        explanation: '形容詞 proper + 副詞字尾 ly = properly（適當地、得體地），共有兩個 r。'
+      },
+      {
+        id: 3,
+        type: 'choice',
+        tag: '語意選擇 (原 Matching #7)',
+        prompt: "Many people don't realize that about 75% of the waste they produce can be _______.",
+        options: ['recycled', 'products', 'poisoned', 'drifted'],
+        answer: 'recycled',
+        fullSentence: "Many people don't realize that about 75% of the waste they produce can be recycled.",
+        explanation: '廢棄物（waste）可以被「回收（recycled）」，選 recycled。'
+      },
+      {
+        id: 4,
+        type: 'choice',
+        tag: '語意選擇 (原 Matching #8)',
+        prompt: 'Australia and New Zealand are famous for their quality farm _______.',
+        options: ['recycled', 'products', 'environment', 'plastic'],
+        answer: 'products',
+        fullSentence: 'Australia and New Zealand are famous for their quality farm products.',
+        explanation: 'farm products 為固定搭配，意為「農產品」。'
+      },
+      {
+        id: 5,
+        type: 'choice',
+        tag: '時態與連接詞 (原 Patterns #1)',
+        prompt: "The scientist has won many people's respect because he _______ so many new things.",
+        options: ['has invented', 'invented', 'inventing', 'is invented'],
+        answer: 'has invented',
+        fullSentence: "The scientist has won many people's respect because he has invented so many new things.",
+        explanation: '原句為現在完成式 has invented，合併句子時不可漏掉助動詞 has。'
+      },
+      {
+        id: 6,
+        type: 'choice',
+        tag: '片語語意 (原 Idioms #2)',
+        prompt: 'Hiking always makes me feel out of breath, so I have to pause _______ before I continue.',
+        options: ['for a while', 'let me down', 'come along', 'by my own'],
+        answer: 'for a while',
+        fullSentence: 'Hiking always makes me feel out of breath, so I have to pause for a while before I continue.',
+        explanation: 'pause for a while 意為「暫停一會兒」；let sb. down 是「讓某人失望」。'
+      },
+      {
+        id: 7,
+        type: 'choice',
+        tag: '片語結構 (原 Idioms #3)',
+        prompt: 'The mayor _______ in jail for taking bribes.',
+        options: ['ended up', 'because of', 'came along', 'packed up'],
+        answer: 'ended up',
+        fullSentence: 'The mayor ended up in jail for taking bribes.',
+        explanation: '句尾已有 for taking bribes 表「因為收賄」，前面缺主要動詞片語 ended up（最後落得……下場）。'
+      },
+      {
+        id: 8,
+        type: 'choice',
+        tag: '介系詞搭配 (原 Idioms #4)',
+        prompt: 'It will be difficult for you to _______ everything by yourself.',
+        options: ['pack up', 'pack out', 'pack off', 'pack down'],
+        answer: 'pack up',
+        fullSentence: 'It will be difficult for you to pack up everything by yourself.',
+        explanation: '「收拾、打包」固定用 pack up。'
+      },
+      {
+        id: 9,
+        type: 'choice',
+        tag: '介系詞與所有格陷阱 (原 Idioms #5)',
+        prompt: "I can't carry these heavy boxes _______. Would you please help me?",
+        options: ['on my own', 'by my own', 'on myself', 'in my own'],
+        answer: 'on my own',
+        fullSentence: "I can't carry these heavy boxes on my own.",
+        explanation: '「靠自己」只能寫 on my own 或 by myself，絕無 by my own！'
+      },
+      {
+        id: 10,
+        type: 'choice',
+        tag: '使役動詞文法 (原 Patterns #1)',
+        prompt: 'My mother has me _______ ballet after school every day.',
+        options: ['practice', 'to practice', 'practicing', 'practiced'],
+        answer: 'practice',
+        fullSentence: 'My mother has me practice ballet after school every day.',
+        explanation: '使役動詞 have + 受詞 (me) + 原形動詞 (practice)，不可加 to。'
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = quizQuestions.map((q, index) => {
+        let inputHTML = '';
+        if (q.type === 'text') {
+          inputHTML = `
+            <input
+              type="text"
+              name="q_${q.id}"
+              id="input_q_${q.id}"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="${q.placeholder}"
+              class="mt-3 w-full max-w-md rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+            />
+          `;
+        } else {
+          inputHTML = `
+            <div class="mt-3 grid gap-2 sm:grid-cols-2">
+              ${q.options.map(opt => `
+                <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:bg-blue-50/40 cursor-pointer transition">
+                  <input type="radio" name="q_${q.id}" value="${opt}" class="h-4 w-4 text-blue-600 focus:ring-blue-500" />
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <div id="qcard_${q.id}" class="rounded-2xl border border-slate-200 bg-white p-5 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">第 ${index + 1} 題 • ${q.tag}</span>
+                <p class="mt-2 text-sm font-bold text-slate-900 sm:text-base">${q.prompt}</p>
+              </div>
+              <button
+                type="button"
+                onclick="speakText(${JSON.stringify(q.fullSentence)}, this)"
+                class="speech-btn shrink-0 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100 transition cursor-pointer"
+                title="聆聽完整正確句"
+              >
+                🔊 ${currentSpeechRate}x
+              </button>
+            </div>
+            ${inputHTML}
+            <div id="feedback_q_${q.id}" class="mt-3 hidden rounded-xl px-3.5 py-2.5 text-xs leading-relaxed"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function gradeQuiz(event) {
+      event.preventDefault();
+      let correctCount = 0;
+
+      quizQuestions.forEach(q => {
+        let userAns = '';
+        if (q.type === 'text') {
+          userAns = document.getElementById(`input_q_${q.id}`).value.trim().toLowerCase();
+        } else {
+          const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+          userAns = checked ? checked.value.trim().toLowerCase() : '';
+        }
+
+        const isCorrect = userAns === q.answer.toLowerCase();
+        if (isCorrect) correctCount++;
+
+        const card = document.getElementById(`qcard_${q.id}`);
+        const fb = document.getElementById(`feedback_q_${q.id}`);
+        fb.classList.remove('hidden');
+
+        if (isCorrect) {
+          card.className = 'rounded-2xl border-2 border-emerald-300 bg-emerald-50/30 p-5 transition';
+          fb.className = 'mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-900';
+          fb.innerHTML = `<strong>✅ 答對了！正解：${q.answer}</strong><br/>${q.explanation}`;
+        } else {
+          card.className = 'rounded-2xl border-2 border-rose-300 bg-rose-50/30 p-5 transition';
+          fb.className = 'mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs leading-relaxed text-rose-900';
+          fb.innerHTML = `<strong>❌ 再留意一下！你的作答：${userAns || '（未作答）'} → 正解：${q.answer}</strong><br/>${q.explanation}`;
+        }
+      });
+
+      const score = correctCount * 10;
+      const scoreBox = document.getElementById('quiz-score-box');
+      const scoreVal = document.getElementById('quiz-score-value');
+      scoreBox.classList.remove('hidden');
+      scoreVal.textContent = `${score} 分 (${correctCount}/10)`;
+      scoreVal.className = score === 100
+        ? 'text-2xl font-black text-emerald-600'
+        : score >= 80
+          ? 'text-2xl font-black text-blue-600'
+          : 'text-2xl font-black text-rose-600';
+
+      showToast(`批改完成！本次得分：${score} 分`, score === 100 ? '🎉' : '📝');
+    }
+
+    function resetQuiz() {
+      document.getElementById('quiz-form').reset();
+      document.getElementById('quiz-score-box').classList.add('hidden');
+      quizQuestions.forEach(q => {
+        document.getElementById(`qcard_${q.id}`).className = 'rounded-2xl border border-slate-200 bg-white p-5 transition';
+        const fb = document.getElementById(`feedback_q_${q.id}`);
+        fb.classList.add('hidden');
+        fb.innerHTML = '';
+      });
+      showToast('已重置測驗，可以重新練習！', '🔄');
+    }
+
+    // ---------------------------------------------------------
+    // 7. 頁面初始化
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMistakes();
+      renderVocab();
+      renderIdioms();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
