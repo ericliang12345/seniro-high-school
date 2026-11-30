@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高中地科考前 30 分鐘搶分衝刺｜Ch.3 大氣 × Ch.4 海洋</title>
+  <!-- Tailwind CSS (線上加速載入，下方內嵌完整離線備援樣式，無網路也能完美呈現) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================================
+       離線完全可用之設計系統與響應式樣式 (純白卡片 × 深藍 × 琥珀)
+       ========================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --primary: #1e3a8a;       /* 深藍 */
+      --primary-light: #eff6ff;
+      --primary-mid: #2563eb;
+      --accent: #d97706;        /* 琥珀 */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* 頂部固定衝刺儀表板 */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* 計時器區塊 */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 72px;
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    .timer-display.urgent {
+      color: var(--danger);
+      animation: pulseText 1s infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e40af; }
+
+    .btn-amber {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-amber:hover { background: #b45309; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* 三階段進度條 + 完成度進度條 */
+    .progress-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .progress-row {
+        grid-template-columns: 1.5fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .stage-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .stage-pill {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-pill strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-main);
+    }
+
+    .stage-pill.active {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: #92400e;
+      box-shadow: 0 0 0 1px var(--accent-border);
+    }
+
+    .stage-pill.active strong {
+      color: #92400e;
+    }
+
+    .stage-pill.done {
+      background: var(--success-light);
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .mastery-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    .mastery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-mid), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* 分頁導覽列 */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 0 6px 0;
+      scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.12);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .tab-panel { display: none; padding-top: 12px; padding-bottom: 48px; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 卡片與網格 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card.understood {
+      border-color: #6ee7b7;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 口訣卡 */
+    .mnemonic-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mnemonic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .mnemonic-card.mastered {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+      border-color: #a7f3d0;
+    }
+
+    .mnemonic-rhyme {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.5;
+    }
+
+    .mnemonic-card.mastered .mnemonic-rhyme {
+      color: #065f46;
+    }
+
+    /* 錯題卡片內部結構 */
+    .err-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-paper {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .tag-ans {
+      background: var(--accent-light);
+      color: #b45309;
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .err-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 6px 0 0 0;
+    }
+
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .check-btn:hover {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .check-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .err-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .err-body.has-svg {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 860px) {
+      .err-body.has-svg {
+        grid-template-columns: 1.15fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .box-mistake {
+      background: var(--danger-light);
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+    }
+
+    .box-concept {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary-mid);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+    }
+
+    .box-tip {
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .label-mini {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 440px;
+      display: block;
+    }
+
+    .svg-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* 對照表 */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .compare-table th {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .compare-table td {
+      padding: 8px 10px;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .compare-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* 測驗系統樣式 */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 8px;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .quiz-option.selected {
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .quiz-option.selected .opt-key { background: var(--primary); color: #ffffff; }
+    .quiz-option.correct .opt-key { background: var(--success); color: #ffffff; }
+    .quiz-option.wrong .opt-key { background: var(--danger); color: #ffffff; }
+
+    /* 訊息提示條 (取代 alert) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部固定衝刺儀表板 -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">
+            <span>🌍 高中地科考前 30 分鐘搶分衝刺</span>
+            <span class="brand-badge">Ch.3 大氣 × Ch.4 海洋</span>
+          </h1>
+        </div>
+
+        <!-- 30 分鐘倒數計時器 -->
+        <div class="timer-box" aria-label="考前30分鐘倒數計時器">
+          <span style="font-size:0.78rem;font-weight:700;color:#1e3a8a;">⏱ 剩餘時間</span>
+          <div id="timerDisplay" class="timer-display">30:00</div>
+          <button id="btnStartPause" class="btn btn-primary btn-sm" onclick="toggleTimer()">▶ 開始衝刺</button>
+          <button class="btn btn-outline btn-sm" onclick="resetTimer()">↺ 重設</button>
+        </div>
+      </div>
+
+      <!-- 三階段進度條 + 總複習完成度 -->
+      <div class="progress-row">
+        <div class="stage-bar" role="navigation" aria-label="三階段衝刺建議">
+          <div id="stage1" class="stage-pill active" onclick="switchTab('ch3-atmo')">
+            <strong>0–10 分｜階段一</strong>
+            <span>大氣與風場 (卷5/7)</span>
+          </div>
+          <div id="stage2" class="stage-pill" onclick="switchTab('ch3-typhoon')">
+            <strong>10–20 分｜階段二</strong>
+            <span>颱風與觀測 (卷6/7)</span>
+          </div>
+          <div id="stage3" class="stage-pill" onclick="switchTab('ch4-ocean')">
+            <strong>20–30 分｜階段三</strong>
+            <span>海洋與快篩測驗</span>
+          </div>
+        </div>
+
+        <div class="mastery-wrap">
+          <div class="mastery-head">
+            <span style="color:#1e3a8a;">🎯 考前複習完成度</span>
+            <span id="overallMasteryText" style="color:#d97706;">0% (0/28)</span>
+          </div>
+          <div class="bar-track">
+            <div id="overallMasteryBar" class="bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-main">
+    <!-- 分頁導覽列 -->
+    <nav class="tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
+        🔥 總覽與必背口訣牆 <span id="badge-overview" class="tab-count">0/8</span>
+      </button>
+      <button class="tab-btn" data-tab="ch3-atmo" onclick="switchTab('ch3-atmo')">
+        💨 Ch.3 大氣與風場 (卷5/7) <span id="badge-atmo" class="tab-count">0/9</span>
+      </button>
+      <button class="tab-btn" data-tab="ch3-typhoon" onclick="switchTab('ch3-typhoon')">
+        🌀 Ch.3 颱風、鋒面與觀測 (卷6/7) <span id="badge-typhoon" class="tab-count">0/6</span>
+      </button>
+      <button class="tab-btn" data-tab="ch4-ocean" onclick="switchTab('ch4-ocean')">
+        🌊 Ch.4 深藍的脈動 (卷8) <span id="badge-ocean" class="tab-count">0/5</span>
+      </button>
+      <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')" style="border-color:#fde68a;">
+        ⚡ 5分鐘考前快篩測驗 <span id="badge-quiz" class="tab-count">15題</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: 總覽與必背口訣牆
+         ========================================================= -->
+    <section id="tab-overview" class="tab-panel active">
+      <!-- 考卷診斷與30分鐘策略 -->
+      <div class="card" style="margin-bottom:18px; border-left: 5px solid #d97706;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 style="margin:0 0 6px 0; font-size:1.15rem; font-weight:800; color:#1e3a8a;">
+              📌 名師 30 秒診斷：你的 4 張評量卷失分地圖
+            </h2>
+            <p style="margin:0; font-size:0.92rem; color:#475569;">
+              目前分數：<strong>卷5 (53分)</strong>、<strong>卷6 (61分)</strong>、<strong>卷7 (55分)</strong>、<strong>卷8 (70分)</strong>。
+              你失分的題目高度集中在「<strong>氣壓高度倍數</strong>、<strong>高空順轉與三力平衡</strong>、<strong>颱風逆時針焚風</strong>、<strong>聖嬰剖面</strong>」四大黃金考點！
+              只要把下面 8 句口訣背熟、20 張錯題圖解掃過一次，最後 5 分鐘做完快篩測驗，段考立刻衝上 90+！
+            </p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="resetAllProgress()">🗑️ 重設所有勾選</button>
+        </div>
+      </div>
+
+      <!-- 口訣牆進度頭 -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0; font-size:1.05rem; font-weight:800; color:#1e293b;">
+          🧠 8 條名師級必背口訣牆（點擊卡片標記「已背熟」）
+        </h3>
+        <span id="mnemonicProgressBadge" style="font-size:0.85rem; font-weight:800; color:#059669; background:#ecfdf5; border:1px solid #a7f3d0; padding:4px 12px; border-radius:999px;">
+          口訣掌握度：0% (0/8)
+        </span>
+      </div>
+
+      <div id="mnemonicGrid" class="grid-2">
+        <!-- JS 動態渲染 8 張口訣卡 -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: Ch.3 大氣與風場 (卷5/卷7)
+         ========================================================= -->
+    <section id="tab-ch3-atmo" class="tab-panel">
+      <div class="stack">
+
+        <!-- 1. 卷5 單選1 -->
+        <article class="card" data-card-id="atmo-1">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷5 單選1</span>
+                <span class="tag-ans">正解：(D)</span>
+              </div>
+              <h3 class="err-title">固定氣體 vs 變動氣體（誰才是溫室氣體？）</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-1')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              題目問「何者錯誤」，你誤選了 (E)。其實地球就是因為有溫室效應，均溫才維持在約 15°C，讓水能以液態存在，(E) 是對的！
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              • <strong>固定氣體</strong>：氮氣 (N₂ 78%)、氧氣 (O₂ 21%)、氬氣 (Ar 0.9%)，合占 <strong>99.9%</strong>，在離地 <strong>80 公里以下</strong>比例固定。<br>
+              • <strong>變動氣體</strong>：水氣 (H₂O)、二氧化碳 (CO₂)、甲烷等，含量隨時間地點變動，<strong>它們才是產生溫室效應的主角</strong>！固定氣體不會吸收長波輻射，無法產生溫室效應，故 (D) 錯。
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 卷5 單選2 & 卷7 單選1 -->
+        <article class="card" data-card-id="atmo-2">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷5 單選2 ＆ 卷7 單選1</span>
+                <span class="tag-ans">正解：卷5(C) / 卷7(E)</span>
+              </div>
+              <h3 class="err-title">氣壓隨高度的「指數遞減」黃金數字</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-2')">○ 我懂了</button>
+          </div>
+          <div class="err-body has-svg">
+            <div class="stack" style="gap:10px;">
+              <div class="box-mistake">
+                <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+                • 卷5 單選2 你選了 (D)，但底層空氣最擁擠，氣壓下降率本來就 <strong>底層 &gt; 高層</strong>！錯的是 (C)：一半大氣在 <strong>5.5 公里</strong>以下，不是 12 公里。<br>
+                • 卷7 單選1 你誤以為聖母峰氧氣比例變低（其實 80km 下比例都是 20.9%，只是總量變少！）。錯的是 (E)：0→1 km 降幅遠大於 7→8 km。
+              </div>
+              <div class="box-concept">
+                <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+                受重力吸引，空氣高度集中在近地表，氣壓隨高度呈<strong>指數遞減</strong>：<br>
+                • <strong>0 km</strong>：1000 hPa（100% 大氣在以上）<br>
+                • <strong>5.5 km</strong>：<strong>500 hPa</strong>（<strong>一半 50%</strong> 大氣在以下）<br>
+                • <strong>12 km</strong>：<strong>200 hPa</strong>（<strong>80%</strong> 大氣在以下）<br>
+                👉 越靠近地面空氣越密，每爬升 1 公里少掉的空氣柱重量越多，所以 <strong>0→1 km 氣壓降幅 ≫ 7→8 km</strong>！
+              </div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 380 235" xmlns="http://www.w3.org/2000/svg">
+                <!-- 座標軸 -->
+                <line x1="55" y1="20" x2="55" y2="195" stroke="#334155" stroke-width="2"/>
+                <line x1="55" y1="195" x2="355" y2="195" stroke="#334155" stroke-width="2"/>
+                <text x="15" y="18" font-size="11" font-weight="700" fill="#1e293b">高度(km)</text>
+                <text x="295" y="222" font-size="11" font-weight="700" fill="#1e293b">氣壓(hPa)</text>
+                <!-- 刻度線 -->
+                <line x1="55" y1="145" x2="345" y2="145" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+                <line x1="55" y1="90" x2="345" y2="90" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+                <text x="20" y="198" font-size="10" fill="#475569">0</text>
+                <text x="18" y="149" font-size="10" font-weight="700" fill="#1e3a8a">5.5</text>
+                <text x="22" y="94" font-size="10" font-weight="700" fill="#1e3a8a">12</text>
+                <text x="22" y="40" font-size="10" fill="#475569">30</text>
+                <!-- X軸刻度 -->
+                <text x="100" y="210" font-size="10" font-weight="700" fill="#1e3a8a">200</text>
+                <text x="182" y="210" font-size="10" font-weight="700" fill="#1e3a8a">500</text>
+                <text x="318" y="210" font-size="10" font-weight="700" fill="#1e293b">1000</text>
+                <!-- 指數曲線 -->
+                <path d="M 330 195 Q 235 170 192 145 Q 130 115 108 90 Q 72 58 62 28" fill="none" stroke="#1e3a8a" stroke-width="3.5"/>
+                <!-- 關鍵點 -->
+                <circle cx="192" cy="145" r="5" fill="#d97706"/>
+                <line x1="192" y1="145" x2="192" y2="195" stroke="#d97706" stroke-dasharray="3,3"/>
+                <rect x="202" y="122" width="142" height="24" rx="5" fill="#fffbeb" stroke="#fde68a"/>
+                <text x="208" y="138" font-size="10.5" font-weight="700" fill="#92400e">5.5km = 500hPa (50%)</text>
+
+                <circle cx="108" cy="90" r="5" fill="#d97706"/>
+                <line x1="108" y1="90" x2="108" y2="195" stroke="#d97706" stroke-dasharray="3,3"/>
+                <rect x="118" y="68" width="142" height="24" rx="5" fill="#eff6ff" stroke="#bfdbfe"/>
+                <text x="124" y="84" font-size="10.5" font-weight="700" fill="#1e3a8a">12km = 200hPa (80%以下)</text>
+
+                <!-- 底層降幅標示 -->
+                <path d="M 275 180 L 325 180" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="235" y="175" font-size="10" font-weight="700" fill="#dc2626">底層0→1km 氣壓狂降!</text>
+              </svg>
+              <div class="svg-caption">圖解：越近地表曲線越「平緩」，代表升高一點點氣壓就掉超多！</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 卷5 單選3 -->
+        <article class="card" data-card-id="atmo-3">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷5 單選3</span>
+                <span class="tag-ans">正解：(B)</span>
+              </div>
+              <h3 class="err-title">平流層中「最大量」的氣體是誰？</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-3')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              經典文字陷阱！一看到平流層有臭氧層，就以為平流層裡「臭氧最多」。
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              離地 80 公里以下（包含對流層、平流層、中氣層），<strong>氮氣 (78%)、氧氣 (21%)</strong> 的比例都固定不變！<br>
+              所以平流層中<strong>最大量的氣體依然是「氮氣」</strong>！臭氧只是在 20~30 km 處「相對濃度最高」而已，總量仍是極微量。
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 卷5 單選4 -->
+        <article class="card" data-card-id="atmo-4">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷5 單選4</span>
+                <span class="tag-ans">正解：(E)</span>
+              </div>
+              <h3 class="err-title">對流層厚度法則：「熱厚冷薄」</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-4')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              你選了 (D)，但高緯度比較冷，對流層本來就比較薄 (D 正確)。錯的是 (E)「在較熱的季節，對流層頂較低」。
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              對流層是被地表加熱的，<strong>越熱 → 對流越旺盛 → 把天花板頂得越高</strong>！<br>
+              • <strong>空間比較</strong>：赤道熱 (厚約 16~18 km) &gt; 兩極冷 (薄約 8~9 km)。<br>
+              • <strong>季節比較</strong>：<strong>夏天熱 (對流層頂較高)</strong> &gt; 冬天冷 (對流層頂較低)。
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 卷5 單選7 -->
+        <article class="card" data-card-id="atmo-5">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷5 單選7</span>
+                <span class="tag-ans">正解：(E)</span>
+              </div>
+              <h3 class="err-title">氣壓梯度力愈大，風速會如何？</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-5')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              題目問「何者錯誤」，(A) 在相同水平距離，氣壓梯度力與氣壓差成正比是對的！錯的是 (E)「但風速不變」。
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              <strong>氣壓梯度力</strong>是推動空氣流動的「原動力」：<br>
+              • 方向：垂直等壓線，由<strong>高壓 → 低壓</strong>。<br>
+              • 大小：等壓線愈密集 → 氣壓梯度力愈大 → <strong>風速愈快</strong>！（不會不變）
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. 卷5 多選2 -->
+        <article class="card" data-card-id="atmo-6">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷5 多選2</span>
+                <span class="tag-ans">正解：(D)(E)</span>
+              </div>
+              <h3 class="err-title">北半球地面低氣壓「三力平衡」向量圖</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-6')">○ 我懂了</button>
+          </div>
+          <div class="err-body has-svg">
+            <div class="stack" style="gap:10px;">
+              <div class="box-mistake">
+                <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+                你誤選了 (A)「甲的風向是西南風」。記住：<strong>風向是指「風吹來的方向」</strong>！甲點風箭頭指向左下方（西南方），代表風是從「東北部」吹過來的 → 應為<strong>東北風</strong>！
+              </div>
+              <div class="box-concept">
+                <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念（看圖秒殺三力）</span><br>
+                1. <strong>① 氣壓梯度力</strong>：必垂直等壓線，由高壓 (1012) 指向低壓 (1008)。<br>
+                2. <strong>② 科氏力</strong>：北半球永遠在<strong>風向的右側 90°</strong>（垂直風向）。<br>
+                3. <strong>③ 地面摩擦力</strong>：永遠與<strong>風向完全相反</strong> (180°)。<br>
+                4. <strong>三力平衡</strong>：② 科氏力 + ③ 摩擦力 的合力，剛好與 ① 氣壓梯度力大小相等、方向相反 → <strong>三力合力為零</strong>（故選 D、E）。
+              </div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#1e3a8a"/>
+                  </marker>
+                  <marker id="arrRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/>
+                  </marker>
+                  <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#d97706"/>
+                  </marker>
+                  <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#059669"/>
+                  </marker>
+                </defs>
+                <!-- 等壓線 -->
+                <line x1="30" y1="115" x2="320" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="325" y="119" font-size="11" font-weight="700" fill="#475569">1012</text>
+                <line x1="30" y1="165" x2="320" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="325" y="169" font-size="11" font-weight="700" fill="#475569">1008</text>
+                <text x="35" y="195" font-size="11" font-weight="700" fill="#64748b">↓ 往低壓中心 (L)</text>
+
+                <!-- 甲點 -->
+                <circle cx="190" cy="115" r="5" fill="#0f172a"/>
+                <text x="200" y="108" font-size="12" font-weight="800" fill="#0f172a">甲</text>
+
+                <!-- 風向 (由東北吹向西南) -->
+                <line x1="190" y1="115" x2="88" y2="152" stroke="#0f172a" stroke-width="3" marker-end="url(#arrBlue)"/>
+                <rect x="35" y="148" width="95" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="41" y="163" font-size="11" font-weight="800" fill="#1e3a8a">風 (東北風)</text>
+
+                <!-- ① 氣壓梯度力 (垂直向下) -->
+                <line x1="190" y1="115" x2="190" y2="205" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrRed)"/>
+                <text x="198" y="198" font-size="11" font-weight="800" fill="#dc2626">① 氣壓梯度力</text>
+                <text x="198" y="212" font-size="10" fill="#dc2626">(高→低 垂等壓)</text>
+
+                <!-- ② 科氏力 (風右側90度：朝左上) -->
+                <line x1="190" y1="115" x2="158" y2="35" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+                <text x="55" y="34" font-size="11" font-weight="800" fill="#b45309">② 科氏力</text>
+                <text x="55" y="48" font-size="10" fill="#b45309">(風右側 90°)</text>
+
+                <!-- ③ 摩擦力 (反風向：朝右上) -->
+                <line x1="190" y1="115" x2="255" y2="91" stroke="#059669" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+                <text x="260" y="88" font-size="11" font-weight="800" fill="#059669">③ 摩擦力</text>
+                <text x="260" y="102" font-size="10" fill="#059669">(反風向)</text>
+
+                <!-- ②+③ 合力虛線 -->
+                <line x1="190" y1="115" x2="190" y2="32" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="196" y="36" font-size="10" font-weight="700" fill="#475569">②+③合力 (抵銷①)</text>
+              </svg>
+              <div class="svg-caption">圖解：甲點風吹向左下 = 來自東北 = 東北風；②+③ 合力抵銷 ①！</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. 卷7 單選2 -->
+        <article class="card" data-card-id="atmo-7">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷7 單選2</span>
+                <span class="tag-ans">正解：(D) 東南東風</span>
+              </div>
+              <h3 class="err-title">地面風 vs 高空地轉風：北半球「越往高空越順轉」</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-7')">○ 我懂了</button>
+          </div>
+          <div class="err-body has-svg">
+            <div class="stack" style="gap:10px;">
+              <div class="box-mistake">
+                <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+                你選了 (A) 北北東風，轉錯方向又轉太多角度！題目已明講「夾角為 20°」。
+              </div>
+              <div class="box-concept">
+                <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念（超強口訣）</span><br>
+                • 地面有摩擦力，風向會「斜穿等壓線偏向低壓」。<br>
+                • 到了 3 公里高空，摩擦力消失，北半球科氏力把風<strong>向右（順時針）轉正</strong>直到平行等壓線！<br>
+                • <strong>速算公式</strong>：地面東風（方位角 <strong>90°</strong>）+ 順時針向右轉 <strong>20°</strong> = <strong>110°</strong> → 正東 (90°) 與東南 (135°) 之間 = <strong>東南東風</strong>！
+              </div>
+              <div class="box-tip">
+                🌟 必背口訣：北半球「高空比地面順時針轉（向右偏）」；地面吹東風 → 高空變東南東風！
+              </div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="aNavy" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#1e3a8a"/>
+                  </marker>
+                  <marker id="aAmb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#d97706"/>
+                  </marker>
+                </defs>
+                <!-- 羅盤十字 -->
+                <circle cx="180" cy="112" r="76" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+                <line x1="180" y1="26" x2="180" y2="198" stroke="#cbd5e1"/>
+                <line x1="94" y1="112" x2="266" y2="112" stroke="#cbd5e1"/>
+                <text x="175" y="20" font-size="12" font-weight="800" fill="#334155">N (0°)</text>
+                <text x="174" y="213" font-size="12" font-weight="800" fill="#334155">S (180°)</text>
+                <text x="272" y="116" font-size="12" font-weight="800" fill="#334155">E (90°)</text>
+                <text x="48" y="116" font-size="12" font-weight="800" fill="#334155">W (270°)</text>
+
+                <!-- 地面東風 (由東吹向西) -->
+                <line x1="252" y1="112" x2="115" y2="112" stroke="#1e3a8a" stroke-width="3" marker-end="url(#aNavy)"/>
+                <text x="200" y="102" font-size="10.5" font-weight="700" fill="#1e3a8a">地面：東風 (90°)</text>
+
+                <!-- 高空地轉風 (順時針轉20°：由110°東南東吹向290°西北西) -->
+                <line x1="248" y1="137" x2="118" y2="90" stroke="#d97706" stroke-width="3.2" marker-end="url(#aAmb)"/>
+                <text x="225" y="156" font-size="11" font-weight="800" fill="#b45309">高空：東南東風</text>
+                <text x="238" y="170" font-size="10" font-weight="700" fill="#b45309">(90°+20°=110°)</text>
+
+                <!-- 順時針弧線箭頭 -->
+                <path d="M 132 112 A 48 48 0 0 1 136 96" fill="none" stroke="#dc2626" stroke-width="2"/>
+                <text x="68" y="84" font-size="10.5" font-weight="800" fill="#dc2626">向右/順轉 20°</text>
+              </svg>
+              <div class="svg-caption">圖解：看「風尾(來向)」與「箭頭(去向)」同時順時針轉 20°，來向從東(90°)變東南東(110°)！</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. 卷7 多選3 -->
+        <article class="card" data-card-id="atmo-8">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷7 多選3</span>
+                <span class="tag-ans">正解：(A)(C)</span>
+              </div>
+              <h3 class="err-title">等壓面剖面圖判讀：熱膨冷縮 × 垂直環流</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-8')">○ 我懂了</button>
+          </div>
+          <div class="err-body has-svg">
+            <div class="stack" style="gap:10px;">
+              <div class="box-mistake">
+                <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+                你誤選了 (B)(E)，剛好把水平風向全看反！風是從 <strong>H(高壓) 吹向 L(低壓)</strong>，不是從 L 吹向 H！
+              </div>
+              <div class="box-concept">
+                <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念（4 步解題法）</span><br>
+                1. <strong>看地面</strong>：右邊 1030 hPa (H)、左邊 1000 hPa (L) → 地面氣流<strong>由右往左吹</strong>（B 錯）。<br>
+                2. <strong>看 12km 高空</strong>：左邊 200 hPa (H)、右邊 190 hPa (L) → 高空氣流<strong>由左往右吹</strong>（E 錯）。<br>
+                3. <strong>看密度與冷熱</strong>：右邊等壓面被壓縮較密（冷空氣收縮），故<strong>右方大氣密度比左方大</strong>（A 對），右方冷密下沉。<br>
+                4. <strong>看垂直氣流</strong>：左方熱膨脹、等壓面撐開，地面為低壓 L → <strong>左方垂直氣流往上流動</strong>（C 對）。
+              </div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 380 225" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#1e3a8a"/>
+                  </marker>
+                  <marker id="arR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/>
+                  </marker>
+                </defs>
+                <!-- 外框與地面 -->
+                <rect x="45" y="38" width="290" height="145" fill="#f8fafc" stroke="#cbd5e1"/>
+                <line x1="35" y1="183" x2="345" y2="183" stroke="#334155" stroke-width="3"/>
+                <text x="305" y="200" font-size="11" font-weight="700" fill="#334155">地面</text>
+                <text x="292" y="28" font-size="11" font-weight="700" fill="#334155">12公里高空</text>
+
+                <!-- 傾斜等壓面 -->
+                <line x1="65" y1="55" x2="315" y2="66" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="65" y1="108" x2="315" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="65" y1="168" x2="315" y2="152" stroke="#94a3b8" stroke-width="1.5"/>
+
+                <!-- 高低壓數值 -->
+                <text x="50" y="30" font-size="11" font-weight="800" fill="#dc2626">200 hPa (H)</text>
+                <text x="215" y="30" font-size="11" font-weight="800" fill="#1e3a8a">190 hPa (L)</text>
+                <text x="48" y="200" font-size="11" font-weight="800" fill="#dc2626">1000 hPa (L)</text>
+                <text x="200" y="200" font-size="11" font-weight="800" fill="#1e3a8a">1030 hPa (H)</text>
+
+                <!-- 環流箭頭：上往右、右往下、下往左、左往上 -->
+                <line x1="125" y1="48" x2="255" y2="48" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#arB)"/>
+                <text x="155" y="42" font-size="10" font-weight="700" fill="#1e3a8a">高空往右吹</text>
+
+                <line x1="255" y1="172" x2="125" y2="172" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#arB)"/>
+                <text x="155" y="166" font-size="10" font-weight="700" fill="#1e3a8a">地面往左吹</text>
+
+                <line x1="78" y1="152" x2="78" y2="75" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arR)"/>
+                <text x="86" y="122" font-size="10.5" font-weight="800" fill="#dc2626">左：熱膨上升</text>
+
+                <line x1="302" y1="75" x2="302" y2="152" stroke="#1e3a8a" stroke-width="2.8" marker-end="url(#arB)"/>
+                <text x="216" y="122" font-size="10.5" font-weight="800" fill="#1e3a8a">右：冷密下沉</text>
+              </svg>
+              <div class="svg-caption">圖解：地面右高左低→左吹；高空左高右低→右吹；右冷密下沉、左熱膨上升！</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. 卷7 混合1-3 -->
+        <article class="card" data-card-id="atmo-9">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷7 混合1–3</span>
+                <span class="tag-ans">正解：第1題(C) 700hPa、8.5°C｜第2題 30%</span>
+              </div>
+              <h3 class="err-title">合歡山武嶺 (3.3 km) 氣溫、氣壓與大氣質量速算</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('atmo-9')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              混合 1 你選了 (D) 500 百帕，但題目已經提示「5.5 公里才是 0.5 大氣壓 (500 百帕)」，武嶺才 3.3 公里，氣壓一定比 500 百帕高！
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念（三題一氣呵成）</span><br>
+              1. <strong>氣溫速算</strong>：每升高 1 km 降 6.5°C → 30°C − (3.3 × 6.5°C) = 30 − 21.45 = <strong>8.55°C ≈ 8.5°C</strong>。<br>
+              2. <strong>氣壓估計</strong>：0 km = 1000 hPa，5.5 km = 500 hPa；3.3 km 介於中間且底層降較快，合理值為 <strong>700 hPa</strong>（故選 C）。<br>
+              3. <strong>空氣質量百分比</strong>：氣壓代表「頭頂以上」的空氣重量！武嶺 700 hPa = <strong>70% 空氣在武嶺以上</strong> → 所以<strong>武嶺以下占 100% − 70% = 30%</strong>！<br>
+              4. <strong>混合3 畫點</strong>：8.5°C 時飽和水氣壓約 11 hPa，相對濕度 60% → 實際水氣壓 ≈ 11 × 0.6 = <strong>6.6 hPa</strong>，點在 (8.5°C, 6.6 hPa)。
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: Ch.3 颱風、鋒面與觀測 (卷6/卷7)
+         ========================================================= -->
+    <section id="tab-ch3-typhoon" class="tab-panel">
+      <div class="stack">
+
+        <!-- 1. 卷6 單選4 -->
+        <article class="card" data-card-id="typ-1">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷6 單選4</span>
+                <span class="tag-ans">正解：(C) 太平洋副熱帶高壓</span>
+              </div>
+              <h3 class="err-title">誰決定西北太平洋的颱風路徑？</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('typ-1')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              你選了 (A) 蒙古高壓！蒙古高壓是<strong>冬天</strong>才強盛的大陸冷高壓（帶來寒流與東北季風），夏秋颱風季的主角不是它。
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              夏秋季影響臺灣的颱風，就像河流上的小船，被<strong>「太平洋副熱帶高壓」</strong>外圍的順時針導引氣流推著走！副高勢力強→颱風往西走撲向臺灣或華南；副高退縮→颱風提早北轉去日韓。
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 卷6 單選6 & 卷7 單選4 -->
+        <article class="card" data-card-id="typ-2">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷6 單選6 ＆ 卷7 單選4</span>
+                <span class="tag-ans">正解：卷6(D) 澎湖 / 卷7(E) 8/9 2時</span>
+              </div>
+              <h3 class="err-title">颱風過境空間感：西南部豪雨 × 背風面臺東焚風</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('typ-2')">○ 我懂了</button>
+          </div>
+          <div class="err-body has-svg">
+            <div class="stack" style="gap:10px;">
+              <div class="box-mistake">
+                <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+                忘記畫「北半球低壓逆時針環流」箭頭，沒抓準迎風面與背風面的對應關係！
+              </div>
+              <div class="box-concept">
+                <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念（畫圓圈 3 秒破題）</span><br>
+                1. <strong>卷6 單選6</strong>：圖(二)累積雨量紫爆全集中在<strong>西南部（高屏/嘉南）</strong>，代表當時吹強勁<strong>西南風</strong>直灌西南部！在臺灣西側畫逆時針圓圈 → 颱風中心必在<strong>澎湖</strong>（臺灣海峽）一帶！<br>
+                2. <strong>卷7 單選4</strong>：要讓東岸的<strong>臺東</strong>發生焚風，臺東必須在<strong>背風面</strong> → 代表西側要有強勁偏西風/西北風翻越中央山脈下沉增溫！觀察路徑圖，<strong>8/9 凌晨 2 時</strong>颱風已移至臺灣西側海面，正好吹偏西/西北風過山讓臺東出現焚風！
+              </div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arTyp" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#1e3a8a"/>
+                  </marker>
+                  <marker id="arHot" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/>
+                  </marker>
+                </defs>
+                <!-- 台灣輪廓簡圖 -->
+                <path d="M 248 32 C 266 36, 270 62, 260 105 C 254 140, 244 185, 232 218 C 224 226, 218 214, 212 195 C 194 168, 185 135, 195 95 C 204 62, 224 38, 248 32 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                <!-- 中央山脈 -->
+                <path d="M 245 58 L 235 125 L 228 190" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+                <text x="200" y="76" font-size="10" font-weight="700" fill="#475569">中央山脈</text>
+
+                <!-- 颱風中心在澎湖/西側 -->
+                <circle cx="112" cy="118" r="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="4,2"/>
+                <text x="106" y="123" font-size="16" font-weight="900" fill="#dc2626">L</text>
+                <text x="72" y="88" font-size="11" font-weight="800" fill="#1e3a8a">颱風在澎湖/西側</text>
+
+                <!-- 逆時針環流箭頭 -->
+                <path d="M 92 102 A 34 34 0 0 0 92 142" fill="none" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arTyp)"/>
+                <path d="M 118 152 Q 165 170 206 162" fill="none" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arTyp)"/>
+                <text x="108" y="185" font-size="11" font-weight="800" fill="#1e3a8a">逆時針引進西南風</text>
+
+                <!-- 西南部迎風豪雨 -->
+                <ellipse cx="212" cy="164" rx="16" ry="24" fill="rgba(37,99,235,0.28)" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="115" y="218" font-size="11" font-weight="800" fill="#2563eb">🌧️ 西南部迎風面豪雨</text>
+                <line x1="185" y1="205" x2="205" y2="180" stroke="#2563eb" stroke-width="1.2"/>
+
+                <!-- 過山到臺東焚風 -->
+                <path d="M 225 148 Q 245 130 264 152" fill="none" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arHot)"/>
+                <text x="268" y="148" font-size="11.5" font-weight="800" fill="#dc2626">🔥 臺東焚風</text>
+                <text x="268" y="164" font-size="10" fill="#dc2626">(背風下沉乾熱)</text>
+              </svg>
+              <div class="svg-caption">圖解：颱風移至西側澎湖/海峽 → 南側吹西南/偏西風 → 西南豪雨、臺東焚風！</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 卷6 單選7 & 多選1 -->
+        <article class="card" data-card-id="typ-3">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷6 單選7 ＆ 多選1</span>
+                <span class="tag-ans">正解：單選7(D) / 多選1(A)(C)</span>
+              </div>
+              <h3 class="err-title">颱風中心過境氣壓 V 字曲線 × 眼與眼牆真相</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('typ-3')">○ 我懂了</button>
+          </div>
+          <div class="err-body has-svg">
+            <div class="stack" style="gap:10px;">
+              <div class="box-mistake">
+                <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+                • 單選7 你選 (C) 一直降，但題目問「通過<strong>前後 12 小時</strong>」，颱風遠離後氣壓會回升！<br>
+                • 多選1 你選了 (D)「颱風眼通過處災情最小」—大錯特錯！
+              </div>
+              <div class="box-concept">
+                <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+                • <strong>氣壓變化</strong>：颱風中心氣壓最低，靠近時驟降、登陸時最低、遠離後回升 → 呈<strong>「V 字形」</strong>(D)。<br>
+                • <strong>颱風眼</strong>：中心有<strong>下沉氣流</strong>，短暫無風無雨（A 對）。<br>
+                • <strong>颱風眼牆</strong>：緊鄰眼外圍，<strong>風速最強、降雨最大</strong>（C 對）。<br>
+                • <strong>為何眼通過處災情反而重？</strong>因為會先被「前眼牆」狂掃、短暫寧靜後，再被「後眼牆」反向再掃一次！且中心氣壓愈低，颱風愈強、災害愈大（成<strong>反比</strong>）。
+              </div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 340 185" xmlns="http://www.w3.org/2000/svg">
+                <line x1="45" y1="20" x2="45" y2="150" stroke="#334155" stroke-width="2"/>
+                <line x1="45" y1="150" x2="315" y2="150" stroke="#334155" stroke-width="2"/>
+                <text x="12" y="25" font-size="11" font-weight="700" fill="#1e293b">氣壓</text>
+                <text x="275" y="170" font-size="11" font-weight="700" fill="#1e293b">時間</text>
+                <!-- V字曲線 -->
+                <path d="M 65 40 Q 130 55 180 132 Q 230 55 295 40" fill="none" stroke="#1e3a8a" stroke-width="3.5"/>
+                <circle cx="180" cy="132" r="5" fill="#dc2626"/>
+                <line x1="180" y1="35" x2="180" y2="150" stroke="#dc2626" stroke-dasharray="4,3"/>
+                <text x="142" y="168" font-size="10.5" font-weight="800" fill="#dc2626">颱風眼通過(最低)</text>
+                <rect x="82" y="72" width="66" height="22" rx="4" fill="#fffbeb" stroke="#fde68a"/>
+                <text x="88" y="87" font-size="10" font-weight="700" fill="#b45309">前眼牆狂掃</text>
+                <rect x="212" y="72" width="66" height="22" rx="4" fill="#fffbeb" stroke="#fde68a"/>
+                <text x="218" y="87" font-size="10" font-weight="700" fill="#b45309">後眼牆再掃</text>
+              </svg>
+              <div class="svg-caption">圖解：氣壓先降後升呈 V 字形；眼通過處挨兩次眼牆重擊！</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 卷6 多選2 & 多選3 -->
+        <article class="card" data-card-id="typ-4">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷6 多選2 ＆ 多選3</span>
+                <span class="tag-ans">正解：多選2(A)(B)(E) / 多選3(D)(E)</span>
+              </div>
+              <h3 class="err-title">天氣圖觀測工具 × 衛星雲圖的真正優勢</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('typ-4')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              • 多選2 漏選了 (E) 探空氣球（畫<strong>高空</strong>天氣圖必備！），誤選了海流鹽度。<br>
+              • 多選3 誤選了 (B)「精準量測風速」—衛星在太空只能拍雲頂，無法精準測風速、氣溫或雨量！
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              • <strong>畫地面＋高空天氣圖必備三寶</strong>：(A) 地面氣象觀測坪、(B) 氣象雷達與衛星、(E) <strong>探空氣球</strong>（量高空溫壓濕風）。不需要去年歷史資料或海水鹽度。<br>
+              • <strong>衛星雲圖兩大優勢</strong>：(D) <strong>補足地面/洋面測站分布不足的空缺</strong>、(E) <strong>大尺度天氣系統（如颱風、鋒面）一目了然</strong>。<br>
+              • ⚠️ <strong>不能精準量測</strong>：氣溫、風速、雨量（精準量測要靠地面測站或探空儀）。
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 卷7 單選7 -->
+        <article class="card" data-card-id="typ-5">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷7 單選7</span>
+                <span class="tag-ans">正解：(B) 北風</span>
+              </div>
+              <h3 class="err-title">冷鋒過境臺灣時，臺北吹什麼風？</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('typ-5')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              你選了 (E) 東南風，沒看清冷鋒後方高壓 (H) 的位置！
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              看卷7 地面天氣圖：冷鋒正通過臺灣，<strong>西北方（華中）是大陸高壓 (H)</strong>，東南方氣壓較低。<br>
+              北半球地面風由高壓指向低壓並<strong>向右偏轉</strong> → 由北方吹向南方 → 臺北吹<strong>北風</strong>（故選 B）。
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. 卷6 混合1-2 -->
+        <article class="card" data-card-id="typ-6">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷6 混合1–2</span>
+                <span class="tag-ans">正解：四種鋒面符號 ＆ 未來數日「多雨」</span>
+              </div>
+              <h3 class="err-title">溫帶氣旋四種鋒面標準符號與滯留鋒天氣</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('typ-6')">○ 我懂了</button>
+          </div>
+          <div class="err-body has-svg">
+            <div class="stack" style="gap:10px;">
+              <div class="box-concept">
+                <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+                • <strong>冷鋒</strong>：藍色三角形（尖端指向暖空氣前進方向，在氣旋西/南側）。<br>
+                • <strong>暖鋒</strong>：紅色半圓形（圓弧指向冷空氣方向，在氣旋東側）。<br>
+                • <strong>囚錮鋒</strong>：紫色「同側」三角＋半圓（冷鋒追上暖鋒，位於最靠近低壓中心 L 處）。<br>
+                • <strong>滯留鋒</strong>：藍三角與紅半圓在「兩側交替」（冷暖氣團勢均力敵，停滯不動）。<br>
+                • <strong>混合2 必答</strong>：臺灣西南側形成<strong>滯留鋒</strong>且停滯不動，暖濕空氣持續被冷空氣抬升成雲致雨 → 未來數日臺灣將變得<strong>多雨</strong>！
+              </div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 360 195" xmlns="http://www.w3.org/2000/svg">
+                <!-- 冷鋒 -->
+                <text x="14" y="34" font-size="12" font-weight="800" fill="#1d4ed8">冷鋒</text>
+                <line x1="75" y1="30" x2="290" y2="30" stroke="#2563eb" stroke-width="3"/>
+                <polygon points="105,30 120,30 112.5,16" fill="#2563eb"/>
+                <polygon points="175,30 190,30 182.5,16" fill="#2563eb"/>
+                <polygon points="245,30 260,30 252.5,16" fill="#2563eb"/>
+                <text x="300" y="34" font-size="10.5" fill="#475569">三角同側</text>
+
+                <!-- 暖鋒 -->
+                <text x="14" y="79" font-size="12" font-weight="800" fill="#dc2626">暖鋒</text>
+                <line x1="75" y1="75" x2="290" y2="75" stroke="#dc2626" stroke-width="3"/>
+                <path d="M 105 75 A 8 8 0 0 1 121 75 Z" fill="#dc2626"/>
+                <path d="M 175 75 A 8 8 0 0 1 191 75 Z" fill="#dc2626"/>
+                <path d="M 245 75 A 8 8 0 0 1 261 75 Z" fill="#dc2626"/>
+                <text x="300" y="79" font-size="10.5" fill="#475569">半圓同側</text>
+
+                <!-- 囚錮鋒 -->
+                <text x="14" y="124" font-size="12" font-weight="800" fill="#7c3aed">囚錮鋒</text>
+                <line x1="75" y1="120" x2="290" y2="120" stroke="#7c3aed" stroke-width="3"/>
+                <polygon points="102,120 117,120 109.5,106" fill="#7c3aed"/>
+                <path d="M 135 120 A 8 8 0 0 1 151 120 Z" fill="#7c3aed"/>
+                <polygon points="182,120 197,120 189.5,106" fill="#7c3aed"/>
+                <path d="M 215 120 A 8 8 0 0 1 231 120 Z" fill="#7c3aed"/>
+                <text x="300" y="124" font-size="10.5" fill="#475569">同側交替</text>
+
+                <!-- 滯留鋒 -->
+                <text x="14" y="169" font-size="12" font-weight="800" fill="#0f172a">滯留鋒</text>
+                <line x1="75" y1="165" x2="290" y2="165" stroke="#334155" stroke-width="2.5"/>
+                <path d="M 100 165 A 8 8 0 0 1 116 165 Z" fill="#dc2626"/>
+                <polygon points="145,165 160,165 152.5,179" fill="#2563eb"/>
+                <path d="M 190 165 A 8 8 0 0 1 206 165 Z" fill="#dc2626"/>
+                <polygon points="235,165 250,165 242.5,179" fill="#2563eb"/>
+                <text x="300" y="169" font-size="10.5" fill="#475569">異側交替</text>
+              </svg>
+              <div class="svg-caption">圖解：冷三、暖半、囚同側、滯留兩側相反！</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: Ch.4 深藍的脈動 (卷8)
+         ========================================================= -->
+    <section id="tab-ch4-ocean" class="tab-panel">
+      <div class="stack">
+
+        <!-- 1. 卷8 單選1 -->
+        <article class="card" data-card-id="ocn-1">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷8 單選1（粗心防雷提醒）</span>
+                <span class="tag-ans">正解：(C) 30°N, 37‰</span>
+              </div>
+              <h3 class="err-title">鹽度單位是千分比「‰」，不是百分比「%」！</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('ocn-1')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">⚠️ 粗心陷阱</span><br>
+              選項 (B) 寫 30°N, 37%（百分比！比死海還鹹十倍！），選項 (C) 才是 30°N, <strong>37‰</strong>（千分比）！考場一定要看清多那一顆小圓圈！
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              • 全球海水鹽度平均約 <strong>35‰</strong>（每 1000 克海水含 35 克鹽）。<br>
+              • <strong>副熱帶 30°N / 30°S</strong> 受副熱帶高壓下沉氣流影響，晴朗少雨，<strong>蒸發量遠大於降水量</strong> → 鹽度最高（大西洋可達 <strong>37‰</strong>）。
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 卷8 單選5 -->
+        <article class="card" data-card-id="ocn-2">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷8 單選5</span>
+                <span class="tag-ans">正解：(B)</span>
+              </div>
+              <h3 class="err-title">大洋表層環流繞行一圈要多久？</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('ocn-2')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              你選了 (D)，但赤道盛行東風，所以南北赤道海流向西流是對的！錯的是 (B)「繞行一圈大約三個月」。
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念</span><br>
+              大洋表層環流流速約每秒 1 公尺，但三大洋動輒寬達數千至上萬公里，繞整個大洋環流一圈需要<strong>「好幾年」</strong>（絕對不是三個月）！<br>
+              📌 順便複習：北半球低至中緯度表層環流呈<strong>順時針</strong>繞行（黑潮、墨西哥灣流都是西邊界強暖流）。
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 卷8 單選6 -->
+        <article class="card" data-card-id="ocn-3">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷8 單選6</span>
+                <span class="tag-ans">正解：(A)</span>
+              </div>
+              <h3 class="err-title">祕魯外海海氣交互作用：因果骨牌推導</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('ocn-3')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              你選了 (D)「東風更強使湧升流減弱」—完全相反！東風是把表層水吹離祕魯海岸的「離岸風」，吹越強、深層冷水補上來越多（湧升流<strong>增強</strong>）！
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念（超順因果骨牌）</span><br>
+              氣溫 30°C &gt; 海溫 25°C<br>
+              ① <strong>大氣向海洋放熱</strong>（熱量由高溫大氣進入低溫海洋 → <strong>A 正確！</strong>）<br>
+              ② 空氣放熱變冷下沉 → 氣壓<strong>升高</strong>（不是降低，B 錯）<br>
+              ③ 東太高壓更強 → 赤道東風<strong>更強</strong><br>
+              ④ 離岸風更強 → 祕魯外海湧升流<strong>增強</strong>（海溫更低，D、E 錯）
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 卷8 單選7 -->
+        <article class="card" data-card-id="ocn-4">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷8 單選7</span>
+                <span class="tag-ans">正解：(A)</span>
+              </div>
+              <h3 class="err-title">聖嬰現象終極對照：正常年 vs 聖嬰年</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('ocn-4')">○ 我懂了</button>
+          </div>
+          <div class="err-body has-svg">
+            <div class="stack" style="gap:10px;">
+              <div class="box-mistake">
+                <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+                題目問「何者錯誤」，你誤選了 (E)。聖嬰年暖水往東跑，印尼變乾旱確實容易發生森林大火！(A)「赤道盛行東風明顯<strong>增強</strong>」才是錯的——聖嬰年是東風<strong>減弱</strong>！
+              </div>
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>比較項目</th>
+                    <th>正常年</th>
+                    <th>🔥 聖嬰年 (El Niño)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>赤道東風</strong></td>
+                    <td>強勁吹向西</td>
+                    <td style="color:#dc2626;font-weight:700;">明顯減弱</td>
+                  </tr>
+                  <tr>
+                    <td><strong>西太 (印尼/澳洲)</strong></td>
+                    <td>海溫高、低壓多雨</td>
+                    <td style="color:#dc2626;font-weight:700;">海溫降、乾旱、森林大火</td>
+                  </tr>
+                  <tr>
+                    <td><strong>東太 (祕魯)</strong></td>
+                    <td>湧升流強、海溫低、高壓乾旱、漁獲多</td>
+                    <td style="color:#dc2626;font-weight:700;">暖水東移、湧升流弱、低壓豪雨、漁獲減</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arW" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L6,3 z" fill="#1e3a8a"/>
+                  </marker>
+                  <marker id="arUp" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L6,3 z" fill="#0284c7"/>
+                  </marker>
+                </defs>
+                <!-- 上半：正常年 -->
+                <text x="12" y="18" font-size="11.5" font-weight="800" fill="#1e3a8a">① 正常年（強東風 → 西暖多雨、東冷湧升）</text>
+                <rect x="20" y="50" width="340" height="62" fill="#e0f2fe" stroke="#94a3b8"/>
+                <!-- 暖水池偏西 -->
+                <polygon points="20,50 360,50 360,58 20,90" fill="#fca5a5"/>
+                <!-- 斜溫層 -->
+                <line x1="20" y1="90" x2="360" y2="58" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/>
+                <!-- 強東風 -->
+                <line x1="300" y1="36" x2="90" y2="36" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arW)"/>
+                <text x="165" y="32" font-size="10" font-weight="800" fill="#1e3a8a">強赤道東風</text>
+                <!-- 標籤 -->
+                <text x="26" y="45" font-size="10" font-weight="700" fill="#1d4ed8">🌧️印尼(西)</text>
+                <text x="288" y="45" font-size="10" font-weight="700" fill="#475569">☀️祕魯(東)</text>
+                <line x1="335" y1="106" x2="335" y2="68" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arUp)"/>
+                <text x="268" y="102" font-size="10" font-weight="700" fill="#0284c7">強湧升流(魚多)</text>
+
+                <!-- 下半：聖嬰年 -->
+                <text x="12" y="142" font-size="11.5" font-weight="800" fill="#dc2626">② 聖嬰年（東風減弱 → 暖水東移、西旱東雨）</text>
+                <rect x="20" y="174" width="340" height="62" fill="#e0f2fe" stroke="#94a3b8"/>
+                <!-- 暖水東移變平 -->
+                <polygon points="20,174 360,174 360,206 20,196" fill="#fca5a5"/>
+                <line x1="20" y1="196" x2="360" y2="206" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/>
+                <!-- 弱東風 -->
+                <line x1="230" y1="160" x2="155" y2="160" stroke="#64748b" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arW)"/>
+                <text x="155" y="155" font-size="10" font-weight="700" fill="#dc2626">東風減弱</text>
+                <!-- 標籤 -->
+                <text x="26" y="169" font-size="10" font-weight="800" fill="#b45309">🔥印尼乾旱大火</text>
+                <text x="256" y="169" font-size="10" font-weight="800" fill="#1d4ed8">🌧️祕魯豪雨低壓</text>
+                <text x="242" y="228" font-size="10" font-weight="700" fill="#dc2626">湧升流減弱(漁獲大減)</text>
+              </svg>
+              <div class="svg-caption">圖解：口訣「聖嬰東風弱、暖水往東跑，東太暖雨少魚、西太冷乾失火」！</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 卷8 多選3 -->
+        <article class="card" data-card-id="ocn-5">
+          <div class="err-header">
+            <div>
+              <div class="tag-row">
+                <span class="tag-paper">卷8 多選3</span>
+                <span class="tag-ans">正解：(A)(C)(D)</span>
+              </div>
+              <h3 class="err-title">臺灣「瘋狗浪」三大高風險地點與時機</h3>
+            </div>
+            <button class="check-btn" onclick="toggleCard('ocn-5')">○ 我懂了</button>
+          </div>
+          <div class="err-body">
+            <div class="box-mistake">
+              <span class="label-mini" style="color:#dc2626;">❌ 原題錯因</span><br>
+              漏選了 (A) 野柳海岬、(C) 西子灣防波堤，誤選了 (E) 退潮時的愛河河岸（內河河岸幾乎不會有外海傳入的長浪瘋狗浪）。
+            </div>
+            <div class="box-concept">
+              <span class="label-mini" style="color:#1d4ed8;">💡 秒懂觀念（瘋狗浪三大熱點）</span><br>
+              瘋狗浪由外海「長浪（湧浪）」傳至陡峭地形或突出處，波浪能量集中驟然拍上岸形成：<br>
+              1. <strong>突出海岬</strong>：波浪折射使能量集中於海岬 → <strong>(A) 東北季風吹襲的野柳海岬</strong>。<br>
+              2. <strong>防波堤前端 / 礁石陡岸</strong>：水深驟淺無緩衝 → <strong>(C) 西南氣流吹襲的西子灣防波堤前端</strong>。<br>
+              3. <strong>颱風長浪提前抵達</strong>：颱風還在遠海、岸邊「尚無風雨」時長浪已先到 → <strong>(D) 海上颱風警報已發布的東北角龍洞礁石海岸</strong>。<br>
+              ❌ <strong>非熱點</strong>：寬廣平坦的高美濕地（淺灘提早消耗波能）、退潮時的愛河岸。
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: 5分鐘考前快篩測驗
+         ========================================================= -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card" style="margin-bottom:18px; background: linear-gradient(135deg, #eff6ff 0%, #fffbeb 100%); border-color:#bfdbfe;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 style="margin:0 0 4px 0; font-size:1.15rem; font-weight:800; color:#1e3a8a;">
+              ⚡ 5 分鐘考前快篩測驗（15 題高擬真錯題改編）
+            </h2>
+            <p style="margin:0; font-size:0.88rem; color:#475569;">
+              涵蓋卷 5～卷 8 所有關鍵失分觀念！支援即時批改、名師詳解與錯題重練。
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnSubmitQuiz" class="btn btn-primary" onclick="submitQuiz()">✅ 交卷批改</button>
+            <button id="btnRetryWrong" class="btn btn-amber" style="display:none;" onclick="retryWrongOnly()">🔁 只練錯題</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">↺ 重新測驗</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 成績結果區 -->
+      <div id="quizResultBox" class="card" style="display:none; margin-bottom:18px; border:2px solid #1e3a8a;">
+        <!-- JS 動態填入 -->
+      </div>
+
+      <!-- 測驗題目列表 -->
+      <div id="quizContainer" class="stack">
+        <!-- JS 動態渲染 15 題 -->
+      </div>
+
+      <div style="margin-top:20px; text-align:center;">
+        <button class="btn btn-primary" style="padding:12px 28px; font-size:1rem;" onclick="submitQuiz()">
+          ✅ 完成作答，立即看分數與詳解
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 輕量提示條 (無 alert) -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================
+       資料定義：8 條必背口訣 + 15 題快篩測驗
+       ========================================================= */
+    const MNEMONICS = [
+      {
+        id: "m-1",
+        tag: "大氣成分與分層",
+        rhyme: "「氮氧氬九九九，溫室靠水碳；平流最大仍是氮，對流熱厚冷薄算」",
+        detail: "固定氣體(N₂/O₂/Ar)在80km下占99.9%比例固定；水氣與CO₂才是溫室氣體；夏天/赤道熱→對流層頂較高。"
+      },
+      {
+        id: "m-2",
+        tag: "氣壓與高度速算",
+        rhyme: "「五點五砍一半(500)，十二剩兩成(200)；底層擠降超快，上升一公里降六點五」",
+        detail: "5.5km=500hPa(50%大氣)、12km=200hPa(80%在以下)；0→1km降幅遠大於7→8km；武嶺3.3km降21.45°C。"
+      },
+      {
+        id: "m-3",
+        tag: "三力平衡與高空風",
+        rhyme: "「高往低垂等壓，北右科氏反摩擦；越往高空越順轉，東風上飄東南東」",
+        detail: "地面風受三力平衡(科氏+摩擦抵銷氣壓梯度力)；北半球高空摩擦力消失，風向右(順時針)轉20°：東90°→東南東110°。"
+      },
+      {
+        id: "m-4",
+        tag: "等壓面與熱力環流",
+        rhyme: "「右高冷密沉下去，左低熱膨升上來；地面高吹向低處，高空反著吹回來」",
+        detail: "冷空氣密度大下沉→地面高壓(1030H)、高空低壓(190L)；暖空氣膨脹上升→地面低壓(1000L)、高空高壓(200H)。"
+      },
+      {
+        id: "m-5",
+        tag: "颱風導引與過境結構",
+        rhyme: "「副高導引太平洋，登陸氣壓 V 字降；眼內下沉無風雨，眼牆掃兩次災情重」",
+        detail: "西北太平洋颱風靠「太平洋副熱帶高壓」導引；中心過境氣壓先降後升呈V形；眼通過處挨前後眼牆兩次重擊。"
+      },
+      {
+        id: "m-6",
+        tag: "颱風豪雨與臺東焚風",
+        rhyme: "「颱風西邊澎湖待，西南風灌高屏來；翻過中央山脈後，背風臺東吹焚風」",
+        detail: "北半球逆時針環流：颱風中心在西側海峽時，西南/偏西風直灌西南部迎風豪雨，過山沉降讓背風臺東乾熱起焚風。"
+      },
+      {
+        id: "m-7",
+        tag: "氣象觀測與鋒面符號",
+        rhyme: "「衛星補海看大局，測溫測雨不精準；冷三暖半囚同側，滯留交錯雨下不停」",
+        detail: "地面+高空圖靠觀測坪、雷達衛星、探空氣球；衛星強在補洋面空缺與看大尺度系統；滯留鋒停滯帶來連日豪雨。"
+      },
+      {
+        id: "m-8",
+        tag: "海洋鹽度、環流與聖嬰",
+        rhyme: "「三十緯度蒸發強(37‰)，表流繞圈好幾年；聖嬰東風一減弱，東暖多雨西旱災」",
+        detail: "鹽度單位千分比‰；祕魯氣溫>海溫→大氣放熱升壓強東風強湧升；聖嬰年東風弱→暖水東移、祕魯多雨少魚、印尼大火。"
+      }
+    ];
+
+    const ALL_CARD_IDS = [
+      "atmo-1","atmo-2","atmo-3","atmo-4","atmo-5","atmo-6","atmo-7","atmo-8","atmo-9",
+      "typ-1","typ-2","typ-3","typ-4","typ-5","typ-6",
+      "ocn-1","ocn-2","ocn-3","ocn-4","ocn-5"
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: 1, type: "single", tag: "卷5 單選1",
+        q: "關於地球大氣組成的敘述，下列何者「錯誤」？",
+        options: [
+          "氮氣、氧氣和氬氣稱為固定氣體，合占大氣約 99.9%",
+          "水氣和二氧化碳含量會隨地區與季節不同而變動",
+          "能產生溫室效應的主要氣體是固定氣體",
+          "因為有大氣的溫室效應，地表水才能以液態形式存在"
+        ],
+        ans: [2],
+        exp: "固定氣體(N₂、O₂、Ar)不會吸收長波輻射；能產生溫室效應的是「變動氣體」如水氣、二氧化碳、甲烷等。"
+      },
+      {
+        id: 2, type: "single", tag: "卷5 單選2 / 卷7 單選1",
+        q: "關於氣壓與大氣垂直結構的敘述，下列何者「正確」？",
+        options: [
+          "約有一半的大氣聚集在離地表 12 公里以下的高度",
+          "高度由 0 公里上升至 1 公里與 7 公里上升至 8 公里，氣壓下降值差不多",
+          "聖母峰頂空氣稀薄，氧氣占該處空氣體積的比例遠低於 20.9%",
+          "約有一半的大氣聚集在離地表 5.5 公里以下，且底層氣壓隨高度變化率大於高層"
+        ],
+        ans: [3],
+        exp: "5.5 km = 500 hPa(一半大氣)，12 km = 200 hPa(80%大氣)。底層空氣密度最大，0→1km 氣壓降幅遠大於 7→8km；80km以下氧氣比例皆為20.9%。"
+      },
+      {
+        id: 3, type: "single", tag: "卷5 單選3 & 單選4",
+        q: "關於對流層與平流層的特徵，下列何者「正確」？",
+        options: [
+          "平流層中含量最多的氣體是臭氧",
+          "對流層在較熱的季節（夏天），對流層頂高度較高",
+          "緯度愈高的極區，對流層厚度愈厚",
+          "氣壓梯度力愈大，風的轉向力愈強，但風速維持不變"
+        ],
+        ans: [1],
+        exp: "平流層最大量氣體仍是「氮氣(78%)」；對流層「熱厚冷薄」，故夏天/赤道較厚、冬天/兩極較薄；氣壓梯度力愈大風速愈快。"
+      },
+      {
+        id: 4, type: "multi", tag: "卷5 多選2（應選 2 項）", need: 2,
+        q: "北半球地面低氣壓北側的甲點（北高壓 1012 hPa、南低壓 1008 hPa），氣流達等速運動時，下列哪些敘述正確？",
+        options: [
+          "甲點的風向是西南風",
+          "垂直等壓線由 1012 指向 1008 的力是科氏力",
+          "與風向完全相反的力是地面摩擦力",
+          "科氏力與地面摩擦力的合力，與氣壓梯度力互相抵銷，三力合力為零"
+        ],
+        ans: [2, 3],
+        exp: "低壓北側逆時針吹向西南方，代表風「來自東北」= 東北風；垂直等壓線高往低是氣壓梯度力；反風向為摩擦力，且科氏力+摩擦力抵銷氣壓梯度力。"
+      },
+      {
+        id: 5, type: "single", tag: "卷7 單選2",
+        q: "假設北半球地面風與等壓線夾角為 20°，高空地轉風平行等壓線（夾角 0°）。若高空與地面等壓線方向相同，當地面吹「東風」時，3 公里高空應吹何種風？",
+        options: [
+          "北北東風",
+          "東北東風",
+          "東風",
+          "東南東風"
+        ],
+        ans: [3],
+        exp: "口訣：北半球越往高空越向右（順時針）轉！地面東風 (90°) + 順時針轉 20° = 110° = 東南東風。"
+      },
+      {
+        id: 6, type: "multi", tag: "卷7 多選3（應選 2 項）", need: 2,
+        q: "某大氣剖面圖顯示：地面右方 1030 hPa(H)、左方 1000 hPa(L)；12 公里高空左方 200 hPa(H)、右方 190 hPa(L)。下列哪些敘述正確？",
+        options: [
+          "右方大氣密度比左方大",
+          "地面水平氣流往右流動",
+          "左方的垂直氣流往上流動",
+          "12 公里高的水平氣流往左流動"
+        ],
+        ans: [0, 2],
+        exp: "地面右高左低→地面往左吹；高空左高右低→高空往右吹。右方冷縮密度大下沉，左方熱膨上升。"
+      },
+      {
+        id: 7, type: "single", tag: "卷7 混合1–2",
+        q: "若某日臺中海岸氣壓 1000 百帕、氣溫 30°C，則海拔 3.3 公里的合歡山武嶺，其氣壓、氣溫及「武嶺以下」的空氣質量占比分別約為何？",
+        options: [
+          "500 百帕、8.5°C、占 50%",
+          "700 百帕、8.5°C、占 30%",
+          "700 百帕、8.5°C、占 70%",
+          "800 百帕、17°C、占 20%"
+        ],
+        ans: [1],
+        exp: "降溫 3.3×6.5 = 21.45°C → 30-21.45 ≈ 8.5°C；3.3km 氣壓約 700 hPa（以上占 70%，故以下占 100%-70% = 30%）。"
+      },
+      {
+        id: 8, type: "single", tag: "卷6 單選4 & 單選7",
+        q: "西北太平洋颱風路徑常受哪個天氣系統導引？且當颱風中心登陸通過花蓮前後 12 小時，花蓮測站氣壓變化呈現何種圖形？",
+        options: [
+          "蒙古高壓；持續直線下降",
+          "太平洋副熱帶高壓；持續直線下降",
+          "太平洋副熱帶高壓；先降後升呈 V 字形",
+          "青藏高原低壓；先升後降呈倒 V 字形"
+        ],
+        ans: [2],
+        exp: "西北太平洋颱風受「太平洋副熱帶高壓」外圍氣流導引；中心過境時氣壓先驟降至最低再回升，呈 V 字形。"
+      },
+      {
+        id: 9, type: "single", tag: "卷6 單選6 / 卷7 單選4",
+        q: "當颱風中心移動至臺灣西側的「澎湖一帶」時，受逆時針環流與中央山脈地形影響，臺灣最可能出現何種現象？",
+        options: [
+          "西南部迎風面豪雨，背風面臺東發生焚風",
+          "東北部迎風面豪雨，背風面屏東發生焚風",
+          "全臺皆在颱風眼內，無風無雨",
+          "北部吹強烈北風，臺北發生焚風"
+        ],
+        ans: [0],
+        exp: "颱風在西側澎湖時，南側逆時針氣流引進西南/偏西風→西南部迎風面豪雨，氣流翻越中央山脈下沉增溫→背風面臺東起焚風！"
+      },
+      {
+        id: 10, type: "multi", tag: "卷6 多選1（應選 2 項）", need: 2,
+        q: "下列關於颱風眼與眼牆的特質，哪些敘述「正確」？",
+        options: [
+          "颱風眼內有下沉氣流，短暫無風無雨",
+          "颱風眼牆的風速最強，降雨最大",
+          "颱風眼通過的地方無風無雨，因此災情最小",
+          "颱風的災害程度通常與颱風中心氣壓成正比"
+        ],
+        ans: [0, 1],
+        exp: "眼通過處會先後被前、後眼牆掃過兩次，災情仍重！且中心氣壓愈低、颱風愈強，災害程度愈大（成反比）。"
+      },
+      {
+        id: 11, type: "multi", tag: "卷6 多選2 & 多選3（應選 2 項）", need: 2,
+        q: "關於氣象觀測工具與衛星雲圖的敘述，下列哪些「正確」？",
+        options: [
+          "衛星雲圖可以精準量測海面風速與地面雨量",
+          "繪製高空天氣圖必須仰賴探空氣球等高空觀測資料",
+          "衛星雲圖能補足廣大洋面與偏遠地區測站不足的空缺",
+          "繪製當日東亞天氣圖必須參考海水鹽度與去年同期資料"
+        ],
+        ans: [1, 2],
+        exp: "衛星雲圖優勢是「補足測站空缺」與「大尺度系統一目了然」，無法精準測風速/雨量/氣溫；畫高空天氣圖需探空氣球。"
+      },
+      {
+        id: 12, type: "single", tag: "卷7 單選7 / 卷6 混合1",
+        q: "當溫帶氣旋的「冷鋒」過境臺灣（西北方為大陸高壓），臺北最可能吹什麼風？又若鋒面停滯在臺灣西南側成為「滯留鋒」，其符號與影響為何？",
+        options: [
+          "東南風；同側三角加半圓，臺灣變得乾燥",
+          "北風；兩側交替三角與半圓，未來數日臺灣多雨",
+          "西南風；同側半圓，臺灣晴朗炎熱",
+          "北風；同側三角加半圓，臺灣變得乾燥"
+        ],
+        ans: [1],
+        exp: "冷鋒過境西北高壓影響→臺北吹北風；滯留鋒為「兩側交替」的藍三角與紅半圓，停滯不動會帶來連日多雨。"
+      },
+      {
+        id: 13, type: "single", tag: "卷8 單選1 & 單選5",
+        q: "關於大洋鹽度與低至中緯度表層海流的敘述，下列何者「正確」？",
+        options: [
+          "大西洋鹽度最高在赤道 0°，約為 35%",
+          "大西洋鹽度最高在 30°N，約為 37%",
+          "大洋表層環流流速每秒 1 公尺，繞行一圈只需約三個月",
+          "大西洋鹽度最高在副熱帶 30°N 約 37‰，且表層環流繞一圈需耗時好幾年"
+        ],
+        ans: [3],
+        exp: "鹽度單位是千分比 ‰（不是 %！），30°N 蒸發大於降水鹽度最高約 37‰；大洋遼闊，表層環流繞行一圈需要「好幾年」。"
+      },
+      {
+        id: 14, type: "single", tag: "卷8 單選6 & 單選7",
+        q: "關於赤道太平洋海氣交互作用與「聖嬰現象」的敘述，下列何者「正確」？",
+        options: [
+          "正常年祕魯外海氣溫 30°C、海溫 25°C 時，大氣會向海洋放熱，使氣壓升高、東風與湧升流增強",
+          "聖嬰現象發生時，赤道海面盛行東風會明顯增強",
+          "聖嬰現象發生時，祕魯外海湧升流增強，漁獲量暴增",
+          "聖嬰現象發生時，印尼熱帶雨林降雨暴增，不易發生森林大火"
+        ],
+        ans: [0],
+        exp: "氣溫 30°C > 海溫 25°C → 大氣向海洋放熱(A對)。聖嬰年是赤道東風「減弱」，暖水東移，祕魯湧升流弱漁獲少、印尼乾旱易森林大火。"
+      },
+      {
+        id: 15, type: "multi", tag: "卷8 多選3（應選 3 項）", need: 3,
+        q: "下列臺灣何時、何地最容易發生危險的「瘋狗浪」？（應選 3 項）",
+        options: [
+          "強勁東北季風吹襲下的野柳海岬",
+          "寬廣平坦的高美濕地潮間帶",
+          "西南氣流吹襲下的西子灣防波堤前端",
+          "海上颱風警報已發布，在尚無風雨的東北角龍洞礁石海岸",
+          "退潮時的愛河河岸"
+        ],
+        ans: [0, 2, 3],
+        exp: "瘋狗浪好發於「突出海岬(野柳)」、「防波堤前端(西子灣)」、「颱風長浪提前抵達的礁石陡岸(龍洞)」；平坦濕地與內河岸非熱點。"
+      }
+    ];
+
+    /* =========================================================
+       狀態管理 (含 localStorage 安全讀寫)
+       ========================================================= */
+    const STORAGE_KEY = "es_30min_sprint_v1";
+    let state = {
+      masteredMnemonics: [],
+      understoodCards: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.masteredMnemonics)) state.masteredMnemonics = parsed.masteredMnemonics;
+          if (Array.isArray(parsed.understoodCards)) state.understoodCards = parsed.understoodCards;
+        }
+      } catch (e) { /* 忽略私密瀏覽限制 */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       輕量提示條 (無 alert)
+       ========================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    /* =========================================================
+       30 分鐘三階段倒數計時器
+       ========================================================= */
+    const TOTAL_SECONDS = 30 * 60;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById("timerDisplay");
+      disp.textContent = formatTime(remainingSeconds);
+      if (remainingSeconds <= 300) disp.classList.add("urgent");
+      else disp.classList.remove("urgent");
+
+      // 三階段判斷 (0-10分、10-20分、20-30分)
+      const elapsed = TOTAL_SECONDS - remainingSeconds;
+      const s1 = document.getElementById("stage1");
+      const s2 = document.getElementById("stage2");
+      const s3 = document.getElementById("stage3");
+
+      [s1, s2, s3].forEach(el => el.classList.remove("active", "done"));
+
+      if (elapsed < 600) {
+        s1.classList.add("active");
+      } else if (elapsed < 1200) {
+        s1.classList.add("done");
+        s2.classList.add("active");
+      } else {
+        s1.classList.add("done");
+        s2.classList.add("done");
+        s3.classList.add("active");
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("btnStartPause");
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        btn.textContent = "▶ 繼續衝刺";
+      } else {
+        if (remainingSeconds <= 0) remainingSeconds = TOTAL_SECONDS;
+        isRunning = true;
+        btn.textContent = "⏸ 暫停";
+        timerInterval = setInterval(() => {
+          remainingSeconds--;
+          updateTimerUI();
+          if (remainingSeconds === 1200) showToast("⏰ 已過 10 分鐘！建議切換到【階段二：颱風與觀測】");
+          if (remainingSeconds === 600) showToast("⏰ 最後 10 分鐘！建議切換到【階段三：海洋與快篩測驗】");
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            isRunning = false;
+            btn.textContent = "▶ 重新計時";
+            showToast("🔔 30 分鐘衝刺完成！深呼吸，準備考場拿高分！");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      remainingSeconds = TOTAL_SECONDS;
+      document.getElementById("btnStartPause").textContent = "▶ 開始衝刺";
+      updateTimerUI();
+      showToast("⏱ 計時器已重設為 30:00");
+    }
+
+    /* =========================================================
+       分頁切換
+       ========================================================= */
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabId}`);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================
+       口訣牆渲染與互動
+       ========================================================= */
+    function renderMnemonics() {
+      const grid = document.getElementById("mnemonicGrid");
+      grid.innerHTML = MNEMONICS.map((m, idx) => {
+        const isMastered = state.masteredMnemonics.includes(m.id);
+        return `
+          <div class="mnemonic-card ${isMastered ? "mastered" : ""}" onclick="toggleMnemonic('${m.id}')">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:0.75rem; font-weight:800; color:#64748b;">口訣 #${idx + 1}｜${m.tag}</span>
+                <span style="font-size:0.75rem; font-weight:800; padding:2px 9px; border-radius:999px; ${isMastered ? "background:#059669;color:#fff;" : "background:#f1f5f9;color:#475569;"}">
+                  ${isMastered ? "✓ 已背熟" : "點我標記已背熟"}
+                </span>
+              </div>
+              <div class="mnemonic-rhyme">${m.rhyme}</div>
+            </div>
+            <div style="font-size:0.84rem; color:#475569; border-top:1px dashed #e2e8f0; padding-top:8px;">
+              ${m.detail}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleMnemonic(id) {
+      const idx = state.masteredMnemonics.indexOf(id);
+      if (idx >= 0) state.masteredMnemonics.splice(idx, 1);
+      else state.masteredMnemonics.push(id);
+      saveState();
+      renderMnemonics();
+      updateAllProgress();
+    }
+
+    /* =========================================================
+       錯題卡片「我懂了」互動
+       ========================================================= */
+    function toggleCard(cardId) {
+      const idx = state.understoodCards.indexOf(cardId);
+      if (idx >= 0) state.understoodCards.splice(idx, 1);
+      else state.understoodCards.push(cardId);
+      saveState();
+      syncCardUI();
+      updateAllProgress();
+    }
+
+    function syncCardUI() {
+      ALL_CARD_IDS.forEach(id => {
+        const card = document.querySelector(`[data-card-id="${id}"]`);
+        if (!card) return;
+        const btn = card.querySelector(".check-btn");
+        const done = state.understoodCards.includes(id);
+        card.classList.toggle("understood", done);
+        btn.classList.toggle("checked", done);
+        btn.textContent = done ? "✓ 我懂了" : "○ 我懂了";
+      });
+    }
+
+    function updateAllProgress() {
+      const mDone = state.masteredMnemonics.length;
+      const mTotal = MNEMONICS.length;
+      const mPct = Math.round((mDone / mTotal) * 100);
+      document.getElementById("mnemonicProgressBadge").textContent = `口訣掌握度：${mPct}% (${mDone}/${mTotal})`;
+      document.getElementById("badge-overview").textContent = `${mDone}/${mTotal}`;
+
+      const atmoDone = state.understoodCards.filter(id => id.startsWith("atmo-")).length;
+      const typDone = state.understoodCards.filter(id => id.startsWith("typ-")).length;
+      const ocnDone = state.understoodCards.filter(id => id.startsWith("ocn-")).length;
+
+      document.getElementById("badge-atmo").textContent = `${atmoDone}/9`;
+      document.getElementById("badge-typhoon").textContent = `${typDone}/6`;
+      document.getElementById("badge-ocean").textContent = `${ocnDone}/5`;
+
+      const totalItems = mTotal + ALL_CARD_IDS.length; // 28
+      const totalDone = mDone + state.understoodCards.length;
+      const totalPct = Math.round((totalDone / totalItems) * 100);
+      document.getElementById("overallMasteryText").textContent = `${totalPct}% (${totalDone}/${totalItems})`;
+      document.getElementById("overallMasteryBar").style.width = `${totalPct}%`;
+    }
+
+    function resetAllProgress() {
+      state.masteredMnemonics = [];
+      state.understoodCards = [];
+      saveState();
+      renderMnemonics();
+      syncCardUI();
+      updateAllProgress();
+      showToast("已重設所有複習進度");
+    }
+
+    /* =========================================================
+       5 分鐘考前快篩測驗引擎 (15題 單選/多選 + 錯題重練)
+       ========================================================= */
+    let activeQuizIds = QUIZ_DATA.map(q => q.id);
+    let userAnswers = {}; // { qid: [optIndex, ...] }
+    let quizSubmitted = false;
+    let lastWrongIds = [];
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      const letters = ["A", "B", "C", "D", "E"];
+      const questions = QUIZ_DATA.filter(q => activeQuizIds.includes(q.id));
+
+      container.innerHTML = questions.map((item, idx) => {
+        const chosen = userAnswers[item.id] || [];
+        const isCorrect = quizSubmitted && arraysEqual(chosen, item.ans);
+
+        let statusHtml = "";
+        if (quizSubmitted) {
+          statusHtml = isCorrect
+            ? `<span style="color:#059669;font-weight:800;font-size:0.85rem;">✅ 答對！</span>`
+            : `<span style="color:#dc2626;font-weight:800;font-size:0.85rem;">❌ 答錯（正解：${item.ans.map(i => letters[i]).join("")}）</span>`;
+        }
+
+        const optsHtml = item.options.map((optText, oIdx) => {
+          let cls = "quiz-option";
+          if (!quizSubmitted) {
+            if (chosen.includes(oIdx)) cls += " selected";
+          } else {
+            if (item.ans.includes(oIdx)) cls += " correct";
+            else if (chosen.includes(oIdx) && !item.ans.includes(oIdx)) cls += " wrong";
+          }
+          return `
+            <button class="${cls}" ${quizSubmitted ? "disabled" : ""} onclick="selectOption(${item.id}, ${oIdx}, '${item.type}')">
+              <span class="opt-key">${letters[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join("");
+
+        const expHtml = quizSubmitted ? `
+          <div class="box-concept" style="margin-top:10px;">
+            <span class="label-mini" style="color:#1d4ed8;">💡 名師詳解</span><br>
+            ${item.exp}
+          </div>
+        ` : "";
+
+        return `
+          <div class="card" style="${quizSubmitted ? (isCorrect ? "border-color:#6ee7b7;" : "border-color:#fca5a5;") : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div class="tag-row">
+                <span class="tag-paper">第 ${idx + 1} 題</span>
+                <span class="tag-ans">${item.type === "single" ? "單選題" : `多選題`}｜${item.tag}</span>
+              </div>
+              ${statusHtml}
+            </div>
+            <div style="font-size:1.02rem; font-weight:700; margin-bottom:12px; color:#0f172a;">
+              ${item.q}
+            </div>
+            <div>${optsHtml}</div>
+            ${expHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectOption(qId, oIdx, type) {
+      if (quizSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = [];
+
+      if (type === "single") {
+        userAnswers[qId] = [oIdx];
+      } else {
+        const pos = userAnswers[qId].indexOf(oIdx);
+        if (pos >= 0) userAnswers[qId].splice(pos, 1);
+        else userAnswers[qId].push(oIdx);
+        userAnswers[qId].sort((a, b) => a - b);
+      }
+      renderQuiz();
+    }
+
+    function arraysEqual(a, b) {
+      if (!a || !b || a.length !== b.length) return false;
+      return a.every((v, i) => v === b[i]);
+    }
+
+    function submitQuiz() {
+      const questions = QUIZ_DATA.filter(q => activeQuizIds.includes(q.id));
+      let correctCount = 0;
+      lastWrongIds = [];
+
+      questions.forEach(q => {
+        const chosen = userAnswers[q.id] || [];
+        if (arraysEqual(chosen, q.ans)) correctCount++;
+        else lastWrongIds.push(q.id);
+      });
+
+      quizSubmitted = true;
+      renderQuiz();
+
+      const score = Math.round((correctCount / questions.length) * 100);
+      let comment = "";
+      if (score === 100) comment = "🏆 滿分神級通關！所有陷阱都已經被你識破，考場直接收割高分！";
+      else if (score >= 85) comment = "🔥 非常穩！把剛剛錯的那幾題詳解再瞄一眼，段考 90+ 穩拿！";
+      else if (score >= 65) comment = "👍 進步很大！點一下「只練錯題」，把剩餘漏洞補起來就無敵了！";
+      else comment = "💪 別緊張！剛複習完還在吸收，點「只練錯題」立刻把關鍵觀念刻進大腦！";
+
+      const resultBox = document.getElementById("quizResultBox");
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div style="font-size:0.85rem; font-weight:700; color:#64748b;">本次快篩成績</div>
+            <div style="font-size:2rem; font-weight:900; color:${score >= 80 ? "#059669" : "#d97706"}; line-height:1.2;">
+              ${score} 分 <span style="font-size:1rem; color:#475569; font-weight:700;">（答對 ${correctCount} / ${questions.length} 題）</span>
+            </div>
+            <p style="margin:6px 0 0 0; font-size:0.93rem; font-weight:700; color:#1e293b;">${comment}</p>
+          </div>
+          ${lastWrongIds.length > 0 ? `<button class="btn btn-amber" onclick="retryWrongOnly()">🔁 立即重練錯題 (${lastWrongIds.length} 題)</button>` : ""}
+        </div>
+      `;
+
+      document.getElementById("btnRetryWrong").style.display = lastWrongIds.length > 0 ? "inline-flex" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`批改完成！得分 ${score} 分`);
+    }
+
+    function retryWrongOnly() {
+      if (lastWrongIds.length === 0) return;
+      activeQuizIds = [...lastWrongIds];
+      userAnswers = {};
+      quizSubmitted = false;
+      document.getElementById("quizResultBox").style.display = "none";
+      document.getElementById("btnRetryWrong").style.display = "none";
+      renderQuiz();
+      showToast(`已切換為錯題重練模式（共 ${activeQuizIds.length} 題）`);
+    }
+
+    function resetQuiz() {
+      activeQuizIds = QUIZ_DATA.map(q => q.id);
+      userAnswers = {};
+      quizSubmitted = false;
+      lastWrongIds = [];
+      document.getElementById("quizResultBox").style.display = "none";
+      document.getElementById("btnRetryWrong").style.display = "none";
+      renderQuiz();
+      showToast("已重新載入全部 15 題快篩測驗");
+    }
+
+    /* =========================================================
+       初始化
+       ========================================================= */
+    window.onload = function () {
+      loadState();
+      updateTimerUI();
+      renderMnemonics();
+      syncCardUI();
+      updateAllProgress();
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
