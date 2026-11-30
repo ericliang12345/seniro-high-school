@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高一公民 第3課《公平正義與社會安全》錯題訂正與重點筆記</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Noto Sans TC 繁體中文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 基礎字體與滑順捲動 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    /* 列印與存成 PDF 專屬樣式 */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-expand {
+        display: block !important;
+      }
+      header {
+        position: static !important;
+        box-shadow: none !important;
+        border-bottom: 2px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ==================== 頂部儀表板與導覽列 ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <!-- 第一列：標題與功能按鈕 -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              高一上 公民與社會（一）
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+              南一版學習評量 第3回
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight">
+            第3課《公平正義與社會安全》錯題訂正與重點筆記
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2 no-print">
+          <button
+            id="btn-print"
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 active:scale-[0.98] transition shadow-xs"
+          >
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            列印／存成 PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 第二列：錯題統計與「已搞懂」進度條 -->
+      <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
+          <span class="font-semibold text-slate-700">
+            本次待訂正：<span class="text-rose-600 font-bold">16 題</span>
+            <span class="text-slate-500 font-normal">（15 題全錯＋1 題手寫扣分）</span>
+          </span>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <span class="font-semibold text-emerald-700">
+            已搞懂進度：<span id="mastered-count" class="font-bold">0</span> / 16 題
+            （<span id="mastered-percent">0</span>%）
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 w-full sm:w-56">
+          <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div
+              id="mastered-bar"
+              class="h-full bg-emerald-500 rounded-full transition-all duration-300"
+              style="width: 0%;"
+            ></div>
+          </div>
+          <button
+            type="button"
+            onclick="resetMastered()"
+            title="重設已搞懂紀錄"
+            class="no-print text-xs text-slate-400 hover:text-rose-600 underline underline-offset-2 transition whitespace-nowrap"
+          >
+            重設
+          </button>
+        </div>
+      </div>
+
+      <!-- 第三列：三大模式切換分頁 Tabs -->
+      <nav class="mt-3 grid grid-cols-3 gap-2 no-print" aria-label="主要複習模式">
+        <button
+          id="tab-btn-notes"
+          type="button"
+          onclick="switchTab('notes')"
+          class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition border"
+        >
+          <span>📘</span>
+          <span class="truncate">4大必考速記表</span>
+        </button>
+        <button
+          id="tab-btn-review"
+          type="button"
+          onclick="switchTab('review')"
+          class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition border"
+        >
+          <span>📝</span>
+          <span class="truncate">16題錯題詳解</span>
+        </button>
+        <button
+          id="tab-btn-quiz"
+          type="button"
+          onclick="switchTab('quiz')"
+          class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition border"
+        >
+          <span>⚡</span>
+          <span class="truncate">互動快刷測驗</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 輕量提示 Toast（取代 alert） ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg transition-opacity duration-300 no-print"
+  >
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ==================== 主要內容區 ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1：4 大必考觀念速記表（考前 3 分鐘救命筆記）                     -->
+    <!-- =================================================================== -->
+    <section id="tab-notes" class="space-y-6">
+      <!-- 色碼導讀卡片 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">考前 3 分鐘救命筆記</h2>
+            <p class="text-sm text-slate-600 mt-0.5">針對本次 16 題錯題濃縮而成的 4 大高頻考點，先看熟口訣再去訂正錯題！</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">藍色＝核心觀念</span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">紅色＝考題地雷</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">綠色＝滿分關鍵</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">琥珀色＝秒殺口訣</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【單元一】公平正義三大內涵 ＆ 羅爾斯正義論 -->
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs print-break-avoid">
+        <div class="bg-blue-50/80 border-b border-blue-100 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-blue-900 flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold">1</span>
+            【單元一】公平正義三大內涵 ＆ 羅爾斯正義論
+          </h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">
+            對應錯題：第 11、12、21、22、24 題
+          </span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <!-- 三大正義速分表 -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+              <span class="w-1.5 h-4 rounded-full bg-blue-600"></span>
+              三大正義速分表
+            </h4>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-2.5 w-36">正義類型</th>
+                    <th class="px-4 py-2.5">核心判斷標準</th>
+                    <th class="px-4 py-2.5">高頻考題實例</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3 font-bold text-blue-700">分配正義</td>
+                    <td class="px-4 py-3 text-slate-700"><strong>利益與負擔怎麼分</strong>（誰拿多少好處、誰要等多久／繳多少）</td>
+                    <td class="px-4 py-3 text-slate-600">稅賦、社福補助、陸配與外配入籍年限爭議（第22題）</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3 font-bold text-blue-700">程序正義</td>
+                    <td class="px-4 py-3 text-slate-700">決策「<strong>過程</strong>」合不合法、公不公正</td>
+                    <td class="px-4 py-3 text-slate-600">土地徵收前公告 30 日、立法須經審查、法官公正審判</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3 font-bold text-blue-700">匡正正義／轉型正義</td>
+                    <td class="px-4 py-3 text-slate-700">做錯事後的「<strong>賠償、道歉、矯正</strong>」</td>
+                    <td class="px-4 py-3 text-slate-600">白色恐怖事實調查、國家元首道歉、設立人權博物館</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 羅爾斯正義論優先順序 -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+              <span class="w-1.5 h-4 rounded-full bg-blue-600"></span>
+              羅爾斯正義論：三大原則與優先順序
+            </h4>
+            <div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">
+              ⚡ 優先順序口訣：「先平等自由 ＞ 再機會均等 ＞ 最後差異原則」
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-blue-600 mb-1">第 1 優先</div>
+                <div class="font-bold text-slate-900 mb-1.5">平等自由原則</div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  人人享有<strong>同等基本權利</strong>，不分男女老少。<br />
+                  <span class="text-emerald-700 font-medium">例：瑞典男女平分育嬰假（第24題）</span>
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-blue-600 mb-1">第 2 優先（條件一）</div>
+                <div class="font-bold text-slate-900 mb-1.5">機會均等原則</div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  規則公開透明、<strong>大家都能公平競爭</strong>。<br />
+                  <span class="text-emerald-700 font-medium">例：公幼大家都能抽籤、所有人都能看球賽</span>
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div class="text-xs font-bold text-emerald-700 mb-1">第 3 優先（條件二）</div>
+                <div class="font-bold text-slate-900 mb-1.5">差異原則（積極性差別待遇）</div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  特別照顧「<strong>最弱勢者</strong>」以達實質平等。<br />
+                  <span class="text-emerald-800 font-medium">例：經濟弱勢優先讀公幼（第12題）、矮個子墊 2 塊箱子（第11題）</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 【單元二】社會安全制度 4 大類型秒殺口訣 -->
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs print-break-avoid">
+        <div class="bg-blue-50/80 border-b border-blue-100 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-blue-900 flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold">2</span>
+            【單元二】社會安全制度 4 大類型秒殺口訣
+          </h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">
+            對應錯題：第 3、15、25 題
+          </span>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-bold text-blue-800">1. 社會保險</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">先繳錢＋大家互助</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                勞保、健保、<strong>國民年金</strong>（第15題）。<br />
+                <span class="text-rose-600 font-medium">⚠️ 重點：國民年金採「柔性強制」，沒工作無力繳款者多導致欠費。</span>
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-bold text-blue-800">2. 社會救助</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">給最窮、最慘的</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                低收入戶補助、天然災害救助金。<br />
+                <span class="text-emerald-700 font-medium">特色：須經資產調查、排富條款，守住最後一道防線。</span>
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-bold text-blue-800">3. 社會津貼</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">特定身分直接領錢</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                生育津貼、育兒津貼、老農津貼。<br />
+                <span class="text-slate-500">特色：符合特定資格通常直接發現金。</span>
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-bold text-emerald-900">4. 福利服務</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">給「服務」或「專用點數」</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                <strong>長照服務</strong>、公共托育、身障無障礙設施、<strong>敬老卡乘車點數</strong>（第3題）。
+              </p>
+            </div>
+          </div>
+
+          <!-- 核心家庭趨勢 -->
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="font-bold whitespace-nowrap">📈 核心家庭趨勢（第25題）：</span>
+            <span>平均家戶人數下降 → <strong>家庭照顧人力減少（照顧功能弱化）</strong> → 最需要政府提供「<strong>公共托育服務</strong>」或長照！</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 【單元三】社會安全制度的難題與健保改革原則 -->
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs print-break-avoid">
+        <div class="bg-blue-50/80 border-b border-blue-100 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-blue-900 flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold">3</span>
+            【單元三】社會安全制度的難題與健保改革原則
+          </h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">
+            對應錯題：第 8、16、20 題
+          </span>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
+            <strong class="text-blue-800">💰 預算假象（第8題）：</strong>
+            社福預算看似占比高（超過 1/4），但扣除勞健保等社會保險補助後所剩無幾（「挖東牆，補西牆」）＝
+            <span class="font-bold text-emerald-700">財務來源不足或不穩定</span>。
+            <br />
+            <strong class="text-blue-800 mt-1 inline-block">📉 國民年金危機（第16題）：</strong>
+            自動納保＋柔性強制，但因<span class="font-bold text-emerald-700">民眾繳費意願低＋人口老化</span>，導致財務入不敷出（與彌補健保無關！）。
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+              <span class="w-1.5 h-4 rounded-full bg-blue-600"></span>
+              健保改革鐵律：必須守住「社會互助、風險共同承擔、財富重分配（量能付費）」
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div class="font-bold text-emerald-800 text-sm mb-2">✅ 符合社會保險精神（開源節流 3 招）</div>
+                <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                  <li>縮減<strong>非必要</strong>醫療給付項目</li>
+                  <li>強化醫療資源控管，<strong>防濫用</strong></li>
+                  <li>調漲「<strong>菸品健康福利捐</strong>」補健保財源（又能減少吸菸！）</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+                <div class="font-bold text-rose-800 text-sm mb-2">❌ 違背社會保險精神（看到直接刪）</div>
+                <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                  <li>不論收入繳<strong>定額費用</strong> → 違背「財富重分配」</li>
+                  <li>年長者<strong>費率隨年齡調高</strong> → 變成「使用者付費」，違背「風險共同承擔」</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 【單元四】多元文化主義 ＆ 文化位階掃雷區 -->
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs print-break-avoid">
+        <div class="bg-blue-50/80 border-b border-blue-100 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-blue-900 flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold">4</span>
+            【單元四】多元文化主義 ＆ 文化位階掃雷區
+          </h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">
+            對應錯題：第 5、13、14、17、19 題
+          </span>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-950">
+            <div class="font-bold text-rose-800 mb-1">💣 超級大地雷：文化位階 ≠ 種族主義！</div>
+            <p class="leading-relaxed">
+              過去國語運動、修法前《姓名條例》以漢文化為中心，確實造成少數語言／原民姓名處於較低<strong>文化位階</strong>，但「不代表貶抑一切原民文化或奉行種族主義」。
+              <span class="font-bold underline decoration-rose-400">題目出現「一切」、「種族主義」要高度警覺！</span>（第 5、13 題）
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-blue-800 mb-1">🎵 金曲獎「國語」改「華語」（第14題）</div>
+              <p class="text-slate-600">因應《國家語言發展法》，目的是<strong class="text-emerald-700">保存各族群語言</strong>，不讓單一語言獨占「國語」地位。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-blue-800 mb-1">🏫 新住民學習中心（第17題）</div>
+              <p class="text-slate-600">協助「<strong class="text-emerald-700">適應</strong>」臺灣生活，<strong class="text-rose-600">絕對不是「同化」</strong>！看到同化直接刪。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-blue-800 mb-1">🗣️ 小學納入新住民語言（第17、19題）</div>
+              <p class="text-slate-600">與閩、客、原民語等並列，只是「<strong class="text-emerald-700">多一項選擇</strong>」（不強制、不增加負擔），反對要求新住民「單向融入」。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-blue-800 mb-1">🎓 《大學法》特種生專班（第17題）</div>
+              <p class="text-slate-600">針對僑生、外籍生、大陸地區學生等特種生規定可設立專班 → <strong class="text-emerald-700">正確敘述！</strong></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2：16 題錯題逐題詳解                                            -->
+    <!-- =================================================================== -->
+    <section id="tab-review" class="hidden space-y-5">
+      <!-- 篩選列與全部展開/收合控制 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2" id="unit-filters">
+          <button type="button" data-unit="all" onclick="filterUnit('all')" class="unit-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">
+            全部 (16)
+          </button>
+          <button type="button" data-unit="u1" onclick="filterUnit('u1')" class="unit-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">
+            單元一：正義論 (5)
+          </button>
+          <button type="button" data-unit="u2" onclick="filterUnit('u2')" class="unit-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">
+            單元二：社安類型 (3)
+          </button>
+          <button type="button" data-unit="u3" onclick="filterUnit('u3')" class="unit-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">
+            單元三：社福難題 (3)
+          </button>
+          <button type="button" data-unit="u4" onclick="filterUnit('u4')" class="unit-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">
+            單元四：多元文化 (5)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="toggleAllDetails(true)"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+          >
+            全部展開解析
+          </button>
+          <button
+            type="button"
+            onclick="toggleAllDetails(false)"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+          >
+            全部收合
+          </button>
+        </div>
+      </div>
+
+      <!-- 錯題卡片清單（由 JS 動態渲染） -->
+      <div id="review-list" class="space-y-5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3：錯題互動快刷測驗                                             -->
+    <!-- =================================================================== -->
+    <section id="tab-quiz" class="hidden space-y-5">
+      <div id="quiz-container"></div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 pt-4 text-center text-xs text-slate-400 no-print">
+    高一上 公民與社會（一）第3課《公平正義與社會安全》個人專屬錯題訂正網頁｜加油，搞懂這些下次段考穩拿高分！
+  </footer>
+
+  <!-- ==================== 完整題庫資料與互動邏輯 ==================== -->
+  <script>
+    // =========================================================================
+    // 1. 內嵌 SVG 圖示與表格（第 8 題預算表、第 11 題墊箱子圖、第 25 題折線圖）
+    // =========================================================================
+    const VISUALS = {
+      // 第 8 題：115 年度中央政府總預算表
+      q8BudgetTable: `
+        <div class="my-3 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+              <tr>
+                <th colspan="2" class="px-4 py-2 text-center bg-blue-50 text-blue-900">歲出編列：3 兆 350 億元</th>
+              </tr>
+              <tr>
+                <th class="px-4 py-2">項目</th>
+                <th class="px-4 py-2 text-right">編列預算金額</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="bg-amber-50/70 font-bold text-slate-900">
+                <td class="px-4 py-2">社會福利支出（占比超過 1/4）</td>
+                <td class="px-4 py-2 text-right text-amber-800">8,318 億元</td>
+              </tr>
+              <tr><td class="px-4 py-2">教育科學文化支出</td><td class="px-4 py-2 text-right">5,566 億元</td></tr>
+              <tr><td class="px-4 py-2">經濟發展支出</td><td class="px-4 py-2 text-right">4,275 億元</td></tr>
+              <tr><td class="px-4 py-2">國防支出</td><td class="px-4 py-2 text-right">5,488 億元</td></tr>
+              <tr><td class="px-4 py-2">其他支出（共 5 項）</td><td class="px-4 py-2 text-right">6,703 億元</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+
+      // 第 11 題：三人墊箱子看棒球賽（實質平等／積極性差別待遇）
+      q11BoxesSvg: `
+        <div class="my-3 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <svg viewBox="0 0 420 185" class="w-full max-w-md h-auto" role="img" aria-label="三人墊箱子看棒球賽示意圖">
+            <!-- 天空與棒球場背景 -->
+            <rect x="10" y="10" width="400" height="82" rx="10" fill="#e0f2fe" />
+            <!-- 球場綠地 -->
+            <path d="M 10 68 Q 210 52 410 68 L 410 92 L 10 92 Z" fill="#86efac" />
+            <!-- 簡易棒球場內野與球 -->
+            <polygon points="315,74 335,64 355,74 335,84" fill="#fde68a" opacity="0.85" />
+            <circle cx="355" cy="36" r="7" fill="#ffffff" stroke="#ef4444" stroke-width="1.5" />
+            <text x="325" y="28" font-size="11" font-weight="700" fill="#0369a1">⚾ 棒球賽進行中</text>
+
+            <!-- 木頭圍牆（視線高度門檻 y=88） -->
+            <rect x="10" y="88" width="400" height="68" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="10" y1="105" x2="410" y2="105" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="10" y1="125" x2="410" y2="125" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="10" y1="145" x2="410" y2="145" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- 地面 -->
+            <rect x="10" y="156" width="400" height="8" rx="4" fill="#64748b" />
+
+            <!-- 水平視線虛線（三人眼睛都在圍牆上方，全部看得到！） -->
+            <line x1="55" y1="68" x2="360" y2="68" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 3" />
+            <text x="290" y="62" font-size="10" font-weight="700" fill="#059669">✓ 三人皆能越牆看球</text>
+
+            <!-- 第1人：高個子（0個箱子） -->
+            <g transform="translate(80, 0)">
+              <circle cx="0" cy="68" r="11" fill="#1d4ed8" />
+              <rect x="-9" y="81" width="18" height="44" rx="6" fill="#3b82f6" />
+              <line x1="-4" y1="125" x2="-4" y2="156" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" />
+              <line x1="4" y1="125" x2="4" y2="156" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" />
+              <text x="0" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">高個子：0 箱</text>
+            </g>
+
+            <!-- 第2人：中等身高（1個箱子） -->
+            <g transform="translate(175, 0)">
+              <!-- 1個木箱 -->
+              <rect x="-18" y="136" width="36" height="20" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" />
+              <circle cx="0" cy="68" r="10.5" fill="#1d4ed8" />
+              <rect x="-8.5" y="80" width="17" height="34" rx="6" fill="#3b82f6" />
+              <line x1="-4" y1="114" x2="-4" y2="136" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="4" y1="114" x2="4" y2="136" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round" />
+              <text x="0" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">中等：1 箱</text>
+            </g>
+
+            <!-- 第3人：矮個子（2個箱子） -->
+            <g transform="translate(270, 0)">
+              <!-- 2個木箱 -->
+              <rect x="-18" y="136" width="36" height="20" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" />
+              <rect x="-18" y="116" width="36" height="20" rx="3" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" />
+              <circle cx="0" cy="68" r="10" fill="#1d4ed8" />
+              <rect x="-8" y="80" width="16" height="22" rx="5" fill="#3b82f6" />
+              <line x1="-3.5" y1="102" x2="-3.5" y2="116" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" />
+              <line x1="3.5" y1="102" x2="3.5" y2="116" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" />
+              <text x="0" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">矮個子：2 箱</text>
+            </g>
+          </svg>
+          <p class="text-xs text-slate-500 mt-1">依個人條件差異給予不同協助 → <strong class="text-emerald-700">實質平等（積極性差別待遇）</strong></p>
+        </div>
+      `,
+
+      // 第 25 題：1946–2025 平均家戶人數下降趨勢折線圖
+      q25ChartSvg: `
+        <div class="my-3 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+          <div class="text-xs sm:text-sm font-bold text-slate-700 mb-2">我國 1946–2025 年平均家戶人數（人口數／戶數）趨勢圖</div>
+          <svg viewBox="0 0 460 205" class="w-full max-w-lg h-auto" role="img" aria-label="1946至2025年我國平均家戶人數下降折線圖">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <!-- 水平格線與 Y 軸刻度（0, 2, 4, 6, 8） -->
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="55" y1="20" x2="435" y2="20" />
+              <line x1="55" y1="55" x2="435" y2="55" />
+              <line x1="55" y1="90" x2="435" y2="90" />
+              <line x1="55" y1="125" x2="435" y2="125" />
+              <line x1="55" y1="160" x2="435" y2="160" stroke="#64748b" stroke-width="1.5" />
+            </g>
+
+            <!-- Y 軸數字 -->
+            <g font-size="10" fill="#64748b" text-anchor="end">
+              <text x="48" y="24">8.00</text>
+              <text x="48" y="59">6.00</text>
+              <text x="48" y="94">4.00</text>
+              <text x="48" y="129">2.00</text>
+              <text x="48" y="164">0.00</text>
+            </g>
+            <text x="16" y="95" font-size="10" font-weight="700" fill="#475569" transform="rotate(-90 16 95)" text-anchor="middle">平均家戶人數</text>
+
+            <!-- 填滿區域 -->
+            <path d="M 60 58 L 95 62 L 145 63 L 195 66 L 245 78 L 295 92 L 345 103 L 395 110 L 425 114 L 425 160 L 60 160 Z" fill="url(#areaGrad)" />
+
+            <!-- 折線主體 -->
+            <polyline
+              fill="none"
+              stroke="#2563eb"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              points="60,58 95,62 145,63 195,66 245,78 295,92 345,103 395,110 425,114"
+            />
+
+            <!-- 起點與終點強調 -->
+            <circle cx="60" cy="58" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+            <rect x="65" y="34" width="76" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd" />
+            <text x="103" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">1946：約 5.8 人</text>
+
+            <circle cx="425" cy="114" r="5" fill="#e11d48" stroke="#ffffff" stroke-width="2" />
+            <rect x="336" y="122" width="94" height="22" rx="5" fill="#fff1f2" stroke="#fda4af" />
+            <text x="383" y="137" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">2025：降至約 2.6 人</text>
+
+            <!-- X 軸年分 -->
+            <g font-size="10" fill="#64748b" text-anchor="middle">
+              <text x="68" y="176">1950</text>
+              <text x="118" y="176">1960</text>
+              <text x="168" y="176">1970</text>
+              <text x="218" y="176">1980</text>
+              <text x="268" y="176">1990</text>
+              <text x="318" y="176">2000</text>
+              <text x="368" y="176">2010</text>
+              <text x="422" y="176">2025</text>
+            </g>
+            <text x="245" y="196" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">年分</text>
+          </svg>
+        </div>
+      `,
+    };
+
+    // =========================================================================
+    // 2. 完整 16 題錯題資料庫（忠實還原原題幹、選項與解析）
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 3,
+        type: 'single',
+        typeLabel: '單選',
+        unit: 'u2',
+        unitName: '單元二：社會安全制度',
+        stem: '長照 3.0 的目標是在長照 2.0「社區為基礎、以人為本、連續照顧」的基礎下，持續普及照顧資源並強化專業銜接，計畫以「健康老化、在地安老、安寧善終」為願景，打造醫照整合之連續性服務，提供的照護服務包含：共融照顧與共生社區、特定對象免費預立醫療照護諮商等。上述政府推動長照服務與下列哪一社會安全制度的項目最為相似？',
+        options: [
+          { key: 'A', text: '因地震導致房屋毀損、不堪居住的民眾向政府申請災害救助金' },
+          { key: 'B', text: '地方政府每月發給年長者專用於搭乘大眾交通運輸工具的點數' },
+          { key: 'C', text: '因為經濟不景氣被公司資遣的職員向勞工保險局申請失業給付' },
+          { key: 'D', text: '地方政府為了減緩少子化問題針對新生兒之父母發給生育津貼' },
+        ],
+        plainMeaning: '長照是「提供照顧服務」（福利服務），問你下面哪一個選項也屬於「福利服務」？',
+        yourAnswer: '(C)',
+        correctAnswer: ['B'],
+        correctDisplay: '(B)',
+        explanation: '長照屬於<strong>福利服務</strong>。(A)災害救助金是「社會救助」；<strong>(B)敬老卡點數</strong>是針對特定對象（長輩）提供的交通「福利服務」；(C)勞保失業給付是「社會保險」；(D)生育津貼是「社會津貼」。',
+        mnemonic: '給現金看對象（窮＝救助、身分＝津貼），有繳保費＝保險，<strong>給服務或專用點數＝福利服務</strong>。',
+      },
+      {
+        id: 5,
+        type: 'single',
+        typeLabel: '單選',
+        unit: 'u4',
+        unitName: '單元四：文化位階與衝突',
+        stem: '2024 年修法前，我國《姓名條例》中雖基於尊重原住民族之文化慣習，讓原住民以漢字呈現傳統族名，並選擇是否在漢字後並列傳統族名（羅馬拼音），但卻不允許原住民族單列族名，不僅造成漢字讀音與族名不同，漢字文義亦失去文化意涵。外界通常也不知道，原來原住民族傳統族名沒有「姓氏」的概念，各族的命名規則也不太相同。下列對於我國《姓名條例》的評述，何者為「非」？',
+        options: [
+          { key: 'A', text: '使原住民族文化處於文化位階較低處' },
+          { key: 'B', text: '統治階層對原住民族姓名文化權力壓迫' },
+          { key: 'C', text: '以漢文化本位中心思考國家姓名政策' },
+          { key: 'D', text: '以種族主義貶抑一切原住民族傳統文化' },
+        ],
+        plainMeaning: '修法前規定原住民不能只用羅馬拼音寫族名、一定要配漢字，下面哪一句評論是「錯的（太誇張的）」？',
+        yourAnswer: '(A)',
+        correctAnswer: ['D'],
+        correctDisplay: '(D)',
+        explanation: '注意這題問「何者為<strong>非</strong>」！(A)(B)(C)都正確指出修法前以漢文化為中心，讓原民文化位階較低、形成權力壓迫。<strong>(D)錯在太極端</strong>：修法前仍有開放並列羅馬拼音，並未奉行「種族主義」，更沒有貶抑「一切」原住民族傳統文化。',
+        mnemonic: '看到「選非」要圈起來！看到「<strong>種族主義</strong>」、「<strong>一切</strong>」這種過度武斷的字眼，通常是錯誤敘述。',
+      },
+      {
+        id: 8,
+        type: 'single',
+        typeLabel: '單選',
+        unit: 'u3',
+        unitName: '單元三：社會安全制度的難題',
+        stem: '行政院提出的 115 年度中央政府總預算，編列 3 兆 350 億元，其中社福預算金額最多（8,318億元），且占比超過四分之一（其餘：教育科學文化 5,566億、經濟發展 4,275億、國防 5,488億、其他 6,703億）。但事實上，扣除掉勞健保等社會保險補助後，社福預算始終無法擺脫「挖東牆，補西牆」的命運。此指出我國社會福利面臨何種難題？',
+        visual: VISUALS.q8BudgetTable,
+        options: [
+          { key: 'A', text: '社福預算沒有花在真正需要的地方' },
+          { key: 'B', text: '社福預算多花於社會救助的運用上' },
+          { key: 'C', text: '社會福利的財務來源不足或不穩定' },
+          { key: 'D', text: '社福預算的占比超過總預算的一半' },
+        ],
+        plainMeaning: '社福預算表面上看起來很多，但扣掉勞健保補助後就捉襟見肘、要東湊西湊，這代表遇到什麼問題？',
+        yourAnswer: '(A)',
+        correctAnswer: ['C'],
+        correctDisplay: '(C)',
+        explanation: '「挖東牆，補西牆」意思是錢不夠用，必須挪用別處的經費來補，直接對應<strong>(C)財務來源不足或不穩定</strong>。(A)(B)題文沒說花錯地方或都花在救助上（題文說多花在社會保險補助）；(D)8,318億占3兆350億約 27%（超過四分之一，不到一半）。',
+        mnemonic: '看到「挖東牆、補西牆」＝ 錢不夠 ＝ <strong>財務來源不足或不穩定</strong>。',
+      },
+      {
+        id: 11,
+        type: 'single',
+        typeLabel: '題組單選',
+        unit: 'u1',
+        unitName: '單元一：羅爾斯正義論',
+        background: '羅爾斯第一正義原則是「平等自由原則」，第二正義原則含「機會均等原則」與「差異原則」，優先順序為：平等自由 ＞ 機會均等 ＞ 差異原則。',
+        stem: '若從羅爾斯的正義原則來觀察經典「三人墊箱子看棒球賽」插圖（高個子不用箱子、中等身高墊1個、矮個子墊2個，最後三人都能看到球賽），這張圖所展現的意義為下列何者？',
+        visual: VISUALS.q11BoxesSvg,
+        options: [
+          { key: 'A', text: '已經違反機會均等原則' },
+          { key: 'B', text: '墊高箱子為歧視性作為' },
+          { key: 'C', text: '希望追求形式上的平等' },
+          { key: 'D', text: '欲達到積極性差別待遇' },
+        ],
+        plainMeaning: '依照每個人的身高差距給不同數量的箱子，讓矮的人也能看到比賽，這代表什麼概念？',
+        yourAnswer: '(C)',
+        correctAnswer: ['D'],
+        correctDisplay: '(D)',
+        explanation: '「形式上的平等」是每個人都給 1 個箱子（不管高矮，結果矮的還是看不到）；圖中依照每個人的條件差異給予不同協助，追求的是「實質平等」，也就是<strong>(D)積極性差別待遇（差異原則）</strong>。(A)開放所有人看球符合機會均等；(B)這是合理差別待遇，非歧視。',
+        mnemonic: '大家拿一樣＝<strong>形式平等</strong>；弱勢拿多一點＝<strong>實質平等／積極性差別待遇</strong>。',
+      },
+      {
+        id: 12,
+        type: 'single',
+        typeLabel: '題組單選',
+        unit: 'u1',
+        unitName: '單元一：羅爾斯正義論',
+        stem: '我國少子化問題嚴重，政府希望透過政策，減緩少子化對我國社會及經濟等方面的衝擊。下列哪項方案符合羅爾斯所提出的「差異原則」？',
+        options: [
+          { key: 'A', text: '幼兒無論就讀公立或私立幼兒園，家長皆負擔相同的費用' },
+          { key: 'B', text: '公立幼兒園因名額有限，所有幼兒皆有平等機會抽籤就讀' },
+          { key: 'C', text: '讓經濟弱勢家庭的子女，享有優先就讀公立幼兒園的機會' },
+          { key: 'D', text: '內政部提出住宅租金補貼草案，優先補助有新生兒的家庭' },
+        ],
+        plainMeaning: '哪一個政策是特別針對「社會上處境最不利（弱勢）」的人給予優先照顧？',
+        yourAnswer: '(D)',
+        correctAnswer: ['C'],
+        correctDisplay: '(C)',
+        explanation: '差異原則的核心是「對<strong>處境最不利的社會成員</strong>最有利」。<strong>(C)針對「經濟弱勢家庭」</strong>給予優先就讀公幼，最符合差異原則！(A)(B)(D)都沒有考量家庭的貧富弱勢狀況（有新生兒的家庭也可能是有錢人），所以 (D) 不屬於差異原則，而是平等自由／一般生育鼓勵。',
+        mnemonic: '找差異原則，眼睛直接掃描關鍵字：<strong>「弱勢」、「低收入」、「身心障礙」</strong>！',
+      },
+      {
+        id: 13,
+        type: 'single',
+        typeLabel: '題組單選',
+        unit: 'u4',
+        unitName: '單元四：文化位階與衝突',
+        background: '金曲獎曾分「國語」與「方言」，後分為「國語」、「台語」、「客語」、「原住民語」等專輯獎項。有人認為：「(甲)分語別的獎項劃分具有鼓勵不同語言別的歌曲創作，若不這樣做，其他語言歌曲要與國語歌曲一起競爭，得獎機會較小。」2021年再「(乙)將原先國語獎項均改為華語獎項」。',
+        stem: '若以文化衝突的觀點欲解讀題文中(甲)處的文字，下列分析何者正確？',
+        options: [
+          { key: 'A', text: '統治者以權力壓迫，降低少數語別歌曲未來得獎的可能' },
+          { key: 'B', text: '少數群體基於我族中心，為增加得獎的機會而做獎項劃分' },
+          { key: 'C', text: '預設少數語別得獎機會較國語低，反映語言的文化位階' },
+          { key: 'D', text: '國語地位長期被單一語別所獨占，屬於種族主義的展現' },
+        ],
+        plainMeaning: '為什麼有人會覺得「如果不分語別，台語/客語/原民語就贏不了國語」？這背後反映了什麼文化現象？',
+        yourAnswer: '(B)',
+        correctAnswer: ['C'],
+        correctDisplay: '(C)',
+        explanation: '過去國語運動讓國語成為強勢主流，形成語言上的「高低位階」，所以大家才會預設少數語言跟國語比會吃虧，這正反映了<strong>(C)語言的文化位階</strong>。(A)分獎項是為了鼓勵少數語別，不是降低得獎可能；(B)獎項是政府（統治者/主辦單位）劃分的，不是少數群體自己分的；(D)華語、台語、客語都屬漢人語言，非種族主義。',
+        mnemonic: '把不同語言分出強弱高低 ＝ <strong>文化位階</strong>。',
+      },
+      {
+        id: 14,
+        type: 'single',
+        typeLabel: '題組單選',
+        unit: 'u4',
+        unitName: '單元四：我國多元文化政策',
+        stem: '承上題，下列何者是題文中(乙)措施（將原先國語獎項均改為華語獎項）的目的？',
+        options: [
+          { key: 'A', text: '專責處理族群事務' },
+          { key: 'B', text: '保存各族群的語言' },
+          { key: 'C', text: '維護原住民族自治' },
+          { key: 'D', text: '培育多元族群人才' },
+        ],
+        plainMeaning: '為什麼金曲獎要把「國語」改成「華語」？',
+        yourAnswer: '(D)',
+        correctAnswer: ['B'],
+        correctDisplay: '(B)',
+        explanation: '因應《國家語言發展法》，台灣各固有族群使用的語言（華語、台語、客語、原民語等）都是「國家語言」，不能只把北京話叫「國語」，改稱「華語」是為了平等對待並<strong>(B)保存各族群的語言</strong>。',
+        mnemonic: '國語改華語 ＝ 《國家語言發展法》 ＝ <strong>保存各族群語言</strong>（大家都是國家語言）。',
+      },
+      {
+        id: 15,
+        type: 'single',
+        typeLabel: '題組單選',
+        unit: 'u2',
+        unitName: '單元二：社會安全制度',
+        background: '2008年10月1日開辦(甲)制度，勞保局統計首批欠費近三成，設有10年大限（欠費超10年年資作廢）。衛福部司長說：「本應具強制性，但考量許多人沒工作才適用，特設10年緩繳期。」教授說：「缺乏強制繳費機制，民眾無收入沒能力繳、沒意願繳，加上人口老化將衝擊財務。」',
+        stem: '依據題文以及不同角色的敘述，(甲)應為以下何種社會安全制度？',
+        options: [
+          { key: 'A', text: '社會救助' },
+          { key: 'B', text: '社會津貼' },
+          { key: 'C', text: '社會保險' },
+          { key: 'D', text: '福利服務' },
+        ],
+        plainMeaning: '這個「2008年開辦、要繳費、沒工作的人適用、有10年大限」的制度是什麼？它屬於哪一類？',
+        yourAnswer: '(B)',
+        correctAnswer: ['C'],
+        correctDisplay: '(C)',
+        explanation: '從「2008年開辦、給沒工作的人保、有10年緩繳期、要繳費算年資」可判斷(甲)就是<strong>國民年金</strong>！只要是「自己要繳保費、累計年資、未來領給付」的制度，全部都是<strong>(C)社會保險</strong>。',
+        mnemonic: '看到「繳費」、「年資」、「2008年」、「10年大限」＝ <strong>國民年金 ＝ 社會保險</strong>。',
+      },
+      {
+        id: 16,
+        type: 'single',
+        typeLabel: '題組單選',
+        unit: 'u3',
+        unitName: '單元三：社會安全制度的難題',
+        stem: '承上題，根據題文民眾、教授與政府官員之敘述可知，當前此制度（國民年金）最有可能面臨以下哪種問題？',
+        options: [
+          { key: 'A', text: '開辦以來民眾主動納保的意願不高，致使該制度財務無法有效運作' },
+          { key: 'B', text: '此制度缺乏強制繳費的機制，違反社會安全制度中強制投保之精神' },
+          { key: 'C', text: '此制度設置原先目的乃為了彌補健保財務缺口，但實則卻本末倒置' },
+          { key: 'D', text: '人口老化問題嚴重加上民眾繳費意願不高，導致財務狀況入不敷出' },
+        ],
+        plainMeaning: '教授和民眾的發言，點出國民年金目前最大的危機是什麼？',
+        yourAnswer: '(C)',
+        correctAnswer: ['D'],
+        correctDisplay: '(D)',
+        explanation: '直接對照教授的話：「民眾沒能力繳、沒意願繳……將衝擊財務狀況；加上人口結構老化，問題越來越嚴重」→ 完全對應<strong>(D)</strong>。(A)錯在國民年金是自動納保（滿25歲無勞公教軍農保就自動納入），是「繳費」意願不高而非「納保」意願不高；(B)國民年金採「柔性強制」，沒有違反制度精神；(C)國民年金是保障老年/生育/身障/死亡，跟彌補健保完全無關！',
+        mnemonic: '國民年金跟健保無關！它是<strong>自動納保＋柔性強制</strong>，最大問題是<strong>繳費意願低＋人口老化 → 財務入不敷出</strong>。',
+      },
+      {
+        id: 17,
+        type: 'multi',
+        typeLabel: '多選',
+        unit: 'u4',
+        unitName: '單元四：我國多元文化政策',
+        stem: '多元文化主義者主張社會中沒有任何一個群體應該將他自己的生活模式視為理想的規範，而強加在其他群體身上，對於社會中不同群體的文化皆應該予以重視。下列哪些是我國現行相關政策之正確敘述？',
+        options: [
+          { key: 'A', text: '行政院設「原住民族委員會」、「客家委員會」等機關專責處理族群事務' },
+          { key: 'B', text: '地方政府設有新住民學習中心，開辦課程協助新住民學習、同化為臺灣人' },
+          { key: 'C', text: '因應政府的新南向政策，小學生須從泰文、越南語及印尼語之中擇一選修' },
+          { key: 'D', text: '《大學法》中針對僑生、外籍生、大陸地區學生等特種生規定可設立專班' },
+          { key: 'E', text: '捷運所播放的語言應平等保障閩南語文、客家語文等國內不同族群的語言' },
+        ],
+        plainMeaning: '下面哪些是我國「真的有做、且敘述正確」的多元文化政策？',
+        yourAnswer: '(A)(C)(E)',
+        correctAnswer: ['A', 'D', 'E'],
+        correctDisplay: '(A)(D)(E)',
+        explanation: '(B)錯在「同化」兩字！多元文化反對同化，新住民中心是協助「適應」生活；(C)錯在「須從泰、越、印擇一」！108課綱小學生是從「閩南語、客語、原民語、閩東語、手語、新住民語」全部裡面<strong>自由擇一</strong>，不是強制選東南亞語；<strong>(D)正確</strong>，《大學法》確實有特種生專班規定。',
+        mnemonic: '看到「<strong>同化</strong>」直接刪！看到「<strong>強制／須選修東南亞語</strong>」直接刪！',
+      },
+      {
+        id: 19,
+        type: 'multi',
+        typeLabel: '多選',
+        unit: 'u4',
+        unitName: '單元四：多元文化主義',
+        stem: '我國在十二年國教課綱中，首度於小學階段納入新住民語言，讓新住民子女和其他各族群學生都能在學校選擇自己的母語學習。但某甲認為，此舉將增加學生負擔，且政府首要任務應是讓新住民盡快適應、融入本國文化，而非要求提倡其子女會講母語。若以多元文化主義分析，下列哪些觀點適合反駁某甲？',
+        options: [
+          { key: 'A', text: '我國為多元文化國家，不應要新住民單向融入本國文化' },
+          { key: 'B', text: '增加新住民學生多一項選擇，並不會因此增加學習負擔' },
+          { key: 'C', text: '為使新住民子女傳承自身文化，應強制要求其修習母語' },
+          { key: 'D', text: '主流社會可藉由納入課綱，自省過去對於新住民之壓迫' },
+          { key: 'E', text: '提升我國小學生學習外文的比例，進而提升國際競爭力' },
+        ],
+        plainMeaning: '某甲反對小學教新住民語，理由有二：「增加負擔」＋「應該融入台灣就好」。請用多元文化觀點「精準打臉」這兩個理由！',
+        yourAnswer: '(A)(D)(E)',
+        correctAnswer: ['A', 'B'],
+        correctDisplay: '(A)(B)',
+        explanation: '精準反駁某甲的兩個論點：<strong>(A)反駁「單向融入」</strong>；<strong>(B)反駁「增加負擔」</strong>（原本就要選一種本土語，只是多了一個新住民語的選項，總時數沒變）。(C)錯在「強制」；(D)納入課綱與主流社會是否自省壓迫無關；(E)「國際競爭力」是經濟／功利角度，不是「多元文化主義」的核心觀點。',
+        mnemonic: '反駁題要「<strong>對症下藥</strong>」！而且「國際競爭力」不是多元文化主義的理由。',
+      },
+      {
+        id: 20,
+        type: 'multi',
+        typeLabel: '多選',
+        unit: 'u3',
+        unitName: '單元三：社會保險的精神',
+        stem: '近年我國健保破產議題時常被提起，各界也提供許多健保改革的方式。下列哪些方式仍能兼顧「社會保險」原先的特質與精神？',
+        options: [
+          { key: 'A', text: '縮減非必要的醫療給付項目，減少健保支出' },
+          { key: 'B', text: '全體保險對象不論收入多少皆繳納定額費用' },
+          { key: 'C', text: '年長者使用機會較多，費率級距隨年齡調高' },
+          { key: 'D', text: '強化醫療資源使用控管，避免被保險人濫用' },
+          { key: 'E', text: '調漲菸品的健康福利捐，撥補作為健保財源' },
+        ],
+        plainMeaning: '怎麼救健保，才不會破壞「大家互助、有錢多出、生病共同分擔」的社會保險精神？',
+        yourAnswer: '(A)(D)（漏選 E）',
+        correctAnswer: ['A', 'D', 'E'],
+        correctDisplay: '(A)(D)(E)',
+        explanation: '(A)(D)減少浪費與濫用，讓必要醫療繼續發揮互助精神（正確）；<strong>(E)調漲菸品健康福利捐</strong>，一舉兩得：既能用價格減少吸菸（降低未來醫療負擔），又能增加健保財源，現行健保就是這樣做（正確）！(B)定額收費對窮人不公平，違背財富重分配；(C)依年齡漲價變成「使用者付費」，違背風險共同承擔。',
+        mnemonic: '健保開源節流 3 招：<strong>刪非必要、防濫用、收菸捐</strong>！',
+      },
+      {
+        id: 21,
+        type: 'single',
+        typeLabel: '混合單選',
+        unit: 'u1',
+        unitName: '單元一：形式平等與無差別對待',
+        background: '2025年，有立委提案，應縮短大陸籍配偶申請初設戶籍領取國民身分證的年限，比照外籍配偶歸化最短 4 年內入籍時限的規定。但有論者認為，二者間適用的法律、程序均不相同，例如：外籍配偶還須參加歸化測試。因此，大陸籍配偶與外籍配偶應當採用不同的標準。',
+        stem: '根據題文判斷，下列主張何者與「該名提案立委」的觀點最為接近？',
+        options: [
+          { key: 'A', text: '外籍配偶須參加歸化測試，屬不當差別對待侵害個人權利' },
+          { key: 'B', text: '外籍配偶對本國文化較不熟悉，故最快入籍的時限應延長' },
+          { key: 'C', text: '大陸籍配偶與外籍配偶並無不同，應予相同入籍年限規範' },
+          { key: 'D', text: '大陸籍配偶為本國人民，應給予差別對待免參加歸化測試' },
+        ],
+        plainMeaning: '這位提案立委想把陸配拿身分證的年限「比照外配（都變 4 年）」，代表他心裡抱持什麼想法？',
+        yourAnswer: '(D)',
+        correctAnswer: ['C'],
+        correctDisplay: '(C)',
+        explanation: '提案立委主張「比照外籍配偶最短 4 年」，背後的公平正義觀點就是認為兩者在入籍年限上應該<strong>無差別對待（相同規範）</strong>，故選<strong>(C)</strong>。你選的 (D) 說「給予差別對待免歸化測試」，是題文沒提的理由，也與「比照外配」的相同年限訴求不符。',
+        mnemonic: '看到「比照辦理」＝ <strong>相同規範／無差別對待</strong>。',
+      },
+      {
+        id: 22,
+        type: 'written',
+        typeLabel: '混合手寫',
+        unit: 'u1',
+        unitName: '單元一：公平正義的內涵',
+        stem: '承上題（陸配與外配入籍年限爭議），題文中不同立場對於公平正義的觀點有所落差，但雙方討論的議題都聚焦某項公平正義的內涵，該內涵為何？請勾選一項並說明理由。（20字內）',
+        options: [
+          { key: '分配正義', text: '分配正義' },
+          { key: '程序正義', text: '程序正義' },
+          { key: '匡正正義', text: '匡正正義' },
+        ],
+        plainMeaning: '不管支持 4 年還是維持原年限，大家真正在吵的是哪一種正義？',
+        yourAnswer: '勾選「程序正義」／理由：「外籍配偶須歸化測試，大陸籍配偶採不同標準」',
+        correctAnswer: ['分配正義'],
+        correctDisplay: '勾選「分配正義」／滿分理由：「涉及如何公平分配利益或負擔義務。」',
+        keywords: ['公平分配利益', '負擔義務'],
+        explanation: '你看到「歸化測試、程序不同」就被騙去選程序正義了！但雙方爭論的核心是「拿身分證（利益）要等多久（負擔）」，也就是政府該如何對待不同群體、分配權利與義務，這屬於<strong>分配正義</strong>（並非控訴某個程序違法侵害人權）。',
+        mnemonic: '吵「誰能拿多少好處、誰要等多久／繳多少」＝ <strong>分配正義</strong>！',
+      },
+      {
+        id: 24,
+        type: 'written',
+        typeLabel: '混合手寫｜部分扣分',
+        isPartial: true,
+        unit: 'u1',
+        unitName: '單元一：羅爾斯正義論',
+        stem: '瑞典的給薪育嬰假（以每個小孩為單位）有 480 天，其中 390 天可得 80% 薪資補貼，剩下 90 天也有生活補貼。相較於給予特定性別積極性差別待遇，瑞典的育嬰假通常由監護人平分，自 2024 年 7 月起，最多可轉讓 90 天給其他照顧者（如祖父母）。若根據羅爾斯的正義論來分析，此政策隱含何種概念？並說明理由。（45字內）',
+        options: [
+          { key: '平等自由原則', text: '平等自由原則' },
+          { key: '差異原則', text: '差異原則' },
+          { key: '機會均等原則', text: '機會均等原則' },
+        ],
+        plainMeaning: '瑞典不特別偏袒單一性別，而是讓監護人平分育嬰假，這是羅爾斯的哪個原則？為什麼？',
+        yourAnswer: '勾選「平等自由原則」（✅對！）／理由：「因為其他照顧者也有幫忙照顧嬰兒，應給予相對的政府補貼。」（❌扣 2 分）',
+        correctAnswer: ['平等自由原則'],
+        correctDisplay: '勾選「平等自由原則」／滿分理由：「無論男女皆可享有相同的育嬰假，屬於平等自由原則，每個人都能獲得同等之基本自由權利。」',
+        keywords: ['無論男女皆可享有相同育嬰假', '獲得同等基本自由權利'],
+        explanation: '你的觀念其實已經選對了！可惜理由寫偏到「祖父母補貼」，沒有扣緊「平等自由原則」的定義。公民手寫題拿滿分的秘訣就是：<strong>「把你勾選的名詞定義寫進去！」</strong>（男女皆享有相同育嬰假 → 每個人都能獲得同等基本自由權利）。',
+        mnemonic: '手寫題必殺技＝<strong>套用定義關鍵字</strong>（平等自由＝無論男女／人人獲得同等基本權利）。',
+      },
+      {
+        id: 25,
+        type: 'written',
+        typeLabel: '非選手寫',
+        unit: 'u2',
+        unitName: '單元二：社會安全制度的誕生',
+        stem: '圖表顯示我國自 1946 至 2025 年的平均家戶人數（人口數／戶數）趨勢變化，從約 5.8 人一路穩定下降至約 2.6 人。下列哪項社會安全制度最能因應此人口趨勢？請勾選一項，並說明理由。（20字內）',
+        visual: VISUALS.q25ChartSvg,
+        options: [
+          { key: '提供雙薪家庭公共托育服務', text: '提供雙薪家庭公共托育服務' },
+          { key: '提供青年可負擔的社會住宅', text: '提供青年可負擔的社會住宅' },
+          { key: '提供街友生活自立支援服務', text: '提供街友生活自立支援服務' },
+        ],
+        plainMeaning: '以前一個家住快 6 個人（大家庭、阿公阿嬤可以幫忙帶小孩），現在一個家只剩 2～3 個人（小家庭），會遇到什麼問題？政府該推哪個政策？',
+        yourAnswer: '勾選「提供青年可負擔的社會住宅」／理由：「現在青年負擔很多責任，很多人沒房子小孩。」',
+        correctAnswer: ['提供雙薪家庭公共托育服務'],
+        correctDisplay: '勾選「提供雙薪家庭公共托育服務」／滿分理由：「因應家庭照顧人力逐漸減少（或家庭照顧功能弱化）。」',
+        keywords: ['家庭照顧人力減少', '家庭照顧功能弱化'],
+        explanation: '平均家戶人數下降，代表從「大家庭」變成「核心小家庭」，家裡少了長輩等親人可以互相照應，導致<strong>家庭照顧人力減少／照顧功能弱化</strong>！因此雙薪爸媽上班時沒人帶小孩，最需要政府提供「<strong>公共托育服務</strong>」來補足照顧缺口。',
+        mnemonic: '家戶人數變少 ＝ 小家庭化 ＝ <strong>家庭照顧功能弱化</strong> ＝ 需要<strong>公共托育／長照</strong>！',
+      },
+    ];
+
+    // =========================================================================
+    // 3. 應用程式狀態與 localStorage 管理
+    // =========================================================================
+    const STORAGE_KEY = 'civics_ch3_mastered_ids_v1';
+    let activeTab = 'notes';
+    let currentUnitFilter = 'all';
+    let masteredIds = loadMastered();
+    let expandedIds = new Set(QUESTIONS.map((q) => q.id)); // 預設全部展開方便閱讀與列印
+
+    // 快刷測驗狀態
+    let quizQueue = [...QUESTIONS];
+    let quizIndex = 0;
+    let quizResults = {}; // { [qId]: boolean }
+    let quizSubmitted = false;
+    let quizSelectedKeys = new Set();
+    let quizWrittenInput = '';
+    let quizWrittenChecked = false;
+    let quizFinished = false;
+
+    function loadMastered() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+      } catch (e) {
+        // 忽略無痕模式或儲存空間限制錯誤
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 4. 頂部進度條與分頁切換
+    // =========================================================================
+    function updateProgressUI() {
+      const count = masteredIds.size;
+      const total = QUESTIONS.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('mastered-count').textContent = count;
+      document.getElementById('mastered-percent').textContent = pct;
+      document.getElementById('mastered-bar').style.width = `${pct}%`;
+    }
+
+    function toggleMastered(qId) {
+      if (masteredIds.has(qId)) {
+        masteredIds.delete(qId);
+        showToast(`已取消第 ${qId} 題的搞懂標記`);
+      } else {
+        masteredIds.add(qId);
+        showToast(`太棒了！第 ${qId} 題已標記為搞懂 ✓`);
+      }
+      saveMastered();
+      updateProgressUI();
+      renderReviewList();
+    }
+
+    function resetMastered() {
+      masteredIds.clear();
+      saveMastered();
+      updateProgressUI();
+      renderReviewList();
+      showToast('已重設所有「已搞懂」進度');
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ['notes', 'review', 'quiz'].forEach((t) => {
+        const section = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          section.classList.remove('hidden');
+          btn.className = 'tab-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition border bg-blue-600 text-white border-blue-600 shadow-sm';
+        } else {
+          section.classList.add('hidden');
+          btn.className = 'tab-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900';
+        }
+      });
+
+      if (tabName === 'review') renderReviewList();
+      if (tabName === 'quiz') renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. Tab 2：16 題錯題詳解渲染與篩選
+    // =========================================================================
+    function filterUnit(unit) {
+      currentUnitFilter = unit;
+      document.querySelectorAll('.unit-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-unit') === unit;
+        btn.className = isSelected
+          ? 'unit-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-blue-600 text-white border-blue-600'
+          : 'unit-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+      });
+      renderReviewList();
+    }
+
+    function toggleDetail(qId) {
+      if (expandedIds.has(qId)) {
+        expandedIds.delete(qId);
+      } else {
+        expandedIds.add(qId);
+      }
+      renderReviewList();
+    }
+
+    function toggleAllDetails(expand) {
+      if (expand) {
+        QUESTIONS.forEach((q) => expandedIds.add(q.id));
+      } else {
+        expandedIds.clear();
+      }
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-list');
+      const filtered = currentUnitFilter === 'all'
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.unit === currentUnitFilter);
+
+      container.innerHTML = filtered.map((q) => {
+        const isMastered = masteredIds.has(q.id);
+        const isExpanded = expandedIds.has(q.id);
+
+        const optionsHtml = q.options.map((opt) => {
+          const isCorrectOpt = q.correctAnswer.includes(opt.key);
+          const prefix = q.type === 'written' ? '□ ' : `(${opt.key}) `;
+          return `
+            <div class="px-3 py-2 rounded-xl text-sm border ${
+              isExpanded && isCorrectOpt
+                ? 'bg-emerald-50/80 border-emerald-300 text-emerald-950 font-semibold'
+                : 'bg-slate-50/70 border-slate-200/80 text-slate-700'
+            }">
+              <span class="mr-1">${prefix}</span>${opt.text}
+              ${isExpanded && isCorrectOpt ? '<span class="ml-1.5 inline-block text-xs px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold">正解</span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-white rounded-2xl border ${isMastered ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} shadow-xs overflow-hidden print-break-avoid transition">
+            <!-- 卡片頂部列 -->
+            <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-sm font-bold bg-slate-900 text-white">
+                  第 ${q.id} 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold ${
+                  q.isPartial ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-rose-50 text-rose-700 border border-rose-200'
+                }">
+                  ${q.typeLabel}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                  ${q.unitName}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2 no-print">
+                <button
+                  type="button"
+                  onclick="toggleDetail(${q.id})"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition"
+                >
+                  ${isExpanded ? '收合解析 ▲' : '展開解析 ▼'}
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleMastered(${q.id})"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                    isMastered
+                      ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
+                      : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50'
+                  }"
+                >
+                  ${isMastered ? '已搞懂 ✓' : '我已搞懂 ✓'}
+                </button>
+              </div>
+            </div>
+
+            <!-- 題目主體 -->
+            <div class="p-4 sm:p-5 space-y-4">
+              ${q.background ? `
+                <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-blue-400 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <span class="font-bold text-blue-800">【題幹背景】</span>${q.background}
+                </div>
+              ` : ''}
+
+              <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">
+                ${q.stem}
+              </div>
+
+              ${q.visual ? q.visual : ''}
+
+              <!-- 選項列表 -->
+              <div class="grid grid-cols-1 gap-2">
+                ${optionsHtml}
+              </div>
+
+              <!-- 題目白話意思 -->
+              <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-sm text-blue-950">
+                <span class="font-bold text-blue-700">💡 題目白話意思：</span>
+                <span>${q.plainMeaning}</span>
+              </div>
+
+              <!-- 可展開／收合之詳細訂正區 -->
+              <div class="${isExpanded ? 'block' : 'hidden'} print-expand space-y-3 pt-1">
+                <!-- 你的作答 vs 正確答案 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                  <div class="p-3.5 rounded-xl bg-rose-50/80 border border-rose-200">
+                    <div class="text-xs font-bold text-rose-700 mb-1">❌ 你的作答</div>
+                    <div class="text-rose-950 font-medium leading-relaxed">${q.yourAnswer}</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                    <div class="text-xs font-bold text-emerald-700 mb-1">✅ 正確答案</div>
+                    <div class="text-emerald-950 font-bold leading-relaxed">${q.correctDisplay}</div>
+                  </div>
+                </div>
+
+                <!-- 詳細解析與盲點突破 -->
+                <div class="p-4 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                  <div class="font-bold text-slate-900 mb-1.5">🔍 詳細解析與盲點突破</div>
+                  <p>${q.explanation}</p>
+                </div>
+
+                <!-- 秒殺記憶點 -->
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950 leading-relaxed">
+                  <span class="font-bold text-amber-800">⚡ 秒殺記憶點：</span>
+                  <span>${q.mnemonic}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. Tab 3：錯題互動快刷測驗
+    // =========================================================================
+    function startQuiz(subset = null) {
+      quizQueue = subset ? [...subset] : [...QUESTIONS];
+      quizIndex = 0;
+      quizResults = {};
+      quizSubmitted = false;
+      quizSelectedKeys = new Set();
+      quizWrittenInput = '';
+      quizWrittenChecked = false;
+      quizFinished = false;
+      renderQuiz();
+    }
+
+    function selectQuizOption(key, isMulti) {
+      if (quizSubmitted) return;
+      if (isMulti) {
+        if (quizSelectedKeys.has(key)) {
+          quizSelectedKeys.delete(key);
+        } else {
+          quizSelectedKeys.add(key);
+        }
+        renderQuiz();
+      } else {
+        quizSelectedKeys = new Set([key]);
+        submitQuizAnswer();
+      }
+    }
+
+    function selectWrittenOption(key) {
+      if (quizWrittenChecked || quizSubmitted) return;
+      quizSelectedKeys = new Set([key]);
+      renderQuiz();
+    }
+
+    function updateWrittenInput(val) {
+      quizWrittenInput = val;
+    }
+
+    function submitQuizAnswer() {
+      const q = quizQueue[quizIndex];
+      if (quizSelectedKeys.size === 0) {
+        showToast('請先選擇一個答案再送出喔！');
+        return;
+      }
+
+      if (q.type === 'written') {
+        quizWrittenChecked = true;
+        const chosen = [...quizSelectedKeys][0];
+        // 若勾選就錯，直接判定答錯
+        if (chosen !== q.correctAnswer[0]) {
+          quizSubmitted = true;
+          quizResults[q.id] = false;
+        }
+        renderQuiz();
+        return;
+      }
+
+      // 單選或多選判定
+      const selectedArr = [...quizSelectedKeys].sort();
+      const correctArr = [...q.correctAnswer].sort();
+      const isCorrect =
+        selectedArr.length === correctArr.length &&
+        selectedArr.every((val, idx) => val === correctArr[idx]);
+
+      quizSubmitted = true;
+      quizResults[q.id] = isCorrect;
+      renderQuiz();
+    }
+
+    function selfRateWritten(isCorrect) {
+      const q = quizQueue[quizIndex];
+      quizSubmitted = true;
+      quizResults[q.id] = isCorrect;
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex < quizQueue.length - 1) {
+        quizIndex += 1;
+        quizSubmitted = false;
+        quizSelectedKeys = new Set();
+        quizWrittenInput = '';
+        quizWrittenChecked = false;
+        renderQuiz();
+      } else {
+        quizFinished = true;
+        renderQuiz();
+      }
+    }
+
+    function retryWrongOnly() {
+      const wrongList = quizQueue.filter((q) => quizResults[q.id] === false);
+      if (wrongList.length === 0) {
+        startQuiz();
+      } else {
+        startQuiz(wrongList);
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+
+      // 測驗完成總結畫面
+      if (quizFinished) {
+        const total = quizQueue.length;
+        const correctCount = quizQueue.filter((q) => quizResults[q.id] === true).length;
+        const wrongList = quizQueue.filter((q) => quizResults[q.id] === false);
+        const score = Math.round((correctCount / total) * 100);
+
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs text-center space-y-6">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl ${
+              score === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'
+            } text-3xl">
+              ${score === 100 ? '🏆' : '🎯'}
+            </div>
+
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900">
+                ${score === 100 ? '太神啦！全部錯題都征服了！' : '快刷測驗完成！'}
+              </h2>
+              <p class="text-slate-600 mt-1 text-sm sm:text-base">
+                本次答對 <strong class="text-emerald-600">${correctCount}</strong> / ${total} 題，正確率 <strong class="text-blue-700">${score}%</strong>
+              </p>
+            </div>
+
+            ${wrongList.length > 0 ? `
+              <div class="text-left max-w-xl mx-auto p-4 rounded-xl bg-rose-50 border border-rose-200">
+                <div class="text-sm font-bold text-rose-800 mb-2">還需要再練一次的題目（${wrongList.length} 題）：</div>
+                <div class="flex flex-wrap gap-2">
+                  ${wrongList.map((w) => `
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-xs font-bold text-rose-700">
+                      第 ${w.id} 題（${w.unitName.split('：')[1]}）
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              ${wrongList.length > 0 ? `
+                <button
+                  type="button"
+                  onclick="retryWrongOnly()"
+                  class="px-5 py-3 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition shadow-sm"
+                >
+                  🔥 只重練答錯的題目（${wrongList.length} 題）
+                </button>
+              ` : ''}
+              <button
+                type="button"
+                onclick="startQuiz()"
+                class="px-5 py-3 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm"
+              >
+                🔄 全部 16 題重新測驗
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 測驗進行中畫面
+      const q = quizQueue[quizIndex];
+      const progressPct = Math.round(((quizIndex + (quizSubmitted ? 1 : 0)) / quizQueue.length) * 100);
+      const isCorrect = quizResults[q.id];
+
+      // 產生選項按鈕
+      let interactionHtml = '';
+      if (q.type === 'single' || q.type === 'multi') {
+        const isMulti = q.type === 'multi';
+        interactionHtml = `
+          <div class="space-y-2.5">
+            ${isMulti && !quizSubmitted ? '<div class="text-xs font-bold text-blue-700">💡 此為多選題，可點選多個選項後再按「送出答案」</div>' : ''}
+            ${q.options.map((opt) => {
+              const isSelected = quizSelectedKeys.has(opt.key);
+              const isAns = q.correctAnswer.includes(opt.key);
+              let cls = 'bg-white border-slate-200 text-slate-800 hover:bg-blue-50/60 hover:border-blue-300';
+
+              if (quizSubmitted) {
+                if (isAns) {
+                  cls = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
+                } else if (isSelected && !isAns) {
+                  cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                } else {
+                  cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                }
+              } else if (isSelected) {
+                cls = 'bg-blue-50 border-blue-500 text-blue-900 font-semibold ring-1 ring-blue-500';
+              }
+
+              return `
+                <button
+                  type="button"
+                  ${quizSubmitted ? 'disabled' : ''}
+                  onclick="selectQuizOption('${opt.key}', ${isMulti})"
+                  class="w-full text-left p-3.5 rounded-xl border text-sm sm:text-base transition flex items-start gap-2.5 ${cls}"
+                >
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-bold shrink-0 mt-0.5 ${
+                    quizSubmitted && isAns
+                      ? 'bg-emerald-600 text-white'
+                      : isSelected
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-100 text-slate-600'
+                  }">
+                    ${opt.key}
+                  </span>
+                  <span class="leading-relaxed">${opt.text}</span>
+                </button>
+              `;
+            }).join('')}
+
+            ${isMulti && !quizSubmitted ? `
+              <button
+                type="button"
+                onclick="submitQuizAnswer()"
+                class="mt-2 w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm"
+              >
+                送出答案
+              </button>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        // 手寫題互動介面（勾選 + 填寫理由 + 關鍵字自評）
+        const chosen = [...quizSelectedKeys][0] || '';
+        const isCheckboxRight = chosen === q.correctAnswer[0];
+
+        interactionHtml = `
+          <div class="space-y-4">
+            <div>
+              <div class="text-xs font-bold text-blue-700 mb-2">步驟 1：先勾選正確項目</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                ${q.options.map((opt) => {
+                  const isSelected = quizSelectedKeys.has(opt.key);
+                  const isAns = q.correctAnswer.includes(opt.key);
+                  let cls = 'bg-white border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-300';
+                  if (quizWrittenChecked) {
+                    if (isAns) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
+                    else if (isSelected) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                    else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                  } else if (isSelected) {
+                    cls = 'bg-blue-50 border-blue-500 text-blue-900 font-bold ring-1 ring-blue-500';
+                  }
+                  return `
+                    <button
+                      type="button"
+                      ${quizWrittenChecked ? 'disabled' : ''}
+                      onclick="selectWrittenOption('${opt.key}')"
+                      class="p-3 rounded-xl border text-sm text-left transition ${cls}"
+                    >
+                      ${isSelected ? '☑ ' : '☐ '}${opt.text}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-blue-700 mb-1.5">步驟 2：試著打上或默想你的理由（選填）</div>
+              <input
+                type="text"
+                ${quizWrittenChecked ? 'disabled' : ''}
+                value="${quizWrittenInput.replace(/"/g, '&quot;')}"
+                oninput="updateWrittenInput(this.value)"
+                placeholder="例如：涉及如何公平分配利益或負擔義務..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-50"
+              />
+            </div>
+
+            ${!quizWrittenChecked ? `
+              <button
+                type="button"
+                onclick="submitQuizAnswer()"
+                class="px-6 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm"
+              >
+                核對標準答案與關鍵字
+              </button>
+            ` : ''}
+
+            ${quizWrittenChecked && !quizSubmitted && isCheckboxRight ? `
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+                <div class="text-sm font-bold text-emerald-800">✅ 勾選正確！請核對你的理由是否包含以下滿分關鍵字：</div>
+                <div class="flex flex-wrap gap-2">
+                  ${q.keywords.map((kw) => `
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-xs font-bold text-emerald-800">
+                      ★ ${kw}
+                    </span>
+                  `).join('')}
+                </div>
+                <div class="text-sm text-emerald-950 bg-white/80 p-3 rounded-lg border border-emerald-200">
+                  <strong>滿分參考寫法：</strong>${q.correctDisplay}
+                </div>
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onclick="selfRateWritten(true)"
+                    class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition"
+                  >
+                    我有想到關鍵字 → 算我答對 ✓
+                  </button>
+                  <button
+                    type="button"
+                    onclick="selfRateWritten(false)"
+                    class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition"
+                  >
+                    理由沒寫到點上 → 算我答錯 ✗
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <!-- 測驗進度條 -->
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-slate-800">進度：第 ${quizIndex + 1} / ${quizQueue.length} 題</span>
+              <span class="text-xs px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 font-semibold">原卷第 ${q.id} 題</span>
+            </div>
+            <div class="w-32 sm:w-48 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${progressPct}%;"></div>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-900 text-white">${q.typeLabel}</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">${q.unitName}</span>
+            </div>
+
+            ${q.background ? `
+              <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-blue-400 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <span class="font-bold text-blue-800">【題幹背景】</span>${q.background}
+              </div>
+            ` : ''}
+
+            <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">
+              ${q.stem}
+            </div>
+
+            ${q.visual ? q.visual : ''}
+
+            ${interactionHtml}
+
+            <!-- 即時回饋區 -->
+            ${quizSubmitted ? `
+              <div class="mt-4 p-4 rounded-xl border ${
+                isCorrect ? 'bg-emerald-50/80 border-emerald-300' : 'bg-rose-50/80 border-rose-300'
+              } space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="text-base font-bold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                    ${isCorrect ? '🎉 答對了！觀念已經記起來囉！' : `❌ 答錯了！正確答案是：${q.correctDisplay}`}
+                  </div>
+                </div>
+                <div class="text-sm text-slate-700 leading-relaxed bg-white/80 p-3 rounded-xl border border-slate-200/80">
+                  <strong>詳細解析：</strong>${q.explanation}
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950">
+                  <strong class="text-amber-800">⚡ 秒殺記憶點：</strong>${q.mnemonic}
+                </div>
+                <div class="pt-1 flex justify-end">
+                  <button
+                    type="button"
+                    onclick="nextQuizQuestion()"
+                    class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm"
+                  >
+                    ${quizIndex < quizQueue.length - 1 ? '下一題 →' : '查看測驗成績 →'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. 頁面初始化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateProgressUI();
+      filterUnit('all');
+      switchTab('notes');
+    });
+  </script>
+</body>
+</html>
