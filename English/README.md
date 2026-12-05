@@ -1,9 +1,9 @@
 高一
 - [JQ](#jq)
-- [二段](#二段)
-  - [週複習](#週複習)
 - [三段](#三段)
   - [週複習](#三段週複習)
+- [二段](#二段)
+  - [週複習](#週複習)
 - [總整理](#總整理)
 - [家目錄](https://github.com/ericliang12345/seniro-high-school/tree/main)
 
@@ -16,6 +16,17 @@
 | 2026-10-22 | [句型文法](https://ericliang12345.github.io/seniro-high-school/English/Q/jq-20261022.html) <br> [新聞英文](https://ericliang12345.github.io/seniro-high-school/English/Q/jq-news-2026-10-22.html) |
 | 2026-10-29 | [句型文法](https://ericliang12345.github.io/seniro-high-school/English/Q/english_20261029.html) <br> [新聞英文](https://ericliang12345.github.io/seniro-high-school/English/Q/jq-news-2026-10-29.html) |
 | 2026-11-05 | [句型文法](https://ericliang12345.github.io/seniro-high-school/English/Q/jq-20261105.html) <br>[新聞英文](https://ericliang12345.github.io/seniro-high-school/English/Q/jq-news-2026-11-07.html) |
+
+# 三段
+## 三段週複習
+| 週 | 上課筆記 | 備註 |
+|---|---|---|
+| 一 |  | 12/07 - 12/11 |
+| 二 |  | 12/14 - 12/18 |
+| 三 |  | 12/21 - 12/25 |
+| 四 |  | 12/28 - 01/01 |
+| 五 |  | 01/04 - 01/08 |
+| 六 |  | 01/11 - 01/15 |
 
 # 二段
 ## 週複習
@@ -49,17 +60,6 @@
 | Discussion / Body（正文段） | 中間肉片與配料 | 舉例說明、正反論證、提出論據支持主題。常出現轉折詞與列舉詞（如 First, Second, Finally）。 |
 | Conclusion（結論段） | 底層麵包 | 只做重述與總結，絕對不能出現新觀點或新論點。常見訊號詞為 in short（簡而言之）。 |
 
-
-# 三段
-## 三段週複習
-| 週 | 上課筆記 | 備註 |
-|---|---|---|
-| 一 |  | 2026/12/07 - 2026/12/11 |
-| 二 |  | 2026/12/14 - 2026/12/18 |
-| 三 |  | 2026/12/21 - 2026/12/25 |
-| 四 |  | 2026/12/28 - 2027/01/01 |
-| 五 |  | 2027/01/04 - 2027/01/08 |
-| 六 |  | 2027/01/11 - 2027/01/15 |
 
 # 總整理
 | 單元 | 複習網站 |
