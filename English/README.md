@@ -21,7 +21,7 @@
 ## 三段週複習
 | 週 | 上課筆記 | 備註 |
 |---|---|---|
-| 一 |  | 12/07 - 12/11 |
+| 一 | [Lesson 7｜From Trash to Triumph（0.6× 有聲複習）](https://ericliang12345.github.io/seniro-high-school/English/G1-1/L7-review-20261207-1211.html) | 12/07 - 12/11 |
 | 二 |  | 12/14 - 12/18 |
 | 三 |  | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
