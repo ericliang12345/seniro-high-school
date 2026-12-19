@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高一物理｜第五章 能量・12/07–12/11</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:70px}body{margin:0;background:#f5f4ed;color:#153344;font:17px/1.7 system-ui,sans-serif}main,header,nav div{width:min(94%,960px);margin:auto}header,nav div,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:18px 0;font-size:14px;font-weight:bold}nav{position:sticky;top:0;background:#f5f4edf5;z-index:2;border-bottom:1px solid #ccd5d3}nav div{padding:12px 0;justify-content:space-around}a{color:#00675f;font-weight:700;text-decoration:none}a:hover{text-decoration:underline}section{margin:34px 0}article,details,.box{padding:20px;background:white;border:1px solid #d9e0dc;border-radius:16px}h1,h2,h3,p{margin:0 0 10px}p:last-child{margin:0}h1{font-size:clamp(34px,5vw,51px);line-height:1.25;letter-spacing:.02em;margin:14px 0}h2{font-size:24px}h2 span,small{font:bold 14px monospace;color:#03756a;letter-spacing:.06em}.grid,.hero{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.hero{background:#102f41;color:white;border-radius:24px;padding:clamp(20px,4vw,40px);align-items:center;gap:28px}.hero small,.hero b{color:#7ce3cd}.hero p{color:#deebe9}.plot{min-width:0;background:#1b4053;border-radius:16px;padding:16px}.plot input{width:100%;accent-color:#ffd066;cursor:pointer}svg{width:100%;display:block}output{color:#ffd066;font-weight:bold}button,.cta{font:inherit;font-weight:bold;border:none;border-radius:10px;cursor:pointer;padding:10px 18px;display:inline-block;background:#00675f;color:white}.cta{background:#ffd066;color:#173343;margin-top:10px}.formula{grid-template-columns:repeat(3,1fr)}article strong{font: bold 24px/1.6 Georgia,serif;color:#00675f;display:block}article p,.muted{font-size:15px;color:#425e69}aside{padding:15px 18px;margin:12px 0;border-radius:12px;background:#fff0c9}summary{font-weight:bold;cursor:pointer}details{margin:10px 0}details p{margin-top:12px}label{display:block;padding:9px 0;cursor:pointer}input[type=checkbox]{accent-color:#00766a;width:18px;height:18px;vertical-align:middle}progress{width:100%;accent-color:#00766a}.option{display:block;width:100%;margin:8px 0;text-align:left;background:#f0f4f5;color:#153344;font-weight:500;border:2px solid transparent}.option[aria-pressed=true]{border-color:#00766a;background:#dbf5ed}.option.good{background:#dcf7eb;border-color:#08785c}.option.bad{background:#ffebe3;border-color:#b8431d}button:disabled{cursor:default}#check:disabled{opacity:.48}#feedback{margin:14px 0}.light{background:#e5eeee;color:#175754}footer{padding:10px 0 40px;text-align:center}
+@media(max-width:700px){.grid,.hero{grid-template-columns:1fr}.formula{grid-template-columns:1fr 1fr;gap:8px}article{padding:13px}article strong{font-size:20px}nav div{font-size:14px;gap:4px}header{font-size:12px}.hero{gap:18px}h2{font-size:21px}.box,details{padding:15px}}
+</style>
+<header id="top"><span>高一物理　／　第五章・能量</span><span>2026.12.07 – 12.11</span></header>
+<div style="width:min(94%,960px);margin:auto"><div class="hero"><div><small>CH. 05　 /　 三段週複習 01</small>
+<h1>功與力學能</h1><p>把球往上拋，初速變成兩倍，最高能升到原來的幾倍高？</p>
+<p><b>先猜答案，再拖動滑桿。</b><br>初速決定動能，上升時動能逐漸轉成重力位能。</p>
+<a class="cta" href="#quiz">開始 12 題自測 ↗</a></div>
+<div class="plot"><div class="row"><label for="speed">A 球初速</label><output id="read"></output></div>
+<svg viewBox="0 0 320 188" role="img" aria-label="兩球最高點離地高度比較">
+<path d="M44 36H310M44 68H310M44 100H310M44 132H310" stroke="#557180" stroke-dasharray="4 4"/>
+<path d="M44 164H310" stroke="white"/><g fill="#c3d9df" font-size="12"><text x="4" y="40">20 m</text><text x="4" y="104">10 m</text><text x="15" y="168">0</text><text x="93" y="182">B 球</text><text x="221" y="182">A 球</text></g>
+<path d="M106 164V132" stroke="#7ce3cd" stroke-width="4"/><circle cx="106" cy="132" r="8" fill="#7ce3cd"/><text x="106" y="115" fill="#7ce3cd" text-anchor="middle">5 m</text>
+<path id="line" stroke="#ffd066" stroke-width="4"/><g id="ball" fill="#ffd066"><circle r="8"/><text id="height" y="-15" text-anchor="middle"/></g></svg>
+<input type="range" id="speed" min="5" max="20" value="10" step="1">
+<div id="ratio" aria-live="polite"></div><small>B 球固定 10 m/s，g 取 10 m/s²，忽略空阻。</small></div></div></div>
+<nav><div><a href="#quick">速記公式</a><a href="#idea">觀念</a><a href="#example">例題</a><a href="#quiz">自測</a><a href="#todo">作業</a></div></nav>
+<main style="display:block" id="notes">
+<section id="quick"><h2><span>01　</span>考前 60 秒速記</h2>
+<div class="grid formula">
+<article>功｜看方向<strong>W = Fd cos θ</strong><p>恆力沿位移的分量 × 位移大小。單位 J。</p></article>
+<article>平均功率｜看時間<strong>P = W / t</strong><p>每秒作多少功。相同的功，時間減半，功率加倍。</p></article>
+<article>動能｜看速率<strong>K = ½mv²</strong><p>質量固定，速率變 3 倍，動能變 9 倍。</p></article>
+<article>重力位能｜看高度<strong>U = mgh</strong><p>地表附近先選零位面。h 看鉛直高度，不量斜坡長度。</p></article>
+<article>力學能｜看總和<strong>E = K + U</strong><p>這堂課只計重力位能。守恆時，少掉的動能等於增加的位能。</p></article>
+<article>質能關係｜看質量<strong>E₀ = mc²</strong><p>c ≈ 3 × 10⁸ m/s。核反應釋出的能量可由質量減少量乘 c² 求得。</p></article></div>
+<aside><b>別把兩個 W 混在一起。</b> 算式裡的 W 表示功，數字後的 W 是瓦特，表示功率的單位。功率描述作功快慢，效率則是有用能量占輸入能量的比例。</aside>
+<p class="muted">1 J = 1 N·m = 1 kg·m²/s²　｜　1 W = 1 J/s = 1 kg·m²/s³</p></section>
+<section id="idea"><h2><span>02　</span>先問「哪一個力作功？」</h2>
+<div class="grid"><article><h3>木塊往右滑 →</h3>
+<p><b>→ 同向，正功</b>　向右推，W = +Fd。</p><p><b>← 反向，負功</b>　固定地面給的動摩擦力向左，W = −fd。</p><p><b>↑ 垂直，零功</b>　水平移動時，向上的支持力不作功。推牆沒推動，位移為零也不作功。</p>
+<p>斜拉時看夾角 θ。銳角作正功，鈍角作負功。</p></article>
+<article><h3>木塊等速，推力有作功嗎？</h3><p>有！向右推 10 N，摩擦力向左 10 N，木塊向右走 3 m。</p>
+<strong>+30 J − 30 J = 0 J</strong><p>推力作正功、摩擦力作負功，合力作功才是零。摩擦使接觸面升溫，木塊的動能仍不變。</p><p><b>功與動能定理</b>　W合 = K末 − K初。要判斷加速或減速，看合力作功的正負。</p></article></div>
+<aside><b>何時可以用 K初 + U初 = K末 + U末？</b><br>當重力以外的力合計作功為零。例如自由落體、忽略空阻的上拋，或沿光滑固定斜面下滑。斜面的支持力垂直於運動方向，不作功。</aside></section>
+<section id="example"><h2><span>03　</span>課堂三題，先想再展開</h2>
+<details><summary>① 多選｜哪些敘述正確？（依課堂內容改寫）</summary>
+<p>A　只要受力就有作功。<br>B　全程合力為零，合力作功為零。<br>C　功一定大於或等於零。<br>D　恆力與位移同向，功為 Fd。<br>E　木塊在固定粗糙水平面上自由滑行，只有動摩擦力作功時，木塊減速，接觸面內能增加。</p>
+<details><summary>看答案與判斷方法</summary><p><b>B、D、E。</b> 推牆沒推動就能排除 A。摩擦力與滑行方向相反，作負功，排除 C。B 看合力，D 看同向，E 看動能轉為內能。</p></details></details>
+<details><summary>② 計算｜水平向右推 40 N，木塊向右走 10 m，推力作多少功？</summary><p>同向，cos 0° = 1。W = 40 × 10 = <b>400 J</b>。</p><p>題目只問推力，知道力和沿力方向的位移就夠了。即使多給質量，也用不到。</p></details>
+<details><summary>③ 比例｜兩球從地面鉛直上拋，A 初速是 B 的兩倍，最大高度比是多少？</summary>
+<p>忽略空阻，取地面為位能零點。選兩個最容易算的時刻。</p><p>① 剛離手，h = 0，力學能只剩 ½mv₀²。<br>② 最高點，v = 0，力學能只剩 mgh。此時重力仍在，加速度向下。</p>
+<p>③ 令兩者相等，½mv₀² = mgh。消去 m，得到 <b>h = v₀² / (2g)</b>。</p>
+<p>所以 hₐ / hᵦ = (vₐ / vᵦ)² = 2² = <b>4</b>。即使質量不同，結論也一樣。<a href="#top">回到上方滑桿驗算 ↑</a></p></details></section>
+<section id="quiz"><h2><span>04　</span>段考常見題型練習</h2><div class="box">
+<div class="row"><b id="count"></b><span id="score"></span></div><progress id="bar"></progress>
+<p class="muted">計算題取 g = 10 m/s²，忽略空氣阻力。多選題須全部選對。</p>
+<h3 id="stem"></h3><div id="options"></div><div id="feedback" role="status"></div>
+<div class="row"><button id="check">送出答案</button><button id="reset" class="light">全部重練</button></div></div></section>
+<section id="todo"><h2><span>05　</span>下次上課前，核對兩件事</h2><div class="box">
+<label><input type="checkbox"> 完成講義作業，未寫會拿不到平時成績。</label>
+<label><input type="checkbox"> 帶上次批改發回的物理習作，下次上課要收。只繳已批改的四章，不必多寫新進度。</label></div></section>
+<footer><a href="#top">回頁首 ↑</a>　·　<a href="physics-20261214-1218.html">下一週複習 →</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function draw(){
+ const v=+$('speed').value,h=v*v/20,y=164-h*6.4;
+ $('read').textContent=v+' m/s';
+ $('line').setAttribute('d','M234 164V'+y);
+ $('ball').setAttribute('transform','translate(234 '+y+')');
+ $('height').textContent=h+' m';
+ $('ratio').textContent='初速為 B 的 '+v/10+' 倍　→　高度為 B 的 '+v*v/100+' 倍';
+}
+$('speed').oninput=draw;draw();
+const bank=[
+['下列哪些情形中，指定的力作功為零？',['推牆不動時的推力','書包等高水平移動時，手向上的提力','球落下時的重力','滑行木塊受到的反向摩擦力'],'01','牆沒移動，書包的提力垂直於位移。落球的重力作正功，反向摩擦力作負功。'],
+['木箱向右滑 6 m，受到向左 5 N 的摩擦力。摩擦力作功多少？',['30 J','0 J','−30 J','−5 J'],'2','力與位移反向，W = −5 × 6 = −30 J。'],
+['用 50 N 的力斜向上拉箱子，與水平夾 60°，水平前進 4 m。拉力作功多少？（cos 60° = 0.5）',['200 J','100 J','50 J','0 J'],'1','先找水平分力 50 × 0.5 = 25 N，再乘 4 m，得到 100 J。'],
+['推力與摩擦力平衡，木箱沿水平面等速前進。哪些敘述正確？',['推力作正功','摩擦力不作功','合力作功為零','動能不變'],'023','兩力各自作功，一正一負恰好抵消，所以動能不變。'],
+['馬達在 8 秒內作功 600 J，平均功率是多少？',['4800 W','75 J','75 W','600 W'],'2','600 ÷ 8 = 75 J/s，即 75 W。J 是功的單位。'],
+['哪一個是功率的 SI 基本單位組合？',['kg·m²/s³','kg·m/s²','kg·m²/s²','kg·m/s'],'0','功率是功除以時間，將焦耳的 kg·m²/s² 再除以 s。'],
+['質量變成原來的 2 倍，速率變成一半，動能變成幾倍？',['2 倍','1 倍','1/4 倍','1/2 倍'],'3','K = ½mv²，倍率為 2 × (1/2)² = 1/2。'],
+['沿長 5 m 的斜坡，把 3 kg 的箱子升高 2 m，重力位能增加多少？',['150 J','60 J','30 J','6 J'],'1','只取鉛直高度差，ΔU = 3 × 10 × 2 = 60 J。'],
+['球由靜止自由落下 5 m，速率是多少？',['5 m/s','50 m/s','10 m/s','100 m/s'],'2','mgh = ½mv²，v² = 2 × 10 × 5 = 100，開根號得 10 m/s。'],
+['鉛直上拋的球到達最高點時，哪些敘述正確？',['速率為零','加速度為零','重力位能在這趟運動中最大','仍受向下的重力'],'023','速度暫時為零，重力仍使球有向下的加速度 g，接著球會落下。'],
+['從同一地點鉛直上拋，想讓上升高度變為 9 倍，初速要變幾倍？',['3 倍','9 倍','18 倍','81 倍'],'0','h 與初速平方成正比，反推初速倍率要開根號，√9 = 3。'],
+['木塊初動能 80 J，水平滑行時只有摩擦力作功 −30 J。末動能是多少？',['110 J','30 J','80 J','50 J'],'3','W合 = K末 − K初，所以 K末 = 80 − 30 = 50 J。減少的力學能轉為內能。']
+];
+let list,i,wrong,pick,done;
+function start(ids){list=ids;i=0;wrong=[];render()}
+function render(){
+ done=false;pick=new Set();
+ const [q,opts,key]=bank[list[i]],multi=key.length>1;
+ $('count').textContent=(multi?'多選':'單選')+'　'+(i+1)+' / '+list.length;
+ $('stem').textContent=q;$('feedback').textContent='';$('options').replaceChildren();
+ $('check').disabled=true;$('check').textContent='送出答案';
+ opts.forEach((s,j)=>{
+ const b=document.createElement('button');b.className='option';b.textContent='ABCD'[j]+'　'+s;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{if(!multi)pick.clear();if(pick.has(j))pick.delete(j);else pick.add(j);
+ buttons().forEach((el,k)=>el.setAttribute('aria-pressed',pick.has(k)));$('check').disabled=!pick.size};
+ $('options').append(b)});score()
+}
+function buttons(){return [...$('options').children]}
+function score(){let n=i+Number(done);$('score').textContent='答對 '+(n-wrong.length)+' 題';$('bar').max=list.length;$('bar').value=n}
+$('check').onclick=()=>{
+ if(done){if(i+1<list.length){i++;render()}else if(wrong.length)start(wrong);else resetAll();
+ $('quiz').scrollIntoView();return}
+ const [,,key,why]=bank[list[i]],ok=[...pick].sort().join('')===key;
+ done=true;if(!ok)wrong.push(list[i]);score();
+ buttons().forEach((b,j)=>{b.disabled=true;if(key.includes(j))b.classList.add('good');else if(pick.has(j))b.classList.add('bad')});
+ const last=i===list.length-1;
+ $('feedback').textContent=(ok?'答對了！':'再想一下，正解是 '+[...key].map(k=>'ABCD'[k]).join('、')+'。')+why+(last?'　本輪答對 '+(list.length-wrong.length)+' / '+list.length+' 題。':'');
+ $('check').textContent=last?(wrong.length?'重練錯題（'+wrong.length+'）':'再挑戰一次'):'下一題 →'
+};
+function resetAll(){start(bank.map((_,j)=>j))}
+$('reset').onclick=resetAll;resetAll();
+</script></html>
