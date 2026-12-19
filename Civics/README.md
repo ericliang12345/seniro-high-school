@@ -12,7 +12,7 @@
 | 週 | 上課筆記 | 備註 |
 |---|---|---|
 | 一 | [政府角色的轉變與段考錯題（互動複習）](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/civics_review_2026-12-07_12-11.html) | 12/07 - 12/11 |
-| 二 |  | 12/14 - 12/18 |
+| 二 | [民主治理與課責（互動複習）](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/civics_review_2026-12-14_12-18.html) | 12/14 - 12/18 |
 | 三 |  | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
