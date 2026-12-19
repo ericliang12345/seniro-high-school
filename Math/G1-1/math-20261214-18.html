@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>高一數學｜餘式、因式與函數圖形・12/14–12/18</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f6ef;color:#183339;font:17px/1.78 system-ui,"PingFang TC",sans-serif}main,nav div,header>div{width:min(980px,92%);margin:auto}header{background:#103b40;color:white}header>div,.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}header>div{align-items:center;padding:32px 0}h1,h2,h3{line-height:1.35;margin:10px 0}h1{font-size:clamp(34px,5vw,52px);letter-spacing:.02em}h2{font-size:27px;margin:38px 0 16px}h3{font-size:20px}small,b,.tag{color:#006c61;font-weight:750}small{letter-spacing:.08em}header small{color:#bdf08d}header p{color:#d4ece7}nav{position:sticky;top:0;background:white;border-bottom:1px solid #dae2db;z-index:1}nav div{display:flex;justify-content:space-between}a{color:#13595a;text-decoration:none;font-weight:bold;padding:13px 0}a:hover,summary:hover{color:#b54d1b}article,details{background:white;border:1px solid #dbe4dc;border-radius:16px;padding:19px;margin:10px 0;min-width:0}.grid>article{margin:0}p{margin:8px 0}summary,button,select,input{cursor:pointer}summary{font-weight:700}details[open] summary{border-bottom:1px dashed #b7cfc6;padding-bottom:10px;margin-bottom:12px}.eq{font:600 20px/1.65 Georgia,serif;color:#075b56;background:#e8f5ee;padding:10px 14px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}.warn{border-left:4px solid #ef9a48;background:#fff1df;padding:11px 15px;margin:14px 0;color:#793910}button,select{font:inherit;border:1px solid #b3cac4;border-radius:10px;background:white;color:#124d4a;padding:9px 14px}button:hover{border-color:#008376}.primary,header a{background:#cbf69e;color:#193e36;display:inline-block;padding:9px 18px;border-radius:10px;border:0}svg{width:100%;display:block}label{display:flex;align-items:center;gap:10px;margin:12px 0}input{flex:1;min-width:0;accent-color:#087468}output{min-width:26px}.choices button{text-align:left}.ok{background:#d8f6da;border-color:green}.bad{background:#ffeadf;color:#90331b;border-color:#c45734}button:disabled{opacity:1;cursor:default}progress{width:100%;accent-color:#078579}footer{padding:25px 0 50px;font-size:15px}#quiz{border-top:5px solid #137b70}#feedback{margin:14px 0}#hero{max-height:230px}#plot{align-self:center}#actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){header>div,.grid{grid-template-columns:1fr;gap:10px}header>div{padding:24px 0 14px}#hero{max-height:148px}nav{font-size:14px}article,details{padding:15px}h2{font-size:23px}.eq{font-size:18px}body{font-size:16px}}
+</style></head><body id="top"><header><div><div><small>高一數學　／　三段第 02 週　12/14–12/18</small><h1>餘式與因式<br>一次與二次函數</h1><p>先看題目要你找什麼，再決定第一步。</p><a href="#test">開始 16 題自測 →</a></div>
+<svg id="hero" viewBox="0 0 360 200" role="img" aria-label="拋物線頂點為 (2,5)，兩根距對稱軸各為根號五"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#285359"/></pattern></defs><rect width="360" height="200" fill="url(#grid)"/><path d="M0 156H360M132 0V200" stroke="#83a69f"/><path d="M180 0V200" stroke="#f9c07d" stroke-dasharray="5 5"/><path d="M118 196.167Q180 -124.167 242 196.167" stroke="#c7fa97" stroke-width="4" fill="none"/><g fill="#ffc07b"><circle cx="180" cy="36" r="5"/><circle cx="126.33" cy="156" r="5"/><circle cx="233.67" cy="156" r="5"/></g><g fill="white" font-size="16"><text x="192" y="27">(2, 5)</text><text x="6" y="80">y = −(x−2)²+5</text><text x="151" y="182">x = 2</text><text x="102" y="151">A</text><text x="243" y="151">B</text></g></svg></div></header>
+<nav><div><a href="#quick">速記</a><a href="#unit8">多項式</a><a href="#line">一次函數</a><a href="#quad">二次函數</a><a href="#test">自測</a></div></nav>
+<main><h2 id="quick">考前 60 秒｜先想第一步</h2>
+<div class="grid"><article><small>01　求餘式</small><h3>一次代根，二次設線</h3>一次除式令它為 0。二次除式先設餘式 ax＋b，再找兩個不同的根。</article>
+<article><small>02　找因式</small><h3>代進去等於 0，就能整除</h3>看到 f(−3)＝0，寫下因式 x＋3。括號裡的符號要反過來。</article>
+<article><small>03　看直線</small><h3>右移幾格，乘上斜率</h3>斜率 −2，往右 3 格，y 就變化 −6，也就是下降 6 格。</article>
+<article><small>04　找極值</small><h3>先配方，再看範圍</h3>開口向上找谷底，向下找山頂。有指定閉區間時，兩端也要算。</article></div>
+<h2 id="unit8">08　多項式的除法原理</h2>
+<article><small>講義 147–150 頁</small><div class="eq">f(x) = D(x) × Q(x) + R(x)</div>
+<p>被除式＝除式 × 商式＋餘式。除式不能是零多項式。餘式可以是 0，否則次數必須比除式低。除以四次式，餘式最多三次。</p>
+<h3>為什麼代根就好？</h3>若 D(t)＝0，整個乘積就消失了，留下 <b>f(t)＝R(t)</b>。所以除以 ax−b（a ≠ 0）時，餘式就是常數 f(b/a)。
+<div class="eq">ax − b 是因式 ⇔ f(b/a) = 0</div>
+例如除以 2x＋1 要代 −1/2。若 f(−1/2)＝0，則 2x＋1 和它的 3 倍 6x＋3 都是因式。</article>
+<details open><summary>例 16　兩個已知餘式，怎麼選代入值？</summary>
+<p>已知除以 x²−x−2 餘 4x＋7，除以 x²−1 餘 x＋4。求除以 x²−3x＋2 的餘式。</p>
+<p><b>① 先拆目標。</b> (x−1)(x−2) 告訴你要找 f(1)、f(2)。設 R(x)＝ax＋b。</p>
+<p><b>② 找能消掉商的那一式。</b></p>
+<div class="eq">x²−1 = (x−1)(x+1)<br>→ f(1) = 1+4 = 5<br>x²−x−2 = (x−2)(x+1)<br>→ f(2) = 4×2+7 = 15</div>
+<p><b>③ 兩式相減。</b> a＋b＝5，2a＋b＝15，所以 a＝10，b＝−5。餘式為 <b>10x−5</b>。</p>
+<div class="warn">兩個已知除式都有根 −1，但目標除式沒有。選根時先看最後問的除式。</div></details>
+<details><summary>例 17　選出所有因式，怎樣少算一次？</summary>
+<p>f(x)＝2x⁴＋5x³＋6x²＋4x＋1。選項依序為 x−1、x＋1、2x＋1、6x＋3。</p>
+<p>f(1)＝18，排除①。f(−1)＝2−5＋6−4＋1＝0，選②。</p>
+<p>f(−1/2)＝(1−5＋12−16＋8)/8＝0。③④的根相同，一次檢查就能選出<b>②③④</b>。</p></details>
+<details><summary>例 18　三次式已知兩根，少設兩個未知數</summary>
+<p>f(1)＝f(2)＝0，f(3)＝4，f(4)＝36。兩個不同的根先寫成因式，三次式還差一次。</p>
+<div class="eq">f(x) = (x−1)(x−2)(ax+b)</div>
+<p>代 3 得 2(3a＋b)＝4，代 4 得 6(4a＋b)＝36。化簡為 3a＋b＝2、4a＋b＝6，相減得 a＝4，b＝−10。</p>
+<b>f(x)＝(x−1)(x−2)(4x−10)</b>。若已知三個不同的根，也要保留前面的常數倍。</details>
+<details><summary>例 19　被擦掉的一次項與常數項怎麼還原？</summary>
+<p>設 f(x)＝x³＋2x²＋ax＋b。已知因式 x＋1、x−2，代 −1、2。</p>
+<div class="eq">1−a+b = 0<br>16+2a+b = 0</div>
+兩式相減得 15＋3a＝0，故 a＝−5，b＝−6。用還原後的式子除以 (x＋1)(x−2)＝x²−x−2，商為 x＋3。
+<div class="eq">x³+2x²−5x−6<br>= (x+1)(x−2)(x+3)</div>
+<b>另一解</b>　首項係數是 1，直接設 (x²−x−2)(x＋t)。比較 x² 係數得 t−1＝2，所以 t＝3。</details>
+<h2 id="line">09　函數與直線</h2>
+<article><small>講義 158–161 頁</small><h3>每個輸入都要剛好有一個輸出</h3>
+<p>1 → 4、2 → 4、3 → 6 可以。不同的 x 可以得到同一個 y；同一個 x 不能有兩個答案，定義域內也不能漏掉任何 x。</p>
+<p><b>常數函數</b>　f(x)＝3 通過 (0,3)、(1,3)，連起來是水平線。</p>
+<p><b>一次函數</b>　y＝ax＋b，a ≠ 0。b 是 y 截距，a 正時往右上升，負時往右下降。</p>
+<div class="eq">斜率 a = (y₂−y₁)/(x₂−x₁)<br>Δy = a × Δx</div>
+<p><b>例 2</b>　y＝−2x＋3 通過 (0,3)、(1,1)。在 −1 ≤ x ≤ 3 上一路下降，左端最大 f(−1)＝5，右端最小 f(3)＝−3。</p></article>
+<details open><summary>例 3　遇到小數，先看走了全程的幾分之幾</summary>
+<p>已知一次函數 f(1.4)＝3、f(9.8)＝19，求 f(3.5)。</p>
+<svg viewBox="0 0 340 95" role="img" aria-label="3.5 在 1.4 到 9.8 的四分之一處"><path d="M25 45H313" stroke="#b1cec6" stroke-width="5"/><path d="M25 45H97" stroke="#067668" stroke-width="5"/><g fill="#116158"><circle cx="25" cy="45" r="5"/><circle cx="97" cy="45" r="5"/><circle cx="313" cy="45" r="5"/></g><g font-size="15" text-anchor="middle" fill="#14373c"><text x="25" y="25">1.4</text><text x="97" y="25">3.5</text><text x="313" y="25">9.8</text><text x="25" y="74">3</text><text x="97" y="74">7</text><text x="313" y="74">19</text><text x="204" y="27">剩下 3 份</text></g></svg>
+<p>左右距離比＝2.1：6.3＝1：3。走了 1/4，y 也增加全程的 1/4。所以 <b>3＋(19−3)÷4＝7</b>。</p>
+<p>內分點 AP：PB＝m：n，記「分母相加，分子交叉」。</p><div class="eq">y = (n y₁ + m y₂)/(m+n)</div>靠近 A，就要更接近 A 的值。這題 7 靠近 3，方向正確。</details>
+<h2 id="quad">09　拋物線與最大、最小值</h2>
+<article><small>講義 161–165 頁　／　動手畫圖</small><h3>y = a(x−h)² + k</h3>
+<p><b>a 看開口，h 看左右，k 看上下。</b> 頂點 (h,k)，對稱軸 x＝h。試著把 a 從 −1 改成 −3，看看開口會變寬還是變窄。</p>
+<div class="grid"><svg viewBox="0 0 360 320" id="plot" role="img" aria-label="互動拋物線"></svg><div>
+<div class="eq" id="formula"></div>
+<label>開口 a <select id="a"><option>−3</option><option>−2</option><option selected>−1</option><option>−0.5</option><option>0.5</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>左右 h <input type="range" id="h" min="-4" max="4" value="2"><output id="hv"></output></label>
+<label>上下 k <input type="range" id="k" min="-5" max="5" value="5"><output id="kv"></output></label>
+<p id="info" aria-live="polite"></p><button onclick="preset(5,0,0)">基本圖 y＝x²</button> <button onclick="preset(2,2,5)">回到例 7</button></div></div>
+<p>綠線是函數，橘點是頂點，橘色虛線是對稱軸。快速畫圖時再取頂點左右各 1 格，兩點的高度都是 k＋a。</p>
+<p><b>例 4</b>　比較 y＝ax² 時，代 x＝1 就得到 a。此時 2x²、x²、−x² 的高度依序為 2、1、−1。|a| 越大越窄，x² 和 −x² 對稱於 x 軸。</p>
+<p><b>平移</b>　只有 a 相同的拋物線能單靠平移重合。−2x² 左移 1、下移 3，變成 −2(x＋1)²−3。令括號為 0，就知道頂點在 (−1,−3)。</p></article>
+<details open><summary>例 6　配方法口訣「先提出、半數平方、外面還」</summary>
+<p>把 y＝3x²−12x＋7 改成頂點式。</p>
+<div class="eq">① 3(x²−4x) + 7<br>② 3(x²−4x+4) + 7 − 3×4<br>③ 3(x−2)² − 5</div>
+<p>括號內 −4 的一半是 −2，平方得 4。頂點為 (2,−5)。</p>
+<div class="warn">括號內補 4，整式多了 12，所以外面要減 12。若前面是負數，扣回負數就變加法。</div>
+<p><b>另外兩題</b></p>
+<p>x²＋2x＋3＝(x＋1)²＋2，頂點 (−1,2)。</p>
+<p>−2x²−3x−1＝−2[(x＋3/4)²−9/16]−1<br>＝−2(x＋3/4)²＋1/8，頂點 (−3/4,1/8)。</p>
+<p>用一般式 ax²＋bx＋c 驗算，h＝−b/(2a)，k＝f(h)＝(4ac−b²)/(4a)。</p></details>
+<details open><summary>例 7　與 x 軸兩交點相距多遠？</summary>
+<p>−x²＋4x＋1＝−(x−2)²＋5。頂點 (2,5)，對稱軸 x＝2。</p>
+<p>交點在 x 軸上，令 y＝0，得 (x−2)²＝5。兩根是 2−√5 和 2＋√5。</p>
+<div class="eq">AB = (2+√5) − (2−√5) = 2√5</div>
+<b>看圖快解</b>　兩點到對稱軸各距 √5，合起來就是 2√5。</details>
+<details open><summary>例 8　最大值是多少？在哪個 x 發生？</summary>
+<div class="eq">−3x²+6x−1 = −3(x−1)²+2</div>
+<p>平方一定 ≥ 0，乘 −3 後一定 ≤ 0。因此 <b>x＝1 時，最大值是 2</b>。x 可取所有實數時，開口向下沒有最小值，開口向上則只有最小值。</p>
+<p><b>延伸題</b>　若限制 2 ≤ x ≤ 4，頂點的 x＝1 已在範圍外。比較 f(2)＝−1、f(4)＝−25，最大值為 −1，最小值為 −25。</p>
+<div class="warn">閉區間先列左右端點。頂點在區間內才加入比較。答案記得分開寫「在哪個 x」和「y 的值」。</div></details>
+<h2 id="test">段考自測｜16 題單選</h2>
+<p>先在紙上算，再點選答案。答完可只重練錯題。</p>
+<article id="quiz"><b id="score"></b><progress id="bar"></progress><h3 id="question"></h3><div class="grid choices" id="choices"></div><div id="feedback" role="status"></div><div id="actions"></div></article>
+<footer><b>本週複習清單</b>　完成單元 8 演練、單元 9 演練 1～5，再遮住解答重做例 6～8。想挑戰高分，再寫實力評量與精選考題。小考記得先寫姓名。<br><a href="#top">↑ 回到頁首</a></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+function preset(i,h,k){$('a').selectedIndex=i;$('h').value=h;$('k').value=k;draw()}
+function draw(){
+let a=Number($('a').value.replace('−','-')),h=+$('h').value,k=+$('k').value,X=x=>180+20*x,Y=y=>160-20*y
+$('hv').value=h;$('kv').value=k
+$('formula').textContent='y = '+(a===1?'':a===-1?'−':a)+(h?'(x '+(h>0?'−':'+')+' '+Math.abs(h)+')':'x')+'²'+(k?(k>0?' + ':' − ')+Math.abs(k):'')
+$('info').textContent='頂點 ('+h+', '+k+')，對稱軸 x = '+h+'。開口向'+(a>0?'上，最小':'下，最大')+'值為 '+k+'。'
+let s=''
+for(let i=-9;i<=9;i++){
+s+='<path stroke="'+(i?'#dfe9e6':'#647e80')+'" d="M'+X(i)+' 0v320 M0 '+Y(i)+'h360"/>'
+if(i&&i%2===0&&Math.abs(i)<8)s+='<g font-size="12" fill="#375659"><text x="'+(X(i)-6)+'" y="176">'+i+'</text><text x="158" y="'+(Y(i)+4)+'">'+i+'</text></g>'
+}
+let d=Math.sqrt((8+Math.sign(a)*k)/Math.abs(a))
+s+='<text x="346" y="152">x</text><text x="188" y="15">y</text><path stroke="#d47731" stroke-width="2" stroke-dasharray="5 5" d="M'+X(h)+' 0v320"/><path fill="none" stroke="#007e70" stroke-width="3" d="M'+X(h-d)+' '+Y(k+a*d*d)+' Q'+X(h)+' '+Y(k-a*d*d)+' '+X(h+d)+' '+Y(k+a*d*d)+'"/><circle fill="#de7225" cx="'+X(h)+'" cy="'+Y(k)+'" r="5"/>'
+$('plot').innerHTML=s;$('plot').setAttribute('aria-label',$('info').textContent)
+}
+for(let id of ['a','h','k'])$(id).oninput=draw
+draw()
+const qs=[
+['餘式次數','除以四次多項式，非零餘式最高可能是幾次？','一次|二次|三次|四次',2,'餘式次數小於 4，最高為 3。也可能是常數或更低次的非零多項式。'],
+['餘式定理','f(x)＝4x²−2x＋3，除以 2x＋1 的餘式？','3|5|9|0',1,'2x＋1＝0 得 x＝−1/2。代入得 1＋1＋3＝5。'],
+['演練 15','f(3)＝5、f(−4)＝−9。除以 x²＋x−12 的餘式？','2x−1|2x＋1|−2x＋11|5',0,'除式為 (x−3)(x＋4)。設 ax＋b，則 3a＋b＝5、−4a＋b＝−9，相減得 7a＝14，b＝−1。'],
+['演練 16','除以 x²−x−6 餘 x−3，除以 x²−4x−5 餘 2x＋6。求除以 x²−3x−10 的餘式。','9x＋13|3x−1|−3x＋1|3x＋1',3,'目標是 (x−5)(x＋2)。第一式代 −2 得 −5，第二式要代 5 得 16。5a＋b＝16、−2a＋b＝−5，得到 a＝3、b＝1。代 −1 會用錯根。'],
+['因式判斷','若 f(−1/2)＝0，哪組一定都是因式？','2x−1、6x−3|2x＋1、6x＋3|x＋2、x−2|x＋1、2x＋1',1,'2x＋1 和 6x＋3 都在 x＝−1/2 時為 0。兩者互為常數倍，不能據此推論有重根。'],
+['演練 17','2x³＋x²＋ax＋b 有因式 x−2、x＋3。求 (a,b)。','(13,6)|(−13,−6)|(−13,6)|(−5,−6)',2,'代 2 和 −3 得 2a＋b＝−20、−3a＋b＝45。相減得 5a＝−65，代回得 b＝6。'],
+['演練 18','三次式 f 的三根是 1、2、3，且 f(4)＝12。首項係數是多少？','2|1|6|12',0,'設 f(x)＝c(x−1)(x−2)(x−3)。代 4 得 6c＝12，所以 c＝2。'],
+['函數定義','定義域為 {1,2}，哪組對應是函數？','1→3，1→4|只有 2→4|1→3，2→3，2→4|1→3，2→3',3,'每個輸入必須恰有一個輸出。兩個不同輸入可以共用 3。'],
+['演練 2','一次函數每當 x 增加 2，y 就增加 3，且 f(0)＝5。求 f(x)。','2x/3＋5|3x/2＋5|3x＋5|5x＋3/2',1,'斜率＝y 的變化量除以 x 的變化量＝3/2，截距為 5。'],
+['演練 3','一次函數 f(√2)＝2、f(√7)＝7。若 f(t)＝5，求 t。','√5|(3√2＋2√7)/5|(2√2＋3√7)/5|(√2＋√7)/2',2,'從 2 到 5 走了全程的 3/5。t＝√2＋3(√7−√2)/5，整理得 (2√2＋3√7)/5。'],
+['圖形判讀','哪條拋物線開口向下，且比 y＝−x² 更窄？','y＝−3x²|y＝3x²|y＝−x²/2|y＝x²/2',0,'向下表示 a＜0，更窄表示 |a|＞1。'],
+['演練 5','將 y＝−2x² 左移 1、下移 3，得到哪個式子？','−2(x−1)²−3|−2(x＋1)²＋3|2(x＋1)²−3|−2(x＋1)²−3',3,'頂點從 (0,0) 移到 (−1,−3)，所以括號內是 x＋1，係數仍是 −2。'],
+['演練 6','y＝−x²＋3x−2 的頂點？','(−3/2,1/4)|(3/2,1/4)|(3/2,−2)|(3,−2)',1,'配方得 −(x−3/2)²＋9/4−2＝−(x−3/2)²＋1/4。'],
+['演練 7','y＝−2x²＋4x＋1 與 x 軸交於兩點，距離是多少？','√6/2|2√6|√6|3',2,'配成 −2(x−1)²＋3。令 y＝0，兩根為 1±√6/2，兩者相差 √6。'],
+['演練 8','y＝x²＋3x＋5 在哪個 x 取得最小值？最小值是多少？','x＝−3/2，值為 11/4|x＝3/2，值為 11/4|x＝−3/2，值為 5|x＝−3，值為 2',0,'y＝(x＋3/2)²＋5−9/4。平方項最小是 0，此時 x＝−3/2，最小值 11/4。'],
+['區間挑戰','−1 ≤ x ≤ 3，y＝−(x−2)²＋5。最大值、最小值依序為何？','4、−4|5、4|2、−1|5、−4',3,'頂點在區間內，f(2)＝5。兩端 f(−1)＝−4、f(3)＝4。三個值一起比較。']
+]
+let list,pos,wrong,right
+function start(items){list=items;pos=right=0;wrong=[];show()}
+function stat(){let n=right+wrong.length;$('score').textContent='已答 '+n+' / '+list.length+'　答對 '+right+' 題';$('bar').max=list.length;$('bar').value=n}
+function action(label,fn){let b=document.createElement('button');b.textContent=label;b.className='primary';b.onclick=fn;$('actions').append(b)}
+function show(){
+stat();for(let id of ['choices','feedback','actions'])$(id).replaceChildren()
+if(pos===list.length){
+$('question').textContent=wrong.length?'再練一次這些題型':'全對！試著把解法講給同學聽。'
+if(wrong.length){$('feedback').textContent=wrong.map(i=>qs[i][0]).join('、');action('重練錯題',()=>start(wrong))}
+action('全部重做',()=>start(qs.map((_,i)=>i)));return}
+let [tag,q,opts,key,why]=qs[list[pos]]
+$('question').textContent=(pos+1)+'．'+tag+'｜'+q
+opts.split('|').forEach((s,i)=>{let b=document.createElement('button');b.textContent='ABCD'[i]+'　'+s
+b.onclick=()=>{let buttons=$('choices').children;for(let btn of buttons)btn.disabled=true
+buttons[key].className='ok';if(i===key)right++;else{wrong.push(list[pos]);b.className='bad'}
+stat();$('feedback').textContent=(i===key?'答對了！':'正解是 '+'ABCD'[key]+'。')+why
+action(pos+1===list.length?'看結果':'下一題 →',()=>{pos++;show();$('test').scrollIntoView()})}
+$('choices').append(b)})
+}
+start(qs.map((_,i)=>i))
+</script></body></html>
