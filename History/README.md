@@ -11,7 +11,7 @@
 | 週 | 上課筆記 | 備註 |
 |---|---|---|
 | 一 | [5-1 二十世紀以前農林商貿發展](https://ericliang12345.github.io/seniro-high-school/History/G1-1/history_5_1.html) | 12/07 - 12/11 |
-| 二 |  | 12/14 - 12/18 |
+| 二 | [5-1～5-2 清代開港貿易、土地改革與日治米糖經濟](https://ericliang12345.github.io/seniro-high-school/History/G1-1/history_1214-1218.html) | 12/14 - 12/17 |
 | 三 |  | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
