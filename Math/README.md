@@ -6,11 +6,12 @@
 - [總整理](#總整理)
 - [家目錄](https://github.com/ericliang12345/seniro-high-school/tree/main)
   
+  
 # 三段
 ## 三段週複習
 | 週 | 上課筆記 | 備註 |
 |---|---|---|
-| 一 |  | 12/07 - 12/11 |
+| 一 |  [多項式的除法與餘式定理](https://ericliang12345.github.io/seniro-high-school/Math/G1-1/Math-12-08_3206.html)| 12/07 - 12/11 |
 | 二 | [餘式、因式與一次、二次函數（互動圖形＋16 題自測）](https://ericliang12345.github.io/seniro-high-school/Math/G1-1/math-20261214-18.html) | 12/14 - 12/18 |
 | 三 |  | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
