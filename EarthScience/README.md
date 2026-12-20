@@ -11,7 +11,7 @@
 | 週 | 上課筆記 | 備註 |
 |---|---|---|
 | 一 | [地球內部與板塊構造（互動複習）](https://ericliang12345.github.io/seniro-high-school/EarthScience/G1-1/earth-science-review-20261207-1211.html) | 12/07 - 12/11 |
-| 二 |  | 12/14 - 12/18 |
+| 二 |  [看星際爭霸影片](https://www.youtube.com/watch?v=_NKPnmyRpFw)| 12/14 - 12/18 |
 | 三 |  | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
