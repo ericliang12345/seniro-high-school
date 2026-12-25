@@ -13,7 +13,7 @@
 |---|---|---|
 | 一 | [地科・地球內部與板塊運動・16 題互動練習](https://ericliang12345.github.io/seniro-high-school/Geography/G1-1/earth_science_20261211.html) | 12/07 - 12/11 |
 | 二 | [降水、鋒面與行星風系・16 題互動練習](https://ericliang12345.github.io/seniro-high-school/Geography/G1-1/geography_ch5_20261218.html) | 12/14 - 12/18 |
-| 三 |  | 12/21 - 12/25 |
+| 三 | [行星風系、季風與氣候判圖・20 題互動練習](https://ericliang12345.github.io/seniro-high-school/Geography/G1-1/geography_ch5_20261225.html) | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
 | 六 |  | 01/11 - 01/15 |
