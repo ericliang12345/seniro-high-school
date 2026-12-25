@@ -12,7 +12,7 @@
 |---|---|---|
 | 一 | [功與力學能・12 題互動練習](https://ericliang12345.github.io/seniro-high-school/Physics/G1-1/physics-20261207-1211.html) | 12/07 - 12/11 |
 | 二 | [能量、溫度與能量守恆・20 題互動練習](https://ericliang12345.github.io/seniro-high-school/Physics/G1-1/physics-20261214-1218.html) | 12/14 - 12/18 |
-| 三 |  | 12/21 - 12/25 |
+| 三 | [熱功當量、做功能力與核反應・15 題互動練習](https://ericliang12345.github.io/seniro-high-school/Physics/G1-1/physics-20261221-1225.html) | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
 | 六 |  | 01/11 - 01/15 |
