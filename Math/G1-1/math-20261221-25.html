@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高一數學｜三段週複習 12/21–12/25</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18324b;background:#f4f6f9;font:16px/1.75 system-ui,sans-serif}main,nav div,header div{max-width:940px;margin:auto;padding:0 16px}header{background:#102f45;color:white;padding:35px 0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:28px 28px}header small{color:#95ecdc}small{color:#056c65;font-weight:750;letter-spacing:1px}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:clamp(26px,5vw,40px);line-height:1.35}h2{font-size:23px}h3{font-size:18px;margin-top:20px}nav{position:sticky;top:0;background:white;z-index:3;border-bottom:1px solid #dae5ed}nav div,.bar{display:flex;gap:7px;flex-wrap:wrap}nav a{flex:1;text-align:center;padding:12px 0;font-weight:700;text-decoration:none;color:#15536a;font-size:15px}a:hover,summary,b{color:#006b64}section{scroll-margin-top:62px;background:white;border:1px solid #dce5ea;border-radius:18px;margin:20px 0;padding:clamp(15px,3vw,30px)}aside,#feedback{background:#e6f7f2;border-left:4px solid #088578;padding:12px 15px;margin:14px 0;border-radius:5px}details{border-top:1px solid #dde7eb;padding:10px 0}summary{font-weight:700;cursor:pointer;padding:4px 0}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;margin:12px 0}th,td{padding:7px 3px;border-bottom:1px solid #dde7eb}th{background:#eff4fa}mark{background:#ffe6ac;padding:1px 4px;border-radius:4px}button,header a{border:1px solid #bed1da;background:white;color:#153d53;border-radius:10px;font:inherit;padding:8px 13px;cursor:pointer;min-height:44px}header a{display:inline-block;background:#a2efdb;text-decoration:none;font-weight:750;border:none;margin-top:6px}button.on,button:hover:enabled{background:#13556c;color:white}button:disabled{cursor:default;opacity:1}svg{width:100%;display:block;background:#f7fafc;border-radius:12px;margin:12px auto;max-width:490px}#choices button{display:block;text-align:left;width:100%;margin:8px 0}button.good{background:#d2f5e6;border-color:#168671}button.bad,#feedback.bad{background:#ffede3;border-color:#c25528}progress{accent-color:#00796f;width:100%}footer{padding:0 5px 40px;color:#526578}label{display:block;padding:4px 0}#feedback:empty{display:none}@media(max-width:490px){table{font-size:14px}nav a{font-size:14px}.bar button{padding:7px 9px}section{margin:12px 0}}@media print{nav,header a,.bar,#test{display:none}section{break-inside:auto}details>*{display:block}svg,table{break-inside:avoid}}
+</style>
+<header><div><small>高一數學　／　第三次段考　·　第 03 週</small><h1>從多項式到三次函數</h1>12/21 – 12/25　｜　看懂圖形，選對解法<br><a href="#test">開始練習　15 題 →</a></div></header>
+<nav><div><a href="#poly">多項式</a><a href="#quad">二次函數</a><a href="#cube">三次函數</a><a href="#test">練習區</a></div></nav>
+<main>
+<section><small>考前 60 秒</small><h2>讀完題目，先決定第一步</h2>
+<b>求餘式</b>　一次除式先令它等於 0，除以 x³ 就留下低於三次的項。<br>
+<b>求最大、最小值</b>　圈出兩端點，頂點在範圍內才一起比。<br>
+<b>恆在直線上方</b>　先減掉直線，再檢查開口向上、D＜0。<br>
+<b>畫三次函數</b>　看右尾、找交點、標中心，再轉 180° 補另一半。</section>
+<section id="poly"><small>08　／　考卷訂正</small><h2>多項式除法與餘式</h2>
+<aside>被除式 ＝ 除式 × 商式 ＋ 餘式<br>餘式為 0 就是整除，否則次數一定比除式低。</aside>
+<p>除以 x − a 時，把 x 換成 a，整個「除式 × 商式」就消失，只剩 <b>f(a) ＝ 餘數</b>。所以除以 2x − 1 要代 ½，若 f(½)＝0，2x − 1 就是因式。</p>
+<h3>求 f(6) ｜綜合除法</h3>
+f(x)＝−2x⁴＋14x³−13x²＋10x＋5
+<table><tr><th>係數</th><td>−2</td><td>14</td><td>−13</td><td>10</td><td>5</td></tr><tr><th>乘 6</th><td></td><td>−12</td><td>12</td><td>−6</td><td>24</td></tr><tr><th>相加</th><td>−2</td><td>2</td><td>−1</td><td>4</td><td><mark>29</mark></td></tr></table>
+首項照抄，往右乘 6，往下加。最後一格就是 <b>f(6)＝29</b>。缺項要補 0，例如 x³＋2x 的係數是 1、0、2、0。
+<details><summary>除以 x³，為什麼可以直接看低次項？</summary>4x⁶−72x⁴＋2x²＋3<br>＝ x³(4x³−72x)＋<mark>2x²＋3</mark>。<br>前兩項都能提出 x³，剩下的二次式就是餘式。這個捷徑只適用於除以 x 的冪，例如 x³，不能照搬到 x³＋1。</details>
+<details><summary>多選題怎麼驗證兩個因式？</summary>若已知 x²−4x＋2 整除 f(x)，先長除，把餘式寫成 mx＋n，令 m＝n＝0 來解未知數。若商式為 2x²−3x＋1，可拆成 (x−1)(2x−1)。因此 f(1) 和 f(½) 都是 0。只想驗選項時，可直接代入原式。</details>
+<details><summary>分式指定要留下 x²＋x＋1，如何拆項？</summary>用 x³＋2x²＋3x＋4 除以 x＋1。依序減掉 x²(x＋1)、x(x＋1)、2(x＋1)，剩下 x²＋3x＋4 → 2x＋4 → 2。<p>原分式＝x²＋x＋2＋2/(x＋1)<br>＝x²＋x＋1＋[1＋2/(x＋1)]。</p>將 1 換成 (x＋1)/(x＋1)，得到 <b>g(x)＝(x＋3)/(x＋1)</b>，x ≠ −1。餘數仍是 2。</details></section>
+<section id="quad"><small>09　／　講義 P.165–170</small><h2>二次函數的最大值與最小值</h2>
+<aside>y＝ax²＋bx＋c＝a(x−h)²＋k，a ≠ 0<br>對稱軸 x＝h＝−b/(2a)，頂點 (h, k)，k＝f(h)。<br>全體實數上，a＞0 開口向上，最低是 k。a＜0 開口向下，最高是 k。</aside>
+<h3>例 8｜先提出係數，再配方</h3>
+−3x²＋6x−1＝−3(x²−2x)−1<br>＝−3[(x−1)²−1]−1＝−3(x−1)²＋2。<br>平方最小是 0，乘負數後最多是 0。所以 <mark>x＝1 時，最大值為 2</mark>。
+<h3>例 9｜換個範圍，答案會變嗎？</h3>
+<p>y＝x²−2x＋3＝(x−1)²＋2。點選區間，看綠色曲線的最高點和最低點。灰線超出範圍，不列入比較。</p>
+<div class="bar" id="interval"><button>2 ≤ x ≤ 3</button><button>0 ≤ x ≤ 3</button><button>−2 ≤ x ≤ 3</button></div>
+<div id="qplot"></div><aside id="qnote" aria-live="polite"></aside>
+<details><summary>例 10｜從最小值反推 a、b</summary>y＝ax²＋bx 在 x＝1 有最小值 −1/a。<br>① 有最低點，所以 a＞0。<br>② 對稱軸 −b/(2a)＝1，得到 b＝−2a。<br>③ f(1)＝a＋b＝−a＝−1/a，故 a²＝1。<br>排除開口向下的解，得到 <b>a＝1、b＝−2</b>。</details>
+<details><summary>例 11｜正方形切角，矩形最大面積是多少？</summary>邊長 8 的正方形切掉兩股長 2 的等腰直角三角形。矩形一邊是 x，介於 6 和 8。斜邊呈 45°，橫向少掉 8−x，另一邊就比 6 多出 8−x。<br>面積＝x(14−x)＝−(x−7)²＋49。<br>7 在範圍內，所以兩邊各為 7 時，<b>最大面積為 49 平方單位</b>。代入兩端都只有 48。</details>
+<h3>恆正、恆負｜圖形能碰到 x 軸嗎？</h3>
+D＝b²−4ac。D＞0 交兩點，D＝0 相切，D＜0 沒有交點。
+<table><tr><th>全體實數上</th><th>嚴格不碰軸</th><th>允許碰軸</th></tr><tr><th>a＞0</th><td>恆正，D＜0</td><td>恆非負，D≤0</td></tr><tr><th>a＜0</th><td>恆負，D＜0</td><td>恆非正，D≤0</td></tr></table>
+<details open><summary>例 12｜2x²−3x＋k 恆正</summary>已開口向上，令 D＝9−8k＜0，得 <b>k＞9/8</b>。剛好等於 9/8 時，式子變成 2(x−¾)²，代 ¾ 得 0，不能算恆正。</details>
+<details><summary>例 13｜ax²＋2x＋3 恆在 y＝1 上方</summary>兩者相減得 ax²＋2x＋2＞0。需 a＞0 且 4−8a＜0，所以 <b>a＞1/2</b>。若題目換成斜線，也要先減掉整條直線。</details>
+<details><summary>例 14｜軸在 x＝1，已知 f(3)＞0、f(4)＜0</summary>f(x)＝a(x−1)²＋b。離軸 3 格比 2 格低，故 a＜0。頂點比 f(3) 高，b＞0。<br>等距同高，所以 f(−1)＝f(3)＞0，f(−2)＝f(4)＜0。−5 離軸 6 格，5 只離 4 格，所以 f(−5)＜f(5)。<b>選 ②③⑤。</b></details>
+<details><summary>演練 14｜從講義圖形讀出正負</summary>開口向上，a＞0。軸在原點右方，−b/(2a)＞0，所以 b＜0。圖形在 y 軸上的截距 c＜0。與 x 軸交兩點，D＞0。最後 a−b＋c＝f(−1)，看 x＝−1 處在軸上方，故為正。<b>選 ①④⑤。</b></details></section><section id="cube"><small>10　／　講義 P.176–180</small><h2>三次函數的圖形</h2>
+<p>把圖繞中心轉 180°，能完全重合就叫點對稱。y＝ax³＋px（a ≠ 0）滿足 <b>f(−x)＝−f(x)</b>，所以 (2, 8) 若在曲線上，(−2, −8) 也在。</p>
+<h3>換一條曲線，數數看有幾個交點</h3>
+<div class="bar" id="curves"><button>x³</button><button>−x³</button><button>x³＋x</button><button>x³−4x</button><button>−x³＋4x</button><button>右移 3、上移 1</button></div>
+<div id="cplot"></div><aside id="cnote" aria-live="polite"></aside>
+<table><tr><th>條件</th><th>圖形</th><th>與 x 軸交點</th></tr><tr><td>p＝0</td><td>原點處較平</td><td>只有原點</td></tr><tr><td>a、p 同號</td><td>一路升或一路降</td><td>只有原點</td></tr><tr><td>a、p 異號</td><td>有兩處轉彎</td><td>0、±√(−p/a) 處</td></tr></table>
+<p>看最右端，a＞0 往上，a＜0 往下。只有 y＝ax³ 時，代 x＝1 就直接讀出 a，|a| 越大，同一個非零 x 對應的點離 x 軸越遠。加了 px 後，<mark>f(1)＝a＋p</mark>。</p>
+<details><summary>作圖練習｜x³−4x 在哪幾段為正？</summary>先拆成 x(x−2)(x＋2)，標出 −2、0、2。從左到右分別代入 −3、−1、1、3，得到 −15、3、−3、15。<br>正負順序是 −、＋、−、＋，所以 <b>−2＜x＜0 或 x＞2</b> 時為正。交點本身等於 0。</details>
+<details><summary>平移後怎麼找對稱點？</summary>y＝a(x−h)³＋p(x−h)＋k 的中心是 (h,k)。兩個對稱點的中點就是中心，所以 (u,v) 對應 (2h−u, 2k−v)。例如 (x−3)³＋1 上的 (4,2)，繞 (3,1) 轉半圈就到 (2,0)。</details></section>
+<section id="test"><small>段考練習　／　每單元 5 題</small><h2>先算一遍，再選答案</h2>
+<div class="bar" id="units"><button>08 多項式</button><button>09 二次</button><button>10 三次</button></div>
+<progress max="15" value="0"></progress><div id="count"></div><h3 id="question"></h3><div id="choices"></div><div id="feedback" role="status"></div><div class="bar"><button id="next" class="on">下一題 →</button><button id="retry">重練錯題</button><button id="reset">全部重來</button></div></section>
+<section><small>下週抽考準備</small><h2>寫完一項，勾一項</h2>
+<label><input type="checkbox"> 單元 8、9 隨堂演練與實力評量，蓋住解答重算。</label>
+<label><input type="checkbox"> P.176–178 找對稱中心，描出 y＝x³。</label>
+<label><input type="checkbox"> P.179–180 親手畫範例 3～5，標交點與平移後的中心。</label>
+<details><summary>老師的補考提醒</summary>依課堂說明，學期成績達 40、未滿 60 分可補考。整冊課本例題改數字，共 10 題計算，寫過程並答對至少 6 題才通過，通過以 60 分計。實際規定以學校公告為準。</details></section>
+<footer>高一上學期　·　12/21–12/25　｜　依課堂摘要與講義整理</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+function tabs(id,fn){let bs=[...$(id).children];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});fn(i)});return i=>bs[i].click()}
+function graph(id,l,r,d,u,f,start,end,pts,axis){
+let X=x=>25+308*(x-l)/(r-l),Y=y=>193-178*(y-d)/(u-d),s='<svg viewBox="0 0 360 218" role="img" aria-label="'+(id=='qplot'?'拋物線與指定區間':'三次函數和標記點')+'">';
+function line(x,y,a,b,c='#dce6ed',dash=''){s+='<line x1="'+X(x)+'" y1="'+Y(y)+'" x2="'+X(a)+'" y2="'+Y(b)+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>'}
+function label(x,y,t){s+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="#45576b">'+t+'</text>'}
+for(let i=Math.ceil(l);i<=r;i++){line(i,d,i,u);label(X(i),209,i)}
+for(let i=Math.ceil(d/2)*2;i<=u;i+=2){line(l,i,r,i);label(12,Y(i)+4,i)}
+line(l,0,r,0,'#627a8c');line(0,d,0,u,'#627a8c');line(axis,d,axis,u,'#c07425','4 4');label(346,Y(0)+3,'x');label(X(0)+11,13,'y')
+function path(a,b,c){let p='';for(let i=0;i<=220;i++){let x=a+(b-a)*i/220;p+=(i?'L':'M')+X(x)+' '+Y(f(x))}s+='<path d="'+p+'" stroke="'+c+'" stroke-width="3" fill="none"/>'}
+if(id=='qplot')path(l,r,'#a9b9c7');path(start,end,'#00796e');
+pts.forEach(x=>s+='<circle cx="'+X(x)+'" cy="'+Y(f(x))+'" r="5" fill="#ce591e" stroke="white" stroke-width="1.5"/>');$(id).innerHTML=s+'</svg>'}
+tabs('interval',i=>{let a=[2,0,-2][i],f=x=>(x-1)**2+2,pts=a>1?[2,3]:[a,1,3];graph('qplot',-2.3,4.3,-1,14,f,a,3,pts,1);$('qnote').innerHTML=pts.map(x=>'f('+x+')＝'+f(x)).join('，')+'。<br>'+['頂點在區間外，只比兩端。最小值 3，最大值 6。','頂點在區間內。最小值 2，最大值 6。','−2 比 3 離軸更遠。最小值 2，最大值 11。'][i]})(2)
+tabs('curves',i=>{let h=i==5?3:0,k=h?1:0,a=[1,-1,1,1,-1,1][i],p=[0,0,1,-4,4,0][i],f=x=>a*(x-h)**3+p*(x-h)+k;
+graph('cplot',h?-.5:-3,h?6:3,-8,10,f,h-(p*a<0?2.62:p?1.82:2),h+(p*a<0?2.62:p?1.82:2),h?[2,3,4]:p*a<0?[-2,0,2]:[-1,0,1],h);
+$('cnote').textContent=['y＝x³ 一路上升。描點 (−1,−1)、(0,0)、(1,1)，再補 (2,8) 和 (−2,−8)。','y＝−x³ 一路下降，原點兩邊的點正好對稱。','y＝x(x²＋1)。括號永遠為正，只有 x＝0 時交軸。','y＝x(x−2)(x＋2)，交點在 x＝−2、0、2，右尾向上。','整張 x³−4x 的圖上下翻轉，三個零點不變，右尾向下。','y＝(x−3)³＋1。橘點由左至右為 (2,0)、中心 (3,1)、(4,2)。'][i]})(3)
+const bank=[
+['x³−2x＋5 除以 x＋2，餘數是多少？','9|1|−1|5',1,'令 x＋2＝0，代 −2，得到 −8＋4＋5＝1。'],
+['用綜合除法算 3x⁴−x＋7 在 x＝2 的值，係數怎麼排？','3, −1, 7|3, 0, −1, 7|3, 0, 0, −1, 7|3, 0, 0, 1, 7',2,'缺 x³ 和 x²，兩格都要補 0。連乘加得到 3、6、12、23、53。'],
+['5x⁵−2x³＋4x²−7 除以 x³，餘式是哪一個？','4x²−7|−7|5x²−2|−2x³＋4x²−7',0,'提出 x³(5x²−2)，剩下 4x²−7。餘式次數必須小於 3。'],
+['2x−1 是 4x²＋kx−3 的因式，求 k。','−4|2|−2|4',3,'代 ½ 得 1＋k/2−3＝0，所以 k＝4。'],
+['(x²＋3x＋5)/(x＋1)＝x＋1＋g(x)，x ≠ −1，求 g(x)。','3/(x＋1)|(x＋4)/(x＋1)|(x＋3)/(x＋1)|2',1,'分子減掉 (x＋1)²，剩 x＋4，再除以 x＋1。'],
+['講義演練 8｜x²＋3x＋5 的最小值是多少？','−3/2|3/2|11/4|5',2,'配成 (x＋3/2)²＋11/4。−3/2 是取得最小值時的 x。'],
+['演練 9｜−2≤x≤1，y＝−2x²−4x 的最大、最小值依序為何？','2、−6|0、−6|2、0|−1、1',0,'配成 −2(x＋1)²＋2。代 −2、−1、1 得 0、2、−6。'],
+['演練 12｜−x²＋4x＋k 恆負，k 的範圍？','k≤−4|k＞4|k＜4|k＜−4',3,'最大值為 4＋k，連最高點都要小於 0，故 k＜−4。'],
+['演練 13｜ax²＋8x−5 恆在 2x＋4 下方，求 a。','a＜0|a＜−1|a≤−1|a＞1',1,'相減得 ax²＋6x−9 恆負。a＜0 且 D＝36＋36a＜0，故 a＜−1。'],
+['正方形邊長改為 10，仍切去兩股長 2 的角。矩形面積 x(18−x)，8≤x≤10，最大值？','80|90|81|9',2,'配成 −(x−9)²＋81。9 落在範圍內，最大面積為 81。'],
+['y＝ax³ 通過 (−2, 12)，求 a。','−3/2|3/2|−6|6',0,'12＝−8a，所以 a＝−3/2。圖形由左往右下降。'],
+['f(x)＝ax³＋px，若 f(3)＝−7，則 f(−3)＝？','−7|−3|3|7',3,'只有奇次項，f(−3)＝−f(3)＝7。'],
+['哪一條曲線與 x 軸有三個不同交點？','x³＋4x|−x³＋4x|−x³−4x|2x³',1,'−x³＋4x＝−x(x−2)(x＋2)，三個根是 −2、0、2。'],
+['y＝x³−4x 在哪個區間內恆為負？','−2＜x＜0|x＞2|0＜x＜2|−1＜x＜1',2,'0＜x＜2 時，x、x−2、x＋2 依序為正、負、正，相乘為負。'],
+['y＝−2(x＋3)³＋(x＋3)−1 的對稱中心在哪裡？','(−3, −1)|(3, −1)|(−3, 1)|(0, −1)',0,'x＋3＝x−(−3)，向左 3，再下移 1，得到 (−3,−1)。']]
+let answers={},pos=0,queue=null,idx=0;
+function wrong(){return Object.keys(answers).map(Number).filter(i=>answers[i]!==bank[i][2])}
+function show(){
+let [q,opts,key,why]=bank[pos],done=pos in answers,n=Object.keys(answers).length,w=wrong(),ok=answers[pos]===key;
+document.querySelector('progress').value=n;
+$('count').textContent='已答 '+n+' / 15　答對 '+(n-w.length)+'　待訂正 '+w.length;
+$('question').textContent=(queue?'訂正 '+(idx+1)+' / '+queue.length:'第 '+(pos%5+1)+' / 5 題')+'　'+q;
+$('choices').replaceChildren();
+opts.split('|').forEach((o,j)=>{let b=document.createElement('button');b.textContent='ABCD'[j]+'　'+o;b.disabled=done;if(done)b.className=j===key?'good':j===answers[pos]?'bad':'';b.onclick=()=>{answers[pos]=j;show()};$('choices').append(b)});
+$('feedback').className=ok?'':'bad';$('feedback').textContent=done?(ok?'答對了！':'正解是 '+'ABCD'[key]+'。')+why+(n===15&&!w.length?'　全數答對！':''):'';
+$('retry').disabled=!w.length;$('next').hidden=!done||(n===15&&(!queue||idx===queue.length-1));$('next').textContent=queue&&idx===queue.length-1?'繼續練習 →':!queue&&pos%5===4?'下一單元 →':'下一題 →';
+[...$('units').children].forEach((b,i)=>b.classList.toggle('on',Math.floor(pos/5)===i))
+}
+function go(i){queue=null;pos=i*5;for(let j=pos;j<i*5+5;j++)if(!(j in answers)){pos=j;break}show()}
+;[...$('units').children].forEach((b,i)=>b.onclick=()=>go(i));
+$('next').onclick=()=>{if(queue&&idx===queue.length-1)queue=null;if(queue){pos=queue[++idx];delete answers[pos]}else{do{pos=(pos+1)%15}while(pos in answers)}show()};
+$('retry').onclick=()=>{queue=wrong();idx=0;pos=queue[0];delete answers[pos];show()};
+$('reset').onclick=()=>{answers={};go(0)};show()
+</script></html>
