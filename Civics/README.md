@@ -13,7 +13,7 @@
 |---|---|---|
 | 一 | [政府角色的轉變與段考錯題（互動複習）](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/civics_review_2026-12-07_12-11.html) | 12/07 - 12/11 |
 | 二 | [民主治理與課責（互動複習）](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/civics_review_2026-12-14_12-18.html) | 12/14 - 12/18 |
-| 三 |  | 12/21 - 12/25 |
+| 三 | [選舉制度與席次計算（互動複習）](https://ericliang12345.github.io/seniro-high-school/Civics/G1-1/civics_review_2026-12-21_12-25.html) | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
 | 六 |  | 01/11 - 01/15 |
