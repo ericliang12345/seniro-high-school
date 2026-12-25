@@ -13,7 +13,7 @@
 |---|---|---|
 | 一 |  [多項式的除法與餘式定理](https://ericliang12345.github.io/seniro-high-school/Math/G1-1/Math-12-08_3206.html)| 12/07 - 12/11 |
 | 二 | [餘式、因式與一次、二次函數（互動圖形＋16 題自測）](https://ericliang12345.github.io/seniro-high-school/Math/G1-1/math-20261214-18.html) | 12/14 - 12/18 |
-| 三 |  | 12/21 - 12/25 |
+| 三 | [多項式除法、二次函數極值與三次函數圖形（互動圖形＋15 題自測）](https://ericliang12345.github.io/seniro-high-school/Math/G1-1/math-20261221-25.html) | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
 | 六 |  | 01/11 - 01/15 |
