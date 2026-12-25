@@ -19,7 +19,7 @@
 |---|---|---|
 | 一 | [項脊軒志＋明代古文流變](https://ericliang12345.github.io/seniro-high-school/Chinese/G1-1/chinese_review.html) | 12/07 - 12/11 |
 | 二 | [先妣事略＋髻（重點筆記與 20 題互動練習）](https://ericliang12345.github.io/seniro-high-school/Chinese/G1-1/chinese-20261214-1218.html) | 12/14 - 12/18 |
-| 三 |  | 12/21 - 12/25 |
+| 三 | [髻＋論語八則＋明代古文（20 題互動練習、10 格填充）](https://ericliang12345.github.io/seniro-high-school/Chinese/G1-1/chinese-20261221-1225.html) | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
 | 六 |  | 01/11 - 01/15 |
