@@ -12,7 +12,7 @@
 |---|---|---|
 | 一 | [5-1 二十世紀以前農林商貿發展](https://ericliang12345.github.io/seniro-high-school/History/G1-1/history_5_1.html) | 12/07 - 12/11 |
 | 二 | [5-1～5-2 清代開港貿易、土地改革與日治米糖經濟](https://ericliang12345.github.io/seniro-high-school/History/G1-1/history_1214-1218.html) | 12/14 - 12/17 |
-| 三 |  | 12/21 - 12/25 |
+| 三 | [清末開港、日治與戰後經濟、臺灣文藝（30 題互動練習）](https://ericliang12345.github.io/seniro-high-school/History/G1-1/history_1221-1225.html) | 12/21 - 12/25 |
 | 四 |  | 12/28 - 01/01 |
 | 五 |  | 01/04 - 01/08 |
 | 六 |  | 01/11 - 01/15 |
